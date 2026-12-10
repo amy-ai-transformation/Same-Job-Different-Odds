@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Same Job, Different Odds</title>
+<meta name="claude:search" content="Interactive concept page for an educational app where middle and high school students play five levels of simulations about money, training and college aid, public supports and mentors, and building wealth, earning points and badges. Two characters make the same moves from different starting points. Includes a timeline of anti-poverty policy from the 1964 War on Poverty to today, an evidence section with supporters and critics, a teacher and partner kit with an eight-question check, standards crosswalk, privacy notes and an 18-week pilot plan for a school or nonprofit.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: one calm column of sections. Teal marks choice and amber marks circumstance in the sample scenario. Ink marks anything earned: levels cleared, badges won, XP. */
+:root {
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --ink: #14202B;
+  --muted: #55636F;
+  --line: #D8DEE5;
+  --line-strong: #AEB9C4;
+  --choice: #0B7A75;
+  --choice-bg: #DCF0EE;
+  --choice-ink: #075955;
+  --circ: #B45F06;
+  --circ-bg: #FBEBD3;
+  --circ-ink: #864203;
+  --focus: #2A44C9;
+  --font-display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E151B; --surface: #16202A; --ink: #E8EEF2; --muted: #9AABB8;
+    --line: #2A3944; --line-strong: #46586A;
+    --choice: #4CC4BC; --choice-bg: #12312F; --choice-ink: #8EE0DA;
+    --circ: #F0A04B; --circ-bg: #3A2A12; --circ-ink: #F6B976;
+    --focus: #8EA2FF; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E151B; --surface: #16202A; --ink: #E8EEF2; --muted: #9AABB8;
+  --line: #2A3944; --line-strong: #46586A;
+  --choice: #4CC4BC; --choice-bg: #12312F; --choice-ink: #8EE0DA;
+  --circ: #F0A04B; --circ-bg: #3A2A12; --circ-ink: #F6B976;
+  --focus: #8EA2FF; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+body {
+  margin: 0;
+  padding-block: 20px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font-body);
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 88px; }
+.wrap > * { min-width: 0; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); font-weight: 700; }
+h2 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+p { margin: 0; }
+.lede { font-size: 1.15rem; max-width: 62ch; color: var(--ink); }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--focus); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* top bar */
+.topbar { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: baseline; max-width: 1040px; margin: 0 auto 56px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.topbar strong { font-family: var(--font-display); font-size: 1.05rem; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; }
+.topbar nav a { text-decoration: none; color: var(--muted); }
+.topbar nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { display: grid; gap: 24px; }
+.hero ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.hero li { border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; background: var(--surface); }
+
+/* section heading block */
+.head { display: grid; gap: 14px; margin-bottom: 28px; }
+.head p { max-width: 64ch; color: var(--muted); }
+
+/* lesson loop */
+.loop { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.loop li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 12px; display: grid; gap: 6px; align-content: start; }
+.loop li::before { content: counter(s); font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+.loop b { font-family: var(--font-display); font-size: 1.15rem; }
+.loop span { color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 760px) { .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .loop { grid-template-columns: minmax(0, 1fr); } }
+
+/* buttons, chips */
+.btn { font: inherit; font-weight: 500; min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--ink); }
+.btn[aria-pressed="true"], .btn[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn[aria-pressed="true"]:disabled { opacity: 1; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary:disabled { opacity: 0.35; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 10px; font-size: 0.82rem; background: var(--surface); }
+.chip.award { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* the path */
+.path { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 14px; }
+.lvl { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 12px 28px; }
+.lvl .n { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+.lvl .name { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.1; margin-top: 4px; text-wrap: balance; }
+.lvl .body { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.lvl .concept { font-size: 1.05rem; }
+.kvgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+.kv { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.kv > b { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+@media (max-width: 700px) { .lvl { grid-template-columns: minmax(0, 1fr); } .kvgrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* scenario lab */
+.lab { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 3vw, 32px); display: grid; gap: 36px; }
+.lab > * { min-width: 0; }
+.hud { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 12px; background: var(--bg); }
+.hud-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+.meter { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.meter-fill { height: 100%; width: 0; background: var(--ink); transition: width 0.4s ease; }
+.lv { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.lv li { flex: 1 1 8rem; border: 1px dashed var(--line-strong); border-radius: 8px; padding: 7px 10px; font-size: 0.82rem; display: grid; gap: 1px; background: var(--surface); color: var(--muted); }
+.lv li b { font-family: var(--font-mono); font-weight: 500; font-size: 0.72rem; }
+.lv li.cur { border: 2px solid var(--ink); padding: 6px 9px; color: var(--ink); }
+.lv li.done { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); padding: 7px 10px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { border-radius: 999px; padding: 5px 12px; font-size: 0.85rem; border: 1px dashed var(--line-strong); color: var(--muted); }
+.badge.on { border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-weight: 700; }
+
+.stage { display: grid; gap: 18px; }
+.stage-title { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.stage-title .mono { color: var(--muted); font-size: 0.85rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.char { border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; align-content: start; background: var(--bg); }
+.char dl { margin: 0; display: grid; gap: 8px; }
+.char dt { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--circ-ink); font-weight: 500; }
+.char dd { margin: 0; }
+
+.ledger { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.lrow { display: grid; grid-template-columns: minmax(0, 1fr) 5.2rem 5.2rem; gap: 4px 12px; padding: 10px 14px; border-top: 1px solid var(--line); align-items: baseline; }
+.lrow:first-child { border-top: 0; }
+.lrow.head-row { background: var(--bg); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lrow .v { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.lrow.strong { font-weight: 700; }
+.lrow.diff { background: var(--circ-bg); }
+.lrow .note { grid-column: 1 / -1; font-size: 0.85rem; color: var(--circ-ink); }
+.callout { border-radius: 10px; padding: 14px 16px; background: var(--circ-bg); color: var(--circ-ink); font-weight: 500; }
+.callout.neutral { background: var(--bg); color: var(--ink); border: 1px solid var(--line); font-weight: 400; }
+.callout .mono { font-weight: 500; }
+
+.res { border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+.res ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.nums { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+.nums div { display: flex; justify-content: space-between; gap: 12px; }
+.nums b { font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+.rate { border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; }
+
+.sort { display: grid; gap: 12px; }
+.item { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; margin: 0; min-width: 0; }
+.item legend { padding: 0 6px; font-weight: 500; }
+.item .btns .btn { min-height: 40px; padding: 6px 14px; }
+.why { font-size: 0.93rem; color: var(--muted); display: grid; gap: 6px; }
+.tag { display: inline-block; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; padding: 3px 10px; border-radius: 999px; width: max-content; }
+.tag.choice { background: var(--choice-bg); color: var(--choice-ink); }
+.tag.circ { background: var(--circ-bg); color: var(--circ-ink); }
+.tag.both { border: 1px solid var(--line-strong); color: var(--ink); }
+.moves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 640px) { .moves { grid-template-columns: minmax(0, 1fr); } }
+.move { border-radius: 10px; padding: 16px; background: var(--choice-bg); color: var(--ink); display: grid; gap: 6px; align-content: start; }
+.move h3 { color: var(--choice-ink); }
+
+/* tracks */
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.units { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 700px) { .units { grid-template-columns: minmax(0, 1fr); } }
+.unit { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.unit p b { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; display: block; }
+.track-note { margin-bottom: 16px; color: var(--muted); max-width: 66ch; }
+
+/* history */
+.strands { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.strand-desc { color: var(--muted); max-width: 66ch; margin-bottom: 20px; min-height: 3.1em; }
+.tl { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.tl li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 4px 24px; padding: 18px 20px; border-top: 1px solid var(--line); }
+.tl li:first-child { border-top: 0; }
+.tl .yr { font-family: var(--font-mono); font-size: 0.88rem; color: var(--muted); padding-top: 3px; }
+.tl .tb { display: grid; gap: 8px; min-width: 0; }
+.tl h3 { font-size: 1.08rem; }
+.tl .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 0.85rem; color: var(--muted); }
+@media (max-width: 560px) { .tl li { grid-template-columns: minmax(0, 1fr); } }
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 700px) { .cols2 { grid-template-columns: minmax(0, 1fr); } }
+.panel { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: var(--surface); display: grid; gap: 10px; align-content: start; }
+.panel ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.panel li { font-size: 0.95rem; }
+.debate { display: grid; gap: 14px; margin-top: 56px; }
+
+/* principles */
+.pr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; }
+@media (max-width: 960px) { .pr { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pr { grid-template-columns: minmax(0, 1fr); } }
+.pr div { border-top: 1px solid var(--line-strong); padding-top: 12px; display: grid; gap: 6px; align-content: start; }
+.pr p { color: var(--muted); font-size: 0.95rem; }
+
+/* pilot */
+.phases { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.phases li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 4px 24px; padding: 18px 20px; border-top: 1px solid var(--line); }
+.phases li:first-child { border-top: 0; }
+.phases .when { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+.phases b { font-family: var(--font-display); font-size: 1.1rem; display: block; margin-bottom: 4px; }
+@media (max-width: 560px) { .phases li { grid-template-columns: minmax(0, 1fr); } }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.95rem; }
+th, td { text-align: left; padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: 0; background: var(--bg); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.ask { display: grid; gap: 12px; margin-top: 32px; }
+.ask ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; max-width: 70ch; }
+
+.src ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: 0.92rem; }
+.foot { max-width: 1040px; margin: 80px auto 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+.foot .credit { margin: 10px 0 0; }
+
+/* levels 3 to 5 */
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; justify-content: flex-start; height: auto; line-height: 1.4; padding: 10px 14px; }
+.quiz { border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; }
+.quiz .q-out { font-size: 0.93rem; color: var(--muted); min-height: 1.4em; }
+.quizzes { display: grid; gap: 14px; }
+table.cmp { min-width: 460px; }
+table.cmp tr.hl td { background: var(--choice-bg); color: var(--choice-ink); font-weight: 700; }
+table.cmp td.num, table.cmp th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.doors { display: grid; gap: 14px; }
+.door { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; background: var(--bg); }
+.door h3 { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.timecost { font-family: var(--font-mono); font-size: 0.85rem; color: var(--circ-ink); }
+.mini { font-size: 0.9rem; color: var(--muted); }
+.final { border: 2px solid var(--ink); border-radius: 12px; padding: 20px; display: grid; gap: 14px; }
+.kit { display: grid; gap: 40px; }
+.kit h3 + p { margin-top: 6px; }
+.kitblock { display: grid; gap: 14px; }
+details.dl { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+details.dl > summary { cursor: pointer; padding: 14px 16px; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; list-style-position: inside; min-height: 44px; }
+details.dl > div { padding: 0 16px 16px; display: grid; gap: 12px; }
+details.dl ul, details.dl ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+.keyline { font-size: 0.9rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <strong>Same Job, Different Odds</strong>
+  <nav aria-label="Sections">
+    <a href="#lesson">Lesson</a>
+    <a href="#path">The path</a>
+    <a href="#try">Try it</a>
+    <a href="#tracks">Tracks</a>
+    <a href="#history">Since 1964</a>
+    <a href="#principles">Principles</a>
+    <a href="#kit">Teacher kit</a>
+    <a href="#pilot">Pilot</a>
+    <a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" aria-labelledby="top">
+    <p class="eyebrow">Concept for a school or nonprofit pilot. Working title.</p>
+    <h1 id="top">Same job, different odds.</h1>
+    <p class="lede">An app for grades 6 to 12 where students climb five levels of simulations and earn awards for what they learn. It teaches the moves a student can make, the conditions that shape how those moves pay off, and the sixty years of public and community work since the War on Poverty that built the supports around them.</p>
+    <ul aria-label="Design constraints">
+      <li>Five levels, simulations and awards</li>
+      <li>Grades 6 to 8 and 9 to 12</li>
+      <li>Never asks about family income</li>
+      <li>Built for a shared, older phone</li>
+    </ul>
+  </section>
+
+  <section id="lesson" aria-labelledby="lesson-h">
+    <div class="head">
+      <h2 id="lesson-h">How a lesson works</h2>
+      <p>Most money lessons treat every student as if they start from the same place. This one makes the starting place part of the lesson, then ends with something the student can do.</p>
+    </div>
+    <ol class="loop">
+      <li><b>Live it</b><span>The student plays a character through a month of real decisions: a paycheck, a surprise bill, a loan offer.</span></li>
+      <li><b>Compare</b><span>A second character makes the same moves from different starting conditions, like bus access, a bank account and a family cushion.</span></li>
+      <li><b>Sort it</b><span>The student labels each difference as choice, circumstance or both, then checks the reasoning.</span></li>
+      <li><b>Take a move</b><span>Each level ends with one real action, often with a community partner, that unlocks the level’s top award.</span></li>
+    </ol>
+  </section>
+
+  <section id="path" aria-labelledby="path-h">
+    <div class="head">
+      <h2 id="path-h">The path: five levels</h2>
+      <p>Students advance by showing what they can do, not by reaching a number. Each level has a simulation, skill awards earned in the app, and a real-world award earned with a community partner. The path runs from earning and keeping money to building wealth and understanding upward mobility.</p>
+    </div>
+    <ol class="path" id="path-list"></ol>
+    <div class="callout neutral"><b>How points work.</b> Points and awards reward skills and reasoning, such as asking for a fee in dollars or sorting choice from circumstance. They never reward the ending balance. A character who starts with fewer advantages is never scored lower for it.</div>
+  </section>
+
+  <section id="try" aria-labelledby="try-h">
+    <div class="head">
+      <h2 id="try-h">Play all five levels</h2>
+      <p>This is a working sample of all five simulations, from “First Paycheck” to “From First Lease to First Deed.” Each level takes a few minutes, and the progress panel shows how points and awards work. Every dollar figure is illustrative and invented for the sample. In a real pilot they would be replaced with verified figures for the school’s community.</p>
+    </div>
+
+    <div class="lab">
+      <div class="hud" id="hud" aria-live="polite">
+        <div class="hud-top">
+          <div><span class="eyebrow">Your path</span><br><b id="hud-title">Level 1 of 5: Earn and Keep</b></div>
+          <div class="mono"><span id="xp">0</span> / <span id="xpmax">435</span> points</div>
+        </div>
+        <div class="meter" id="meter" role="progressbar" aria-label="Points earned" aria-valuemin="0" aria-valuemax="435" aria-valuenow="0"><div class="meter-fill" id="xpfill"></div></div>
+        <ul class="lv" id="hud-levels"></ul>
+        <div class="badges" id="badges"></div>
+      </div>
+
+      <div class="stage" id="s0">
+        <div class="stage-title"><h3>Level 1. Month 1. Two students, one job.</h3><span class="mono">Step 1 of 3</span></div>
+        <p>Maya and Devon are both 16 and both just started at the same grocery store: 15 hours a week at $14 an hour. Their jobs are identical. Their starting conditions are not.</p>
+        <div class="pair" id="chars"></div>
+        <div class="ledger" id="ledger" role="table" aria-label="Month 1 money for Maya and Devon"></div>
+        <div class="callout" id="gap"></div>
+        <div class="stage">
+          <p><b>Your move.</b> Maya and Devon each decide to save the same share of what is left. How much should they save?</p>
+          <div class="btns" id="share-btns" role="group" aria-label="Share of leftover money to save"></div>
+          <p class="muted small" id="share-out" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="stage" id="s1" hidden>
+        <div class="stage-title"><h3>Level 2. Month 2. The phone screen cracks.</h3><span class="mono">Step 2 of 3</span></div>
+        <p>Repair costs $140, and both need a working phone for work schedules. Pick one move. It plays out for both of them.</p>
+        <div class="btns" id="move-btns" role="group" aria-label="How to pay for the repair"></div>
+        <div class="pair" id="res" aria-live="polite"></div>
+        <div class="callout neutral" id="verdict" hidden></div>
+        <div class="rate" id="rate" hidden>
+          <p><b>Quick check.</b> A storefront lender charges $15 for every $100 borrowed for two weeks. About what yearly rate is that?</p>
+          <div class="btns" id="rate-btns" role="group" aria-label="Yearly rate"></div>
+          <p class="small muted" id="rate-out" aria-live="polite"></p>
+        </div>
+        <div class="btns"><button class="btn primary" id="to-sort" type="button" hidden>Sort what happened</button></div>
+      </div>
+
+      <div class="stage" id="s2" hidden>
+        <div class="stage-title"><h3>Sort it out.</h3><span class="mono">Step 3 of 3</span></div>
+        <p>For each difference, decide whether it came from a <b>choice</b>, from <b>circumstance</b>, or from <b>both</b>. Then check your sorting.</p>
+        <div class="sort" id="sort"></div>
+        <div class="btns">
+          <button class="btn primary" id="check" type="button" disabled>Check my sorting</button>
+        </div>
+        <div id="after" hidden class="stage">
+          <div class="callout neutral" id="levelup"></div>
+          <h3>Four moves to try this week</h3>
+          <div class="moves" id="moves"></div>
+          <div class="btns">
+            <button class="btn primary" id="to-l3" type="button">Continue to Level 3</button>
+            <button class="btn" id="again" type="button">Start over with different choices</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" id="s3" hidden></div>
+      <div class="stage" id="s4" hidden></div>
+      <div class="stage" id="s5" hidden></div>
+      <div class="final" id="final" hidden aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="tracks" aria-labelledby="tracks-h">
+    <div class="head">
+      <h2 id="tracks-h">Two tracks, one path</h2>
+      <p>Both tracks climb the same five levels. Every unit pairs one idea about how the system works with one move the student can make, and shows which level it feeds. Students always get both halves.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Grade band">
+      <button class="btn" role="tab" id="tab-ms" data-track="ms" aria-selected="true" aria-controls="panel" type="button">Middle school, grades 6 to 8</button>
+      <button class="btn" role="tab" id="tab-hs" data-track="hs" aria-selected="false" aria-controls="panel" tabindex="-1" type="button">High school, grades 9 to 12</button>
+    </div>
+    <p class="track-note" id="track-note"></p>
+    <div class="units" id="panel" role="tabpanel" aria-labelledby="tab-ms"></div>
+  </section>
+
+  <section id="history" aria-labelledby="history-h">
+    <div class="head">
+      <h2 id="history-h">Standing on sixty years of work</h2>
+      <p>Since President Johnson declared a war on poverty in 1964, the country and its communities have tried many ways to help people move up. The app organizes that history into four strands, and every level draws on them. Students learn what each strand is for, who runs it near them, and how to use it.</p>
+    </div>
+    <div class="strands" id="strand-btns" role="group" aria-label="Filter the timeline by strand"></div>
+    <p class="strand-desc" id="strand-desc"></p>
+    <ol class="tl" id="tl"></ol>
+
+    <div class="debate">
+      <h2>What the evidence says, and where people disagree</h2>
+      <p class="muted" style="max-width: 64ch">Economists and policy groups read the same decades of data differently. The app teaches students to compare the evidence instead of picking a side.</p>
+      <div class="cols2">
+        <div class="panel">
+          <h3>Supporters of the programs point to</h3>
+          <ul>
+            <li>On an anchored version of the Supplemental Poverty Measure, poverty fell nearly 40 percent from 1967 to 2012. Without taxes and transfers it would have stayed roughly flat. <a href="https://socialwork.columbia.edu/news/new-study-shows-crucial-role-safety-net-lowering-us-poverty-rates" target="_blank" rel="noopener">Columbia University</a></li>
+            <li>The expanded Child Tax Credit cut child poverty by 43 percent in 2021 on its own, and child poverty reached a record low. <a href="https://www.povertycenter.columbia.edu/publication/2021-child-poverty-reduction" target="_blank" rel="noopener">Columbia University</a></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Critics of the programs point to</h3>
+          <ul>
+            <li>A Cato Institute brief finds poverty after taxes and transfers fell from 48.5 percent in 1939 to 19.5 percent in 1963, before the War on Poverty, and argues the pace did not speed up afterward. <a href="https://www.cato.org/research-briefs-economic-policy/poverty-dependency-united-states-1939-2023.md" target="_blank" rel="noopener">Cato Institute</a></li>
+            <li>The same brief reports that adults of working age who get more than half their household income from government rose from under 3 percent in 1939 to 1959 to between 6.8 and 11.3 percent from 1972 to 2023.</li>
+            <li>A Heritage Foundation commentary argues the programs cost a great deal without helping people become self-supporting, and credits the 1996 work requirements. <a href="https://www.heritage.org/poverty-and-inequality/commentary/assessing-the-great-society" target="_blank" rel="noopener">Heritage Foundation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Where the evidence is limited</h3>
+        <ul>
+          <li>The measures differ. The official measure compares cash income before taxes to a threshold. The anchored supplemental measure counts income after taxes plus benefits like food stamps and the Earned Income Tax Credit, so the two can tell different stories.</li>
+          <li>Official poverty fell from nearly 20 percent in 1964 to 10.2 percent in 2025. The Supplemental Poverty Measure for 2025 is 13.1 percent. Two measures give two numbers.</li>
+          <li>The Cato authors say they cannot establish what would have happened after 1963 without the programs, and that slower economic growth could have stalled incomes regardless.</li>
+        </ul>
+      </div>
+      <div class="callout neutral"><b>How the app handles it.</b> High school students read short excerpts from both sides, check which measure each one uses, and write what evidence would change their mind. Middle school students compare two simple claims about what helps, and ask who is telling the story and what is left out. The app never tells a student which side is right.</div>
+    </div>
+  </section>
+
+  <section id="principles" aria-labelledby="pr-h">
+    <div class="head">
+      <h2 id="pr-h">Design principles</h2>
+      <p>These are the commitments a school or nonprofit would reasonably ask about before agreeing to a pilot.</p>
+    </div>
+    <div class="pr">
+      <div><h3>Characters carry the story</h3><p>Students never enter family income, an address or a hardship. They see themselves in a character without having to disclose anything.</p></div>
+      <div><h3>Points reward skill, not the balance</h3><p>Awards go to reasoning and real-world moves. The ending balance of a simulation is never scored, so a harder starting point never means a lower grade.</p></div>
+      <div><h3>Explain the system without blaming the kid</h3><p>Every unit shows how the system works and then gives the student a move they control. Neither half is taught alone.</p></div>
+      <div><h3>Teach the debate</h3><p>History units show evidence from supporters and critics of anti-poverty programs and teach students to weigh it. No party line.</p></div>
+      <div><h3>Built for a shared, older phone</h3><p>Targets: light pages, low data use, and a working lesson on the oldest device in the room. No bank account, credit card or private bedroom is assumed.</p></div>
+      <div><h3>Minimal data, no student accounts</h3><p>Teacher-run sessions with a class code. No names collected. Reviewed with the district privacy officer before use, including COPPA obligations for students under 13.</p></div>
+      <div><h3>Local numbers, verified</h3><p>Scenarios use real wage, rent and transit figures for the community, drawn from public sources like Census data and state labor statistics, and checked before students see them.</p></div>
+      <div><h3>Co-designed with partners</h3><p>Teachers and families with lived experience review each scenario for realism and tone, and are paid for their time. Local organizations host the real-world moments.</p></div>
+    </div>
+  </section>
+
+  <section id="kit" aria-labelledby="kit-h">
+    <div class="head">
+      <h2 id="kit-h">Teacher and partner kit</h2>
+      <p>What a teacher and a community partner would receive for a pilot. These are drafts for teachers and partners to review and change. They are not finished curriculum.</p>
+    </div>
+    <div class="kit">
+
+      <div class="kitblock">
+        <h3>Teacher guide: one 45-minute session per level</h3>
+        <ol class="phases" style="margin:0">
+          <li><span class="when">5 min</span><div><b>Launch</b>Put one question on the board, such as “Can two people do the same job and keep different amounts?” Take a few quick answers without correcting them.</div></li>
+          <li><span class="when">15 min</span><div><b>Play in pairs</b>Students work through the level on one device. Pairs work well here because they have to say their reasoning out loud.</div></li>
+          <li><span class="when">10 min</span><div><b>Compare</b>Back as a class: what did the two characters have to work with, and what did each do with it?</div></li>
+          <li><span class="when">10 min</span><div><b>Sort and argue</b>Pick the one sorting item where pairs disagreed and have two pairs make their case.</div></li>
+          <li><span class="when">5 min</span><div><b>Choose a move</b>Each student picks one of the four moves and writes down when they will do it.</div></li>
+        </ol>
+        <p class="mini">Care points for every level: never ask students to share their own family’s money. Let them speak through the characters. A student may recognize themselves in Devon, and the sample is built so they never have to say so.</p>
+        <div class="doclist" style="display:grid;gap:10px">
+          <details class="dl"><summary>Level 1, Earn and Keep</summary><div>
+            <p><b>Goal.</b> Students can explain why two people in identical jobs keep different amounts, and name one move that protects their own money.</p>
+            <p><b>Discuss.</b></p>
+            <ol><li>Which differences in Maya’s and Devon’s months did either of them choose?</li><li>If you could change one rule or service in their town to close the gap, what would you change and why?</li><li>Why does saving the same share leave different dollars?</li></ol>
+            <p><b>Listen for.</b> Students who separate “paid the same” from “kept the same,” and students who explain the gap by blaming Devon instead of looking at the amber rows.</p>
+          </div></details>
+          <details class="dl"><summary>Level 2, Protect</summary><div>
+            <p><b>Goal.</b> Students can turn a loan fee into a yearly rate and say how a cushion changes a surprise bill.</p>
+            <p><b>Discuss.</b></p>
+            <ol><li>Why did the same repair cost the two characters different amounts?</li><li>Why is a $15 fee on $100 hard to judge without the yearly rate?</li><li>What would make a cheaper loan easier to get?</li></ol>
+            <p><b>Listen for.</b> Students who understand that two weeks fits into a year 26 times. Watch for “Devon should have saved more,” and ask what he could have saved from.</p>
+          </div></details>
+          <details class="dl"><summary>Level 3, Skill Up</summary><div>
+            <p><b>Goal.</b> Students can compare training paths on cost, time given up, aid and pay, and know that aid forms are a move they control.</p>
+            <p><b>Discuss.</b></p>
+            <ol><li>Which path costs the most today, and which pays the most in ten years?</li><li>Why did skipping the aid form cost Devon so much?</li><li>What would you want to know about a real program before paying for it?</li></ol>
+            <p><b>Listen for.</b> Students who notice that the degree is a bet that depends on finishing. Be ready to say that more education does not pay off equally everywhere, and that the sample’s numbers are invented.</p>
+          </div></details>
+          <details class="dl"><summary>Level 4, Leverage</summary><div>
+            <p><b>Goal.</b> Students can map where help exists nearby and explain why checking the full picture matters before a raise.</p>
+            <p><b>Discuss.</b></p>
+            <ol><li>Maya and Devon knocked on the same doors. Why did it take Devon longer?</li><li>Why can a raise leave someone with less each month?</li><li>What is a small, specific way to ask a stranger for advice?</li></ol>
+            <p><b>Listen for.</b> Students who see time as a cost. Be clear that the sample’s rule is simplified: real programs differ, and some phase out slowly. The lesson is to check, not to turn raises down.</p>
+          </div></details>
+          <details class="dl"><summary>Level 5, Build Wealth</summary><div>
+            <p><b>Goal.</b> Students can explain equity and name three things that shape who can build wealth through a home.</p>
+            <p><b>Discuss.</b></p>
+            <ol><li>What made it possible for each character to buy, or not yet?</li><li>Why did the same effort produce different home values?</li><li>What does the 1968 Fair Housing Act have to do with a home’s value today?</li></ol>
+            <p><b>Listen for.</b> Students who hold two ideas at once: habits like building credit matter, and so does where a home sits. Neighborhood outcomes are a place where thoughtful people disagree about causes, so use both sources in the evidence section.</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="kitblock">
+        <h3>Partner moment kit</h3>
+        <p class="muted" style="max-width:64ch">Each level ends with one real-world award earned with a community partner. Ask partners to bring a made-up household, never a real client’s information, and students never share personal financial details with a partner.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Level and award</th><th>Partner</th><th>What the student does</th><th>What the partner brings</th><th>How it is confirmed</th></tr></thead>
+          <tbody>
+            <tr><td>1. Account Opener</td><td>Credit union or bank staffer</td><td>Walks through the steps and fees of a youth account, and asks whether a parent or guardian must co-sign</td><td>A one-page list of youth account requirements and fees</td><td>Partner or teacher initials a card</td></tr>
+            <tr><td>2. Fee Checker</td><td>Community financial counselor</td><td>Reads a sample credit report and turns a sample loan fee into a yearly rate</td><td>Sample documents with invented data</td><td>Partner or teacher initials a card</td></tr>
+            <tr><td>3. Program Visit</td><td>Community college or workforce board advisor</td><td>Visits a program, in person or online, and asks the two questions from the level</td><td>A fact sheet with cost, length, completion rate and graduate earnings</td><td>Advisor or teacher initials a card</td></tr>
+            <tr><td>4. Benefits Check</td><td>Community action agency or library staffer</td><td>Runs an invented household through a screening tool and reads the result</td><td>The tool and a plain explanation of what it can and cannot say</td><td>Partner or teacher initials a card</td></tr>
+            <tr><td>5. Founder Interview</td><td>Local business owner or community lender</td><td>Interviews them with five prepared questions</td><td>20 to 30 minutes and an honest story of how they started</td><td>Teacher initials a card</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mini">Confirmation is a signed or initialed card kept by the teacher. The app records no names and the partner never receives student information.</p>
+      </div>
+
+      <div class="kitblock">
+        <h3>The eight-question check</h3>
+        <p class="muted" style="max-width:64ch">Students answer the same eight questions before the pilot and after it, with no names attached. The teacher compares class totals. An answer key follows.</p>
+        <ol id="check8" style="margin:0;padding-left:1.3rem;display:grid;gap:14px;max-width:72ch">
+          <li>A worker earns $14 an hour for 30 hours, but the paycheck is less than $420. What is the main reason?<br><span class="mini">(a) The boss made a mistake. (b) Taxes and other withholdings come out before pay. (c) Employers pay less in the first month.</span></li>
+          <li>A storefront lender charges $10 for every $100 borrowed for two weeks. About what yearly rate is that?<br><span class="mini">(a) 10%. (b) 26%. (c) 260%.</span></li>
+          <li>What is a cushion, or emergency savings, mainly for?<br><span class="mini">(a) Buying things on sale. (b) Covering a surprise bill without borrowing. (c) Paying taxes.</span></li>
+          <li>A checking account charges $8 a month unless you keep $500 in it. You usually have about $120. About what does the account cost for a year?<br><span class="mini">(a) $96. (b) $8. (c) $500.</span></li>
+          <li>Which of these usually does not have to be repaid?<br><span class="mini">(a) A student loan. (b) A payday loan. (c) A need-based grant, such as a Pell Grant.</span></li>
+          <li>A training program costs $3,000 and raises your pay by $2 an hour. You work 30 hours a week. About how many weeks of the higher pay does it take to earn back the cost?<br><span class="mini">(a) 50. (b) 5. (c) 500.</span></li>
+          <li>A raise sometimes leaves a household with less money each month. Which is the best explanation?<br><span class="mini">(a) Some programs stop helping at an income cutoff. (b) Raises are always taxed at 100%. (c) Bosses cut hours after a raise.</span></li>
+          <li>What is home equity?<br><span class="mini">(a) The price you paid. (b) Your monthly payment. (c) What the home is worth minus what you still owe.</span></li>
+        </ol>
+        <details class="dl"><summary>Answer key</summary><div>
+          <p class="keyline">1 b. 2 c (two weeks fits into a year 26 times, and 26 × 10% is 260%). 3 b. 4 a (12 × $8 is $96). 5 c. 6 a ($2 × 30 hours is $60 a week, and $3,000 ÷ $60 is 50 weeks). 7 a. 8 c.</p>
+        </div></details>
+        <h3 style="margin-top:8px">Confidence check</h3>
+        <p class="muted" style="max-width:64ch">Students rate each statement from 1 (not at all sure) to 4 (very sure), before and after.</p>
+        <ul style="margin:0;padding-left:1.2rem;display:grid;gap:6px;max-width:72ch">
+          <li>I know what I would do if a bill I did not expect shows up.</li>
+          <li>I know what I would do if a loan offer asks for a fee.</li>
+          <li>I know how to find out what help is available near me.</li>
+          <li>I know how to compare two ways to get training.</li>
+        </ul>
+      </div>
+
+      <div class="kitblock">
+        <h3>Standards crosswalk</h3>
+        <p class="muted" style="max-width:64ch">A first pass at matching each level to the six topic areas in the 2021 National Standards for Personal Financial Education from the Council for Economic Education and Jump$tart. It matches areas only. Matching individual benchmarks needs the school’s own state standards and a teacher’s review.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Level</th><th>National standards topic areas</th></tr></thead>
+          <tbody>
+            <tr><td>1. Earn and Keep</td><td>Earning income. Spending.</td></tr>
+            <tr><td>2. Protect</td><td>Managing credit. Managing risk. Saving.</td></tr>
+            <tr><td>3. Skill Up</td><td>Earning income.</td></tr>
+            <tr><td>4. Leverage</td><td>Earning income. Managing risk.</td></tr>
+            <tr><td>5. Build Wealth</td><td>Saving. Investing. Managing credit.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mini">State example: Florida law requires one-half credit in personal financial literacy and money management for students entering grade 9 in 2023-24 or later (section 1003.4282(3)(h) of the 2025 Florida Statutes). Check the current text and the state’s course standards before citing it to a school.</p>
+      </div>
+
+      <div class="kitblock">
+        <h3>Privacy, data and access</h3>
+        <ul style="margin:0;padding-left:1.2rem;display:grid;gap:8px;max-width:72ch">
+          <li><b>No accounts, no names.</b> The app never asks for family income, an address or a hardship. A pilot build would be run by the teacher with a class code.</li>
+          <li><b>This sample keeps nothing.</b> It stores nothing on the device and sends nothing anywhere. It does load fonts from Google Fonts, which is a request to a third party. A pilot build would bundle its fonts or use system fonts.</li>
+          <li><b>Students under 13.</b> Federal rules known as COPPA govern online services that collect personal information from children under 13. A middle school pilot would be reviewed with the district privacy officer before any student uses it.</li>
+          <li><b>Class-level measures only.</b> The pilot counts how many students reach each level and where they stall. It does not keep individual records.</li>
+          <li><b>Light by design, not yet tested on old phones.</b> <span id="sizenote">This sample page is about 120 KB of HTML, or about 36 KB compressed, plus web fonts.</span> Testing on the oldest device in each room is part of the pilot.</li>
+          <li><b>What “verified” means.</b> Every real figure gets a source, a date, a link and a reviewer’s name, and is rechecked each year. None of the sample’s figures have that. They are invented.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="pilot" aria-labelledby="pilot-h">
+    <div class="head">
+      <h2 id="pilot-h">Pilot plan</h2>
+      <p>A small, measured pilot is easier for a school to approve and gives a nonprofit evidence to point to. This version runs about 18 weeks and covers Levels 1 to 3.</p>
+    </div>
+    <ol class="phases">
+      <li><span class="when">Weeks 1 to 4</span><div><b>Co-design</b>Two teachers and four to six families or young people review the sample, the five-level path and the awards. They flag anything unrealistic, stigmatizing or missing, and name which community partners to invite.</div></li>
+      <li><span class="when">Weeks 5 to 8</span><div><b>Build</b>Levels 1 to 3 rebuilt with verified local figures in place of the sample’s invented ones. The teacher guides, partner kit, eight-question check and standards map drafted above are reviewed with the teachers and partners, then finalized. Levels 4 and 5 stay as the sample unless the pilot expands.</div></li>
+      <li><span class="when">Weeks 9 to 16</span><div><b>Pilot</b>One middle school class and one high school class, one 45-minute session a week, on the devices already in the room. Each class works through Levels 1 to 3 and completes at least one partner moment.</div></li>
+      <li><span class="when">Weeks 17 to 18</span><div><b>Review</b>Compare results, collect teacher, student and partner feedback, and decide whether to expand, revise or stop.</div></li>
+    </ol>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>What we measure</th><th>How</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Concept understanding</td><td>The same eight-question check before and after, with no names attached</td><td>Shows whether students can explain fees, credit and cushions in their own words</td></tr>
+          <tr><td>Confidence in a next step</td><td>A short “I know what I would do if…” scale</td><td>The goal is action, so knowledge alone is not enough</td></tr>
+          <tr><td>Progression</td><td>How many students reach each level, and where they stall</td><td>Shows which simulations are too hard, too easy or unclear</td></tr>
+          <tr><td>Partner moments</td><td>How many were completed, plus partner and teacher feedback</td><td>Tests whether the community side is workable for a school</td></tr>
+          <tr><td>Fit for the classroom</td><td>Teacher notes after each session</td><td>Tells us whether it saves or costs the teacher time</td></tr>
+          <tr><td>Technical access</td><td>Load time and completion on the oldest device in each room</td><td>A lesson that fails on a shared phone fails the audience it is for</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ask">
+      <h3>Questions for a partner</h3>
+      <ul>
+        <li>Which community’s wage, rent and transit data should the scenarios use?</li>
+        <li>Which state personal finance standards does the school need to meet?</li>
+        <li>Which local organizations could host a partner moment: a credit union, a community college, a community action agency, a library?</li>
+        <li>Who reviews privacy and consent, and how long does that usually take?</li>
+        <li>What devices and connectivity do students actually have in the room?</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sources" class="src" aria-labelledby="src-h">
+    <div class="head">
+      <h2 id="src-h">Sources</h2>
+      <p>Checked on December 10, 2026: the timeline entries for 1968, 1972, 1975, 1981, 1994, 1996, 2010, 2014 and 2021 to 2022 now link to government, research or news sources. Still to check against a primary source before students see them: the 1964 Food Stamp Act and 1965 entries, which rest on secondary sources, and the 2018 Opportunity Atlas entry, which has one source. Also check the current status of the CDFI Fund. A March 2025 executive order reportedly directed several agencies, including it, to be reduced as far as the law allows, and that report has not been confirmed at a primary source. Medicaid expansion differs by state.</p>
+    </div>
+    <ul id="src-list"></ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  Concept for discussion. Every dollar figure in the sample levels is invented and illustrative, and none is drawn from a real person or community. Local figures would be verified against public sources before reaching students.
+  <p class="credit">Built by Amy Smith with AI assistance (Claude, by Anthropic). <a href="https://www.linkedin.com/in/amy-smithfl2026" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/amy-ai-transformation" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id) { return document.getElementById(id); }
+  function money(n) { var r = Math.round(n); return (r < 0 ? '−' : '') + '$' + Math.abs(r).toLocaleString('en-US'); }
+  function reveal(el) {
+    el.hidden = false;
+    setTimeout(function () { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, 60);
+  }
+
+  /* ---------- the five levels ---------- */
+  var LEVELS = [
+    { name: 'Earn and Keep', concept: 'Income, taxes, fees and where your money lives.', sim: 'First Paycheck', simd: 'Play a month at a first job and see where each dollar goes.', awards: ['Cushion Builder', 'Account Opener (real-world)'], partner: 'A credit union or bank staffer walks through opening a youth account.', strands: ['Support', 'Assets'], play: true },
+    { name: 'Protect', concept: 'Cushions, credit and borrowing.', sim: 'The Cracked Screen', simd: 'A surprise bill hits two characters with different safety nets. Compare storefront loans, savings and family help.', awards: ['Rate Reader', 'System Reader', 'Fee Checker (real-world)'], partner: 'A community financial counselor explains credit reports and safe borrowing.', strands: ['Support', 'Assets'], play: true },
+    { name: 'Skill Up', concept: 'Upskilling, wages and the return on training.', sim: 'Paths to $20 an Hour', simd: 'Weigh a certificate, a degree and working up at the same job, with time, cost, grant aid and pay on the line.', awards: ['Aid Finder', 'Pathway Planner', 'Program Visit (real-world)'], partner: 'A community college or workforce board advisor maps real local programs.', strands: ['Skills', 'Community'], play: true },
+    { name: 'Leverage', concept: 'Using resources, public supports and networks.', sim: 'The Help Map', simd: 'Combine public programs, school and library resources and a mentor to solve a month that does not add up.', awards: ['Resource Mapper', 'Connector', 'Benefits Check (real-world)'], partner: 'A community action agency or library staffer shows what is available nearby.', strands: ['Support', 'Community'], play: true },
+    { name: 'Build Wealth', concept: 'Assets, ownership, housing and upward mobility.', sim: 'From First Lease to First Deed', simd: 'Follow two characters over ten years through renting, building credit and buying a first home, and see how neighborhood shapes the odds. Starting a business comes through the Founder Interview.', awards: ['Asset Builder', 'Opportunity Mapper', 'Founder Interview (real-world)'], partner: 'A local business owner or community lender shares how they started.', strands: ['Assets', 'Community'], play: true }
+  ];
+  $('path-list').innerHTML = LEVELS.map(function (l, i) {
+    return '<li class="lvl"><div><div class="n">Level ' + (i + 1) + '</div><div class="name">' + l.name + '</div></div>' +
+      '<div class="body"><p class="concept">' + l.concept + '</p>' +
+      '<div class="kvgrid"><div class="kv"><b>Simulation</b><span><strong>' + l.sim + '.</strong> ' + l.simd + '</span></div>' +
+      '<div class="kv"><b>Community partner moment</b><span>' + l.partner + '</span></div></div>' +
+      '<div class="kvgrid"><div class="kv"><b>Awards</b><div class="chips">' + l.awards.map(function (a) { return '<span class="chip award">' + a + '</span>'; }).join('') + '</div></div>' +
+      '<div class="kv"><b>Draws on these strands</b><div class="chips">' + l.strands.map(function (s) { return '<span class="chip">' + s + '</span>'; }).join('') + '</div></div></div>' +
+      (l.play ? '<a href="#try">Play it below</a>' : '') + '</div></li>';
+  }).join('');
+
+  /* ---------- scenario data ---------- */
+  var GROSS = 840, FICA = 64, TAKE = GROSS - FICA, PHONE = 25, OTHER = 250, REPAIR = 140, RATE = 0.15, MAXXP = 0;  /* MAXXP is totaled after the level data below */
+  var C = {
+    maya: { name: 'Maya', transport: 20, fees: 0, family: true,
+      conds: [['Transit', 'Bus stop is a 5 minute walk away'], ['Banking', 'Free checking account, paid by direct deposit'], ['Safety net', 'Household could cover a $140 surprise']] },
+    devon: { name: 'Devon', transport: 60, fees: 23, family: false,
+      conds: [['Transit', 'Nearest bus stop is 40 minutes away'], ['Banking', 'No account, paid by paper check'], ['Safety net', 'No spare cash at home this month']] }
+  };
+  C.maya.left = TAKE - C.maya.transport - C.maya.fees - PHONE - OTHER;
+  C.devon.left = TAKE - C.devon.transport - C.devon.fees - PHONE - OTHER;
+  var gapAmt = C.maya.left - C.devon.left;
+
+  function freshLv() { return { sel: {}, quiz: {}, answers: {}, checked: false }; }
+  function freshState() { return { share: null, move: null, rate: null, answers: {}, checked: false, lv: { 3: freshLv(), 4: freshLv(), 5: freshLv() } }; }
+  var state = freshState();
+
+  var chars = '';
+  ['maya', 'devon'].forEach(function (k) {
+    var c = C[k];
+    chars += '<div class="char"><h3>' + c.name + '</h3><dl>' +
+      c.conds.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') +
+      '</dl></div>';
+  });
+  $('chars').innerHTML = chars;
+
+  var rows = [
+    { k: 'Pay for 4 weeks', m: GROSS, d: GROSS },
+    { k: 'Social Security and Medicare', m: -FICA, d: -FICA },
+    { k: 'Take-home pay', m: TAKE, d: TAKE, strong: true },
+    { k: 'Getting to work', m: -C.maya.transport, d: -C.devon.transport, diff: true, note: 'Maya has a youth bus pass. Devon pays a friend for gas.' },
+    { k: 'Cashing the check, paying bills', m: -C.maya.fees, d: -C.devon.fees, diff: true, note: 'Maya has direct deposit. Devon pays a check-cashing fee and buys money orders.' },
+    { k: 'Phone plan', m: -PHONE, d: -PHONE },
+    { k: 'Food, fun and everything else', m: -OTHER, d: -OTHER },
+    { k: 'Left at the end of the month', m: C.maya.left, d: C.devon.left, strong: true }
+  ];
+  var lh = '<div class="lrow head-row" role="row"><span role="columnheader">Month 1</span><span class="v" role="columnheader">Maya</span><span class="v" role="columnheader">Devon</span></div>';
+  rows.forEach(function (r) {
+    lh += '<div class="lrow' + (r.strong ? ' strong' : '') + (r.diff ? ' diff' : '') + '" role="row">' +
+      '<span role="cell">' + r.k + '</span><span class="v" role="cell">' + money(r.m) + '</span><span class="v" role="cell">' + money(r.d) + '</span>' +
+      (r.note ? '<span class="note">' + r.note + '</span>' : '') + '</div>';
+  });
+  $('ledger').innerHTML = lh;
+  $('gap').innerHTML = 'Same job, same hours, same spending on food and fun. Devon ends the month with <span class="mono">' + money(gapAmt) + '</span> less. The amber rows are circumstances, not choices.';
+
+  /* ---------- sorting data ---------- */
+  var items = [
+    { t: 'Maya paid $0 to cash her paycheck. Devon paid $23.', a: 'circ', why: 'Free accounts depend on having the right ID, an adult to co-sign if you are under 18, and a bank that serves your area. None of that is earned by working harder.' },
+    { t: 'Maya’s commute cost $40 less a month.', a: 'circ', why: 'Where a bus line runs was decided long before either of them had a job.' },
+    { t: 'Both saved the same share of what was left.', a: 'choice', why: 'This was the one decision they made. The share is a choice even though the dollars came out different.' },
+    { t: 'Maya’s family could cover the repair. Devon’s could not.', a: 'circ', why: 'A cushion at home works like free insurance, and it does not depend on anything the student did.' },
+    { t: 'Asking for the fee in dollars and the due date before agreeing to a loan.', a: 'choice', why: 'This is a skill that can be taught, and it protects people in every situation.' },
+    { t: 'Having to pick between a $21 fee and going without a working phone.', a: 'both', why: 'Circumstance narrowed the options and the student still chose among them. Research on scarcity suggests money stress can narrow attention to the immediate problem, which is one reason a cushion matters.' }
+  ];
+  var labels = { choice: 'Choice', circ: 'Circumstance', both: 'Both' };
+  function matches() {
+    var n = 0;
+    items.forEach(function (it, i) { if (state.answers[i] === it.a) n++; });
+    return n;
+  }
+
+  /* ---------- progress panel ---------- */
+  var BADGES = ['Cushion Builder', 'Rate Reader', 'System Reader', 'Aid Finder', 'Pathway Planner', 'Resource Mapper', 'Connector', 'Asset Builder', 'Opportunity Mapper'];
+  function recompute() {
+    var xp = 0, earned = {};
+    if (state.share !== null) { xp += 10; if (shares[state.share][0] > 0) { xp += 15; earned['Cushion Builder'] = true; } }
+    if (state.move !== null) xp += 10;
+    if (state.rate === 'correct') { xp += 15; earned['Rate Reader'] = true; }
+    if (state.checked) { var m = matches(); xp += m * 10; if (m >= 5) { xp += 25; earned['System Reader'] = true; } }
+    [3, 4, 5].forEach(function (n) {
+      var L = state.lv[n], cfg = LCFG[n];
+      cfg.decisions.forEach(function (d) { var v = L.sel[d.id]; if (d.multi ? (v && v.length) : v) xp += 10; });
+      cfg.quizzes.forEach(function (q) { if (L.quiz[q.id] === 'correct') { xp += 15; earned[q.badge] = true; } });
+      if (L.checked) xp += matchesFor(cfg, L) * 10;
+    });
+    var done = [state.share !== null, state.checked, state.lv[3].checked, state.lv[4].checked, state.lv[5].checked];
+    var cur = done.indexOf(false);
+    $('xp').textContent = xp;
+    $('xpfill').style.width = Math.min(100, xp / MAXXP * 100) + '%';
+    $('meter').setAttribute('aria-valuenow', xp);
+    $('hud-title').textContent = cur === -1
+      ? 'All five levels complete.'
+      : 'Level ' + (cur + 1) + ' of 5: ' + LEVELS[cur].name;
+    $('hud-levels').innerHTML = LEVELS.map(function (l, i) {
+      var cls = done[i] ? 'done' : (i === cur ? 'cur' : 'locked');
+      return '<li class="' + cls + '"><b>' + (done[i] ? 'LEVEL ' + (i + 1) + ' DONE' : (i === cur ? 'LEVEL ' + (i + 1) + ' NOW' : 'LEVEL ' + (i + 1) + ' LOCKED')) + '</b>' + l.name + '</li>';
+    }).join('');
+    $('badges').innerHTML = BADGES.map(function (b) {
+      return '<span class="badge' + (earned[b] ? ' on' : '') + '">' + b + (earned[b] ? '' : ' (not yet)') + '</span>';
+    }).join('');
+    return { xp: xp, earned: earned };
+  }
+
+  /* ---------- step 1: share ---------- */
+  var shares = [[0, 'Save nothing'], [0.25, 'Save a quarter'], [0.5, 'Save half']];
+  shares.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = s[1]; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { pickShare(i); });
+    $('share-btns').appendChild(b);
+  });
+  function saved(k) { return Math.round(C[k].left * shares[state.share][0]); }
+  function pressed(container, idx) {
+    Array.prototype.forEach.call(container.children, function (b, i) { b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
+  }
+  function pickShare(i) {
+    state.share = i; state.move = null; state.answers = {}; state.checked = false;
+    pressed($('share-btns'), i);
+    var ms = saved('maya'), ds = saved('devon');
+    $('share-out').textContent = shares[i][0] === 0
+      ? 'Neither of them has anything set aside going into month 2.'
+      : 'Same share, different dollars. Maya has ' + money(ms) + ' saved and Devon has ' + money(ds) + ', because there was less left to share.';
+    $('res').innerHTML = ''; $('verdict').hidden = true; $('to-sort').hidden = true; $('rate').hidden = true;
+    pressed($('move-btns'), -1);
+    $('s2').hidden = true; $('after').hidden = true; buildSort();
+    recompute();
+    if ($('s1').hidden) reveal($('s1'));
+  }
+
+  /* ---------- step 2: repair ---------- */
+  var moves = [['savings', 'Pay from savings'], ['family', 'Ask family for help'], ['loan', 'Take a storefront loan']];
+  moves.forEach(function (m, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = m[1]; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { pickMove(i); });
+    $('move-btns').appendChild(b);
+  });
+  function resolve(k, move) {
+    var c = C[k], s = saved(k), use = 0, borrowed = 0, lines = [];
+    if (move === 'savings') {
+      use = Math.min(s, REPAIR); borrowed = REPAIR - use;
+      if (borrowed === 0) lines.push('Paid the full ' + money(REPAIR) + ' from savings.');
+      else if (use > 0) lines.push('Savings covered ' + money(use) + '. Still missing: ' + money(borrowed) + '.');
+      else lines.push('Nothing was saved, so all ' + money(REPAIR) + ' was still missing.');
+    } else if (move === 'family') {
+      if (c.family) lines.push('Family covered the full ' + money(REPAIR) + '. Savings stayed untouched.');
+      else { borrowed = REPAIR; lines.push('Nobody at home had ' + money(REPAIR) + ' to spare this month.'); }
+    } else {
+      borrowed = REPAIR; lines.push('Went straight to a storefront lender. Savings stayed untouched.');
+    }
+    var fee = Math.round(borrowed * RATE);
+    if (borrowed > 0) lines.push('Borrowed ' + money(borrowed) + ' from a storefront lender. Fee: ' + money(fee) + ' for two weeks.');
+    return { left: s - use, fee: fee, owed: borrowed > 0 ? borrowed + fee : 0, lines: lines, borrowed: borrowed };
+  }
+  function pickMove(i) {
+    state.move = i; state.answers = {}; state.checked = false;
+    pressed($('move-btns'), i);
+    var out = { maya: resolve('maya', moves[i][0]), devon: resolve('devon', moves[i][0]) };
+    var h = '';
+    ['maya', 'devon'].forEach(function (k) {
+      var r = out[k];
+      h += '<div class="res"><h3>' + C[k].name + '</h3><ul>' + r.lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
+        '<div class="nums"><div><span>Savings left</span><b>' + money(r.left) + '</b></div>' +
+        '<div><span>Loan fees paid</span><b>' + money(r.fee) + '</b></div>' +
+        '<div><span>Owed in two weeks</span><b>' + money(r.owed) + '</b></div></div></div>';
+    });
+    $('res').innerHTML = h;
+    var net = function (r) { return r.left - r.fee; };
+    var d = net(out.maya) - net(out.devon);
+    var v = d > 0
+      ? 'Same move, same share saved. After the repair Maya is ' + money(d) + ' ahead of Devon.'
+      : 'This round came out even. The gap showed up earlier, in the monthly math, and it will show up again whenever someone has to borrow.';
+    if (out.maya.borrowed > 0 || out.devon.borrowed > 0) {
+      v += ' Cheaper options, like a credit union small-dollar loan, usually require membership first.';
+    }
+    $('verdict').textContent = v; $('verdict').hidden = false;
+    $('rate').hidden = false; buildRate();
+    $('to-sort').hidden = false;
+    $('s2').hidden = true; $('after').hidden = true; buildSort();
+    recompute();
+  }
+  $('to-sort').addEventListener('click', function () { reveal($('s2')); });
+
+  /* rate check */
+  var rateOpts = [['15% a year', false], ['90% a year', false], ['390% a year', true]];
+  function buildRate() {
+    var box = $('rate-btns'); box.innerHTML = '';
+    rateOpts.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn'; b.textContent = o[0]; b.setAttribute('aria-pressed', 'false');
+      if (state.rate === 'correct') { b.disabled = true; if (o[1]) b.setAttribute('aria-pressed', 'true'); }
+      b.addEventListener('click', function () {
+        if (o[1]) { state.rate = 'correct'; buildRate(); recompute(); }
+        else { b.disabled = true; $('rate-out').textContent = 'Not quite. Two weeks fits into a year 26 times. Try again.'; }
+      });
+      box.appendChild(b);
+    });
+    $('rate-out').textContent = state.rate === 'correct' ? 'Correct. Two weeks fits into a year 26 times, and 26 times 15% is 390%. Always ask for the yearly rate.' : '';
+  }
+
+  /* ---------- step 3: sort ---------- */
+  function buildSort() {
+    var box = $('sort'); box.innerHTML = '';
+    $('check').disabled = true; $('after').hidden = true;
+    items.forEach(function (it, idx) {
+      var f = document.createElement('fieldset'); f.className = 'item';
+      f.innerHTML = '<legend>' + it.t + '</legend><div class="btns" role="group" aria-label="Sort: ' + it.t.replace(/"/g, '') + '"></div><div class="why" hidden></div>';
+      var g = f.querySelector('.btns');
+      ['choice', 'circ', 'both'].forEach(function (key) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn'; b.textContent = labels[key]; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          if (state.checked) return;
+          state.answers[idx] = key;
+          Array.prototype.forEach.call(g.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          $('check').disabled = Object.keys(state.answers).length < items.length;
+        });
+        g.appendChild(b);
+      });
+      box.appendChild(f);
+    });
+  }
+  $('check').addEventListener('click', function () {
+    state.checked = true;
+    var fs = $('sort').querySelectorAll('.item');
+    Array.prototype.forEach.call(fs, function (f, idx) {
+      var it = items[idx], mine = state.answers[idx];
+      var w = f.querySelector('.why');
+      w.innerHTML = '<span class="tag ' + it.a + '">' + labels[it.a] + '</span><span>' +
+        (mine === it.a ? 'Your sorting matches. ' : 'You chose ' + labels[mine].toLowerCase() + '. ') + it.why + '</span>';
+      w.hidden = false;
+      Array.prototype.forEach.call(f.querySelectorAll('.btn'), function (b) { b.disabled = true; });
+    });
+    $('check').disabled = true;
+    var r = recompute();
+    var nb = Object.keys(r.earned).length, m = matches();
+    $('levelup').innerHTML = '<b>Level 2 complete.</b> You matched ' + m + ' of ' + items.length + ' sorts, earned ' + nb + ' awards so far and have ' + r.xp + ' points. ' +
+      '<b>Next up, Level 3: Skill Up.</b> Simulation: “' + LEVELS[2].sim + '.” ' + LEVELS[2].simd;
+    $('to-l3').textContent = 'Continue to Level 3';
+    var mv = [
+      ['Price the fee', 'Before agreeing to any loan, ask for the cost in dollars and the due date, then work out the yearly rate.'],
+      ['Find a no-fee account', 'Ask a credit union or bank about youth accounts, and whether a parent or guardian has to co-sign.'],
+      ['Start the cushion small', 'Even $10 set aside on payday is the first layer. Move it the day you are paid.'],
+      ['Check what is nearby', 'Look up youth transit passes and local programs for your age. A school counselor or librarian can help you search.']
+    ];
+    $('moves').innerHTML = mv.map(function (x) { return '<div class="move"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('');
+    reveal($('after'));
+  });
+  function resetAll() {
+    state = freshState(); resetLevels();
+    pressed($('share-btns'), -1); pressed($('move-btns'), -1);
+    $('share-out').textContent = ''; $('res').innerHTML = ''; $('verdict').hidden = true; $('to-sort').hidden = true; $('rate').hidden = true;
+    $('s1').hidden = true; $('s2').hidden = true; $('after').hidden = true; $('final').hidden = true; buildSort(); buildRate(); recompute();
+    $('s0').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  $('again').addEventListener('click', resetAll);
+
+  /* ---------- levels 3 to 5: data ---------- */
+  function nameOf(k) { return k === 'maya' ? 'Maya' : 'Devon'; }
+  function hoursText(h) {
+    var m = Math.round(h * 60);
+    if (m < 60) return m + ' min';
+    var hr = Math.floor(m / 60), mm = m % 60;
+    return mm ? hr + ' hr ' + mm + ' min' : hr + (hr === 1 ? ' hour' : ' hours');
+  }
+  function resCard(name, lines, rows) {
+    return '<div class="res"><h3>' + name + '</h3><ul>' + lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
+      '<div class="nums">' + rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div></div>';
+  }
+  var NOPE = 'Not quite. Read the options again and try another.';
+
+  /* Level 3: Skill Up */
+  var P3 = {
+    cert: { name: 'Certificate', price: 3200, weeks: 24, wageD: 14, after: 19, aid: true, ex: { maya: 0, devon: 20 }, hrs: { maya: 18, devon: 14 } },
+    assoc: { name: 'Degree', price: 9600, weeks: 104, wageD: 14, after: 24, aid: true, ex: { maya: 0, devon: 10 }, hrs: { maya: 15, devon: 12 } },
+    shift: { name: 'Work up', price: 0, weeks: 52, wageD: 15, after: 16.5, aid: false, ex: { maya: 0, devon: 0 }, hrs: { maya: 30, devon: 30 } }
+  };
+  var CH3 = { maya: { gift: 2000, grant: 0 }, devon: { gift: 0, grant: 0.6 } };
+  function run3(p, who, filed) {
+    var c = CH3[who];
+    var grant = p.aid && filed ? c.grant * p.price : 0;
+    var gift = p.price > 0 ? Math.min(p.price - grant, c.gift) : 0;
+    var net = Math.max(0, p.price - grant - gift);
+    var extra = p.ex[who] * p.weeks;
+    var hd = p.hrs[who];
+    function gross(W) { return Math.min(W, p.weeks) * hd * p.wageD + Math.max(0, W - p.weeks) * 30 * p.after; }
+    function delta(W) { return gross(W) - net - extra - W * 30 * 14; }
+    var be = null;
+    for (var w = 1; w <= 520; w++) { if (delta(w) >= 0) { be = w; break; } }
+    return { net: net, extra: extra, grant: grant, gift: gift, payDelta: (hd * p.wageD - 30 * 14) * p.weeks, d3: delta(156), d10: delta(520), be: be };
+  }
+  function beText(r) { return r.be === null ? 'Not within 10 years' : (r.be === 1 ? 'Right away' : Math.round(r.be / 4.33) + ' months'); }
+  function render3(sel) {
+    var filed = sel.aid === 'yes', p = P3[sel.path], h = '<div class="pair">';
+    ['maya', 'devon'].forEach(function (k) {
+      var r = run3(p, k, filed), lines = [];
+      if (p.price === 0) {
+        lines.push('No tuition. Pay rises to $15 an hour this year with shift-lead duties, then to $16.50.');
+      } else {
+        lines.push('Price: ' + money(p.price) + ' for the ' + p.name.toLowerCase() + '.');
+        if (k === 'maya') {
+          lines.push('Her household does not qualify for a need-based grant, so the aid form would not change her price.');
+          lines.push('Family gives ' + money(r.gift) + ' toward the cost.');
+        } else if (filed) {
+          lines.push('Aid form filed. A grant covers ' + money(r.grant) + ' and does not have to be repaid.');
+        } else {
+          lines.push('No aid form, so no grant. He pays the full price.');
+        }
+      }
+      h += resCard(nameOf(k), lines, [
+        ['Cost after help', money(r.net)],
+        ['Travel and supplies', money(r.extra)],
+        ['Pay change while training', money(r.payDelta)],
+        ['Ahead of today’s pay after', beText(r)],
+        ['Ahead after 3 years', money(r.d3)],
+        ['Ahead after 10 years', money(r.d10)]
+      ]);
+    });
+    h += '</div>';
+    var d1 = run3(p, 'devon', false).net - run3(p, 'devon', true).net;
+    var msg = !p.aid
+      ? 'This path has no tuition, so an aid form changes nothing here. It would matter for the certificate or the degree.'
+      : (filed
+        ? 'Filing the aid form cut Devon’s price by ' + money(d1) + '. The grant only exists if someone files for it.'
+        : 'Skipping the aid form cost Devon ' + money(d1) + ' on this path. The grant only exists if someone files for it.');
+    h += '<div class="callout">' + msg + '</div>';
+    h += '<h3>All three paths side by side</h3><div class="tablewrap"><table class="cmp"><thead><tr><th>Path</th><th class="num">Maya, ahead after</th><th class="num">Maya, 10 years</th><th class="num">Devon, ahead after</th><th class="num">Devon, 10 years</th></tr></thead><tbody>';
+    Object.keys(P3).forEach(function (key) {
+      var q = P3[key], a = run3(q, 'maya', filed), b = run3(q, 'devon', filed);
+      h += '<tr' + (key === sel.path ? ' class="hl"' : '') + '><td>' + q.name + '</td><td class="num">' + beText(a) + '</td><td class="num">' + money(a.d10) + '</td><td class="num">' + beText(b) + '</td><td class="num">' + money(b.d10) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<p class="mini">Illustrative numbers, before taxes. Pay stays flat after training, hours go back to 30 a week, and each program is finished. Real raises, taxes, job markets and dropping out would change every figure. “Ahead” means total pay minus costs, compared with staying at $14 an hour.</p>';
+    return h;
+  }
+
+  /* Level 4: Leverage */
+  var DOORS = [
+    { id: 'public', name: 'A public program', ask: 'Use the state benefits office or an official online screening tool.',
+      maya: { text: 'Screening online at home takes about 30 minutes. It finds a monthly food assistance program the household may qualify for: $300.', val: 300, hrs: 0.5 },
+      devon: { text: 'No internet at home, so he uses the library computers, two bus rides each way. Same screening, same result: $300 a month.', val: 300, hrs: 3 } },
+    { id: 'school', name: 'The school counselor or librarian', ask: 'Ask what free help exists nearby.',
+      maya: { text: 'Her counselor holds a weekly resource table. She leaves with a reduced-fare bus pass application that saves $40 a month.', val: 40, hrs: 0.25 },
+      devon: { text: 'His counselor is at his school one day a month, so he waits three weeks for a 15 minute slot. Same bus pass, same $40 a month.', val: 40, hrs: 1.5 } },
+    { id: 'mentor', name: 'A mentor or someone who works in a field you like', ask: 'Ask for 15 minutes and one question.',
+      maya: { text: 'Her aunt works at a hospital. She hears about a unit clerk opening before it is posted and applies the same day.', val: 0, lead: 'Lead: a job paying $17 an hour.', hrs: 1 },
+      devon: { text: 'Nobody he knows works in a field he is curious about. The school mentoring program has a waitlist, so he puts his name on it.', val: 0, lead: 'Result: on the waitlist.', hrs: 0.5 } }
+  ];
+  var BILLS = 2250, PAY = 1950;
+  function row4(w, hasPublic) {
+    var pay = Math.round(130 * w), sup = hasPublic && pay <= 2000 ? 300 : 0;
+    return { w: w, pay: pay, sup: sup, tot: pay + sup };
+  }
+  function render4(sel) {
+    var picked = sel.doors || [], hasPublic = picked.indexOf('public') > -1, tot = {}, h = '<div class="pair">';
+    ['maya', 'devon'].forEach(function (k) {
+      var help = 0, hrs = 0, lines = [];
+      DOORS.forEach(function (d) {
+        if (picked.indexOf(d.id) > -1) {
+          var x = d[k]; help += x.val; hrs += x.hrs;
+          lines.push('<b>' + d.name + '.</b> ' + x.text + (x.lead ? ' <em>' + x.lead + '</em>' : ''));
+        }
+      });
+      tot[k] = { help: help, hrs: hrs };
+      h += resCard(nameOf(k), lines, [
+        ['Gap before help', money(BILLS - PAY)],
+        ['Help found each month', money(help)],
+        ['Left at month’s end', money(help - (BILLS - PAY))],
+        ['Time it took', hoursText(hrs)]
+      ]);
+    });
+    h += '</div>';
+    var msg = 'Same doors, same programs. Maya spent ' + hoursText(tot.maya.hrs) + ' getting there and Devon spent ' + hoursText(tot.devon.hrs) + '. Time and travel are costs too, and they land harder on whoever has farther to go.';
+    if (picked.indexOf('mentor') > -1) msg += ' Only Maya came away with a job lead. Who you know is a resource, and it is not spread evenly.';
+    h += '<div class="callout">' + msg + '</div>';
+    if (sel.raise) {
+      var now = row4(15, hasPublic), r16 = row4(16, hasPublic), diff = r16.tot - now.tot, m2;
+      if (sel.raise === 'take') {
+        m2 = hasPublic
+          ? 'They said yes right away. Pay rose ' + money(r16.pay - now.pay) + ' a month, but the $300 support ended because pay passed $2,000. The month came out ' + money(Math.abs(diff)) + ' worse.'
+          : 'They said yes. With no support tied to income, pay rose ' + money(r16.pay - now.pay) + ' a month and nothing was lost.';
+      } else if (sel.raise === 'no') {
+        m2 = hasPublic
+          ? 'They turned the raise down and kept ' + money(now.tot) + ' a month. That avoids the dip, but it also skips a raise that would come out ahead at a slightly higher wage. The table shows where.'
+          : 'They turned the raise down. With no support tied to income, that gave up ' + money(r16.pay - now.pay) + ' a month for no reason.';
+      } else {
+        m2 = hasPublic
+          ? 'They checked first. At $16 an hour the month dips by ' + money(Math.abs(diff)) + '. A wage of about $17.31 breaks even, and $18 comes out ' + money(row4(18, true).tot - now.tot) + ' ahead of today. Now they can ask for $18, or ask whether the support phases out slowly.'
+          : 'They checked first. With no support tied to income, every raise is a plain gain. The check took five minutes and told them so.';
+      }
+      h += '<h3>What a raise would do</h3><div class="callout neutral">' + m2 + '</div>';
+      h += '<div class="tablewrap"><table class="cmp"><thead><tr><th>Hourly wage</th><th class="num">Pay a month</th><th class="num">Support</th><th class="num">Month total</th></tr></thead><tbody>';
+      [15, 16, 17, 18, 19].forEach(function (w) {
+        var r = row4(w, hasPublic);
+        h += '<tr' + (w === 16 ? ' class="hl"' : '') + '><td>$' + w + ' an hour' + (w === 16 ? ' (the offer)' : '') + '</td><td class="num">' + money(r.pay) + '</td><td class="num">' + money(r.sup) + '</td><td class="num">' + money(r.tot) + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+      h += '<p class="mini">Illustrative rule: the support ends when monthly pay passes $2,000, and pay is for 30 hours a week. Real programs differ. Some phase out slowly, some stop at a cutoff, and rules vary by state and household. That is why checking matters.</p>';
+    }
+    return h;
+  }
+
+  /* Level 5: Build Wealth */
+  var T5 = {
+    maya: { price: 210000, g: 0.04, gift: 10000, living: 1350, rent: { alone: 1050, shared: 620, family: 300 } },
+    devon: { price: 150000, g: 0.02, gift: 0, living: 1450, rent: { alone: 900, shared: 520, family: 200 } }
+  };
+  var RATE5 = { secured: 0.065, none: 0.075, store: 0.085 };
+  var TAKE5 = 2300;
+  var LIVE5 = { alone: 'on their own', shared: 'with roommates', family: 'with family' };
+  function pmt(L, r, n) { var i = r / 12; return L * i / (1 - Math.pow(1 + i, -n)); }
+  function bal(L, r, n, k) { var i = r / 12, p = pmt(L, r, n); return L * Math.pow(1 + i, k) - p * (Math.pow(1 + i, k) - 1) / i; }
+  function run5(k, live, credit) {
+    var t = T5[k], save = TAKE5 - t.living - t.rent[live], saved = save * 60 + t.gift, need = Math.round(t.price * 0.08);
+    var o = { rent: t.rent[live], save: save, saved: saved, need: need, can: saved >= need, price: t.price, gift: t.gift };
+    if (o.can) {
+      var L = t.price * 0.95, r = RATE5[credit];
+      o.pmt = pmt(L, r, 360); o.value = t.price * Math.pow(1 + t.g, 5); o.bal = bal(L, r, 360, 60);
+      o.equity = o.value - o.bal; o.gain = o.value - t.price;
+    }
+    return o;
+  }
+  function render5(sel) {
+    var h = '<div class="pair">', out = {};
+    ['maya', 'devon'].forEach(function (k) {
+      var o = run5(k, sel.live, sel.credit), lines = [];
+      out[k] = o;
+      lines.push('Rent: ' + money(o.rent) + ' a month, living ' + LIVE5[sel.live] + '.');
+      if (o.gift) lines.push('Family gives ' + money(o.gift) + ' toward a first home.');
+      var rows = [['Saved each month', money(o.save)], ['Saved by year 5', money(o.saved)], ['Needed to buy', money(o.need)]];
+      if (o.can) {
+        lines.push('Buys a ' + money(o.price) + ' home at year 5 with a ' + (RATE5[sel.credit] * 100).toFixed(1) + '% loan.');
+        rows.push(['Monthly loan payment', money(o.pmt)], ['Home value at year 10', money(o.value)], ['Still owed at year 10', money(o.bal)], ['Equity at year 10', money(o.equity)]);
+      } else {
+        lines.push('Short by ' + money(o.need - o.saved) + ', so not buying yet. Many cities and states offer down payment help, and a community lender can say what is available nearby.');
+      }
+      h += resCard(nameOf(k), lines, rows);
+    });
+    h += '</div>';
+    var msg;
+    if (out.maya.can && out.devon.can) {
+      msg = 'Same job, same effort. Maya’s home gained ' + money(out.maya.gain) + ' in value over five years and Devon’s gained ' + money(out.devon.gain) + '. Prices grew at different speeds for reasons neither of them controlled, including decades of unequal lending and investment.';
+      if (sel.credit !== 'secured') {
+        var dm = run5('maya', sel.live, 'secured').pmt, dd = run5('devon', sel.live, 'secured').pmt;
+        msg += ' This credit habit also added ' + money(out.maya.pmt - dm) + ' a month to Maya’s payment and ' + money(out.devon.pmt - dd) + ' to Devon’s, compared with a secured card paid in full.';
+      } else {
+        msg += ' A secured card paid in full each month earned the lowest rate here, 6.5%.';
+      }
+    } else if (!out.maya.can && !out.devon.can) {
+      msg = 'Neither can buy yet. On their own at full rent, almost nothing is left to save. Sharing a place or staying with family for a few years changes what is possible.';
+    } else {
+      msg = 'One of them can buy and the other cannot yet. Look at the starting points: Maya had a family gift for the down payment and Devon did not.';
+    }
+    h += '<div class="callout">' + msg + '</div>';
+    h += '<p class="mini">Illustrative numbers. Take-home pay about $2,300 a month for years 1 to 5. Buying costs 8% of the price in cash (5% down plus closing costs), and the loan is a 30-year fixed rate. Home values grow 4% a year in Maya’s neighborhood and 2% in Devon’s in this sample only. Real prices, rates and growth vary and can fall. Related on the timeline: the 1968 Fair Housing Act and the 1994 CDFI Fund.</p>';
+    return h;
+  }
+
+  /* ---------- levels 3 to 5: configuration ---------- */
+  var LCFG = {
+    3: {
+      title: 'Level 3. Month 30. Three paths to $20 an hour.',
+      intro: 'Maya and Devon are 18 now and still at the grocery store, working 30 hours a week at $14 an hour. Both want to reach $20 an hour. They looked at three paths. For each one, the sample shows what it costs, how much pay they give up while training, and when they come out ahead of staying put.',
+      chars: [
+        { name: 'Maya', conds: [['Money for school', 'Her family can give $2,000 toward costs'], ['Getting to class', 'Campus is a short walk, so no extra travel costs'], ['Aid', 'Her household does not qualify for need-based grants']] },
+        { name: 'Devon', conds: [['Money for school', 'No family help with costs'], ['Getting to class', 'Campus is across town: $20 a week in bus fares for the certificate, $10 for the degree'], ['Aid', 'His household may qualify for a need-based grant, but only if the aid form is filed']] }
+      ],
+      decisions: [
+        { id: 'path', label: 'Path', prompt: 'Pick a path. It plays out for both of them.', opts: [['cert', 'Certificate, 24 weeks'], ['assoc', 'Degree, 2 years'], ['shift', 'Work up at the store, 1 year']] },
+        { id: 'aid', label: 'Aid form', when: function (s) { return !!s.path; }, prompt: 'Before they start, do they fill out the FAFSA, the federal aid form?', opts: [['yes', 'Yes, file it'], ['no', 'Skip it']],
+          out: function (s) { return s.path === 'shift' ? 'Working up has no tuition, so an aid form changes nothing for that path.' : ''; } }
+      ],
+      ready: function (s) { return !!(s.path && s.aid); },
+      render: render3,
+      quizzes: [
+        { id: 'aid', badge: 'Aid Finder', q: 'What is true about a need-based grant like the Federal Pell Grant?',
+          opts: [['It must be paid back after school, like a loan', false], ['Students usually do not repay it, and the first step is filing the FAFSA', true], ['Only students with perfect grades can get one', false]],
+          ok: 'Right. Grants like this generally do not have to be repaid, and the FAFSA is how you apply. Whether a program qualifies is up to the school, so ask its aid office.' },
+        { id: 'plan', badge: 'Pathway Planner', q: 'Look at the side-by-side table. Which path takes the longest to pay off but leaves both of them furthest ahead after 10 years?',
+          opts: [['The degree', true], ['Working up at the store', false], ['The certificate', false]],
+          ok: 'Right. The degree costs the most time and money up front, and the higher pay lasts. It is a bet that depends on finishing and on local jobs, so ask any program how many students finish and what graduates earn.' }
+      ],
+      sort: [
+        { t: 'Maya’s family could give $2,000 toward school.', a: 'circ', why: 'A family gift works like a head start, and it does not depend on anything the student did.' },
+        { t: 'Devon filed the aid form and got grant money.', a: 'both', why: 'Qualifying depends on circumstances. Filing the form is a move the student makes, and without it there is no grant.' },
+        { t: 'Devon’s trip to campus costs $20 a week and Maya’s costs nothing.', a: 'circ', why: 'Where a campus sits compared with where you live was settled long before either of them enrolled.' },
+        { t: 'Picking a path after comparing time, cost and pay.', a: 'choice', why: 'Comparing before deciding is a skill that can be taught, and it helps in every situation.' },
+        { t: 'Whether a certificate or degree leads to a better job depends partly on the local job market.', a: 'both', why: 'The student chooses the program. The employers nearby decide what that program is worth.' }
+      ],
+      moves: [
+        ['Find the aid office', 'Look up the financial aid office at a nearby community college and ask what grants may apply. The federal form is the FAFSA, at StudentAid.gov.'],
+        ['Price one path', 'Pick one real local program. Write down its cost, the hours a week it takes and what graduates earn, using the school and a government source like the Bureau of Labor Statistics.'],
+        ['Ask two questions', 'Ask any program: “How many students finish?” and “What do graduates earn a year later?” A good program can answer both.'],
+        ['Visit a program', 'Tour a program in person or online, sit in on a class if you can, and ask one student what surprised them.']
+      ],
+      next: 'Next up, Level 4: Leverage. Simulation: “The Help Map.” Combine public programs, school and library resources and a mentor to solve a month that does not add up.',
+      nextBtn: 'Continue to Level 4'
+    },
+    4: {
+      title: 'Level 4. A month that does not add up.',
+      intro: 'Maya and Devon each earn $15 an hour for 30 hours a week, about $1,950 a month. Their bills come to $2,250. That is a $300 gap, and it is the same for both. Help exists in several places, but you have to know which door to knock on. Pick the doors to knock on this month.',
+      chars: [
+        { name: 'Maya', conds: [['Internet', 'Fast internet at home'], ['School', 'The counselor holds a weekly resource table'], ['People', 'An aunt works at a hospital']] },
+        { name: 'Devon', conds: [['Internet', 'None at home. The nearest library is two bus rides away'], ['School', 'The counselor visits one day a month'], ['People', 'Nobody he knows works in a field he is curious about']] }
+      ],
+      decisions: [
+        { id: 'doors', multi: true, label: 'Doors to knock on', prompt: 'Which doors do they knock on? Pick one or more.',
+          opts: DOORS.map(function (d) { return [d.id, d.name + '. ' + d.ask]; }) },
+        { id: 'raise', label: 'The raise', when: function (s) { return !!(s.doors && s.doors.length); },
+          prompt: 'Their manager offers a raise from $15 to $16 an hour. What do they do?',
+          opts: [['take', 'Say yes right away'], ['no', 'Turn it down'], ['check', 'Ask a counselor to run the numbers first']] }
+      ],
+      ready: function (s) { return !!(s.doors && s.doors.length && s.raise); },
+      render: render4,
+      renderEarly: function (s) { return s.doors && s.doors.length; },
+      quizzes: [
+        { id: 'map', badge: 'Resource Mapper', q: 'How can a household find out which public programs it may qualify for?',
+          opts: [['Wait until someone mentions it', false], ['Assume everyone earns too much', false], ['Ask a counselor or librarian, or use an official screening tool, because rules differ by state and household', true]],
+          ok: 'Right. Eligibility depends on the program, the state and the household, so the reliable move is to ask or use an official tool and let it do the checking.' },
+        { id: 'connect', badge: 'Connector', q: 'You want advice from someone who works in healthcare. Which ask is most likely to work?',
+          opts: [['Ask them to get you a job', false], ['A short, specific note: “Could I have 15 minutes to ask how you got started?”, followed by a thank-you', true], ['Send the same long message to 40 people', false]],
+          ok: 'Right. A small, specific ask is easy to say yes to, and a thank-you makes the next question welcome.' }
+      ],
+      sort: [
+        { t: 'Maya’s counselor holds a weekly resource table. Devon’s counselor visits his school one day a month.', a: 'circ', why: 'Which school you attend decides how easy it is to reach help. That is not something the student chose.' },
+        { t: 'Devon asked the librarian what free help exists nearby.', a: 'choice', why: 'Asking is a move anyone can make, and it was the step that opened the door.' },
+        { t: 'Maya heard about a job opening from her aunt before it was posted, and applied the same day.', a: 'both', why: 'Who you know is circumstance. Following up quickly is a choice.' },
+        { t: 'A program that stops paying $300 when pay passes $2,000, which makes a raise look like a pay cut.', a: 'circ', why: 'That is a rule of the system. The worker did not set it, and some states and workforce boards are working on fixes.' },
+        { t: 'Checking the full picture before saying yes or no to a raise.', a: 'choice', why: 'This is a skill. It protects people from both missing out and walking into a surprise.' }
+      ],
+      moves: [
+        ['Make a help map', 'List five places within 30 minutes of home that offer free help: a library, a community action agency, a school counselor, a clinic, a job center. Write what each one does.'],
+        ['Run a benefits check', 'With a counselor or an official screening tool, check what a household may qualify for and what a raise would change. Some states and workforce boards offer calculators for this, like the Atlanta Fed’s CLIFF tools.'],
+        ['Ask for 15 minutes', 'Message one person who works in a field you are curious about. Ask for 15 minutes and one question: “How did you get started?”'],
+        ['Say thank you', 'Send a two-line thank-you the same day. It keeps the door open for the next question.']
+      ],
+      next: 'Next up, Level 5: Build Wealth. Simulation: “From First Lease to First Deed.” Follow two characters through renting, building credit and buying a first home.',
+      nextBtn: 'Continue to Level 5'
+    },
+    5: {
+      title: 'Level 5. Years 1 to 10. From first lease to first deed.',
+      intro: 'Maya and Devon are 21 and want a place of their own. For five years they save, build a credit history and look at homes. Then, if they can, they buy. The sample jumps ahead to year 10 to show what owning looks like for each of them.',
+      chars: [
+        { name: 'Maya', conds: [['Where she looks', 'Homes near $210,000 in a neighborhood with strong job access'], ['Family help', 'Her family can give $10,000 toward a first home'], ['Housing costs', 'Rent runs $1,050 on her own, $620 with roommates. Other costs about $1,350 a month']] },
+        { name: 'Devon', conds: [['Where he looks', 'Homes near $150,000 in a neighborhood with fewer jobs nearby'], ['Family help', 'No family money for a down payment'], ['Housing costs', 'Rent runs $900 on his own, $520 with roommates. Other costs about $1,450 a month because of a longer commute']] }
+      ],
+      decisions: [
+        { id: 'live', label: 'Where they live', prompt: 'Years 1 to 5. Where do they live while they save? Take-home pay is about $2,300 a month for both.',
+          opts: [['alone', 'On their own'], ['shared', 'With roommates'], ['family', 'With family']] },
+        { id: 'credit', label: 'Credit habit', when: function (s) { return !!s.live; }, prompt: 'How do they build a credit history over those years?',
+          opts: [['secured', 'A secured card, paid in full each month'], ['none', 'No credit card, pay with cash'], ['store', 'A store card, carrying a balance']] }
+      ],
+      ready: function (s) { return !!(s.live && s.credit); },
+      render: render5,
+      quizzes: [
+        { id: 'own', badge: 'Asset Builder', q: 'How is a mortgage payment different from rent when it comes to building wealth?',
+          opts: [['Part of each mortgage payment pays down what you owe, which builds equity. Owning also has costs, like repairs, and prices can fall', true], ['Rent builds equity as long as you pay on time', false], ['Owning is always the better deal', false]],
+          ok: 'Right. Equity is what a home is worth minus what is still owed. Owning can build it, and it comes with repairs, taxes and the chance that prices fall.' },
+        { id: 'where', badge: 'Opportunity Mapper', q: 'Maya’s home gained about $45,000 in value and Devon’s about $16,000, with similar effort. Which explanation best fits what researchers report?',
+          opts: [['Maya simply worked harder', false], ['Devon should have bought a bigger house', false], ['Neighborhoods differ in investment, jobs and lending history, so the same effort can pay off differently depending on where a home is', true]],
+          ok: 'Right. Researchers who mapped mobility across every US neighborhood found that where a child grows up shapes later outcomes. That is why the sample treats place as circumstance and not as effort.' }
+      ],
+      sort: [
+        { t: 'Maya’s family gave $10,000 toward a down payment.', a: 'circ', why: 'Family wealth gives a head start, and it does not depend on anything the student did.' },
+        { t: 'Choosing to share a place for five years to save.', a: 'choice', why: 'This was a decision, and it changed what was possible. It also took finding people to share with.' },
+        { t: 'Homes in Maya’s neighborhood gained more value than homes in Devon’s.', a: 'circ', why: 'Neighborhood price growth has many causes, including decades of unequal lending and investment. Neither character controlled it.' },
+        { t: 'Using a secured card and paying it off every month.', a: 'choice', why: 'This is a habit anyone can start, and it earned the lowest loan rate in the sample.' },
+        { t: 'Starting adult life with no credit history, which can mean a higher loan rate.', a: 'both', why: 'Not having a bank account or card earlier is circumstance. Building a history now is a choice.' }
+      ],
+      moves: [
+        ['Interview a founder', 'Ask a local business owner how they started: where the money came from, what went wrong and who helped.'],
+        ['Price a first apartment', 'Look up rent for a one-bedroom and for a room in a shared home near you, then add the first month, the deposit and move-in costs.'],
+        ['Ask about down payment help', 'Ask a credit union or community lender what first-time buyer help exists nearby and what credit range gets the best rates.'],
+        ['Ask about building credit', 'Ask a credit union about a secured card or a credit-builder loan, and what age you have to be.']
+      ],
+      next: '',
+      nextBtn: 'See my results'
+    }
+  };
+  MAXXP = 135;
+  [3, 4, 5].forEach(function (n) {
+    var c = LCFG[n];
+    MAXXP += c.decisions.length * 10 + c.quizzes.length * 15 + c.sort.length * 10;
+  });
+  $('xpmax').textContent = MAXXP;
+  $('meter').setAttribute('aria-valuemax', MAXXP);
+
+  /* ---------- levels 3 to 5: engine ---------- */
+  function matchesFor(cfg, L) {
+    var n = 0;
+    cfg.sort.forEach(function (it, i) { if (L.answers[i] === it.a) n++; });
+    return n;
+  }
+  function buildLevel(n) {
+    var cfg = LCFG[n], root = $('s' + n), h = '';
+    h += '<div class="stage-title"><h3>' + cfg.title + '</h3><span class="mono">Level ' + n + ' of 5</span></div><p>' + cfg.intro + '</p>';
+    h += '<div class="pair">' + cfg.chars.map(function (c) {
+      return '<div class="char"><h3>' + c.name + '</h3><dl>' + c.conds.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl></div>';
+    }).join('') + '</div>';
+    cfg.decisions.forEach(function (d) {
+      h += '<div class="stage" id="d' + n + '-' + d.id + '-box"><p><b>Your move.</b> ' + d.prompt + '</p><div class="' + (d.multi ? 'opts' : 'btns') + '" id="d' + n + '-' + d.id + '" role="group" aria-label="' + d.label + '"></div><p class="muted small" id="d' + n + '-' + d.id + '-out" aria-live="polite"></p></div>';
+    });
+    h += '<div class="stage" id="r' + n + '" aria-live="polite" hidden></div>';
+    h += '<div class="quizzes" id="q' + n + '" hidden></div>';
+    h += '<div class="btns"><button class="btn primary" id="tosort' + n + '" type="button" hidden>Sort what happened</button></div>';
+    h += '<div class="stage" id="so' + n + '" hidden><div class="stage-title"><h3>Sort it out.</h3><span class="mono">Last step</span></div>' +
+      '<p>For each statement, decide whether it came from a <b>choice</b>, from <b>circumstance</b>, or from <b>both</b>. Then check your sorting.</p>' +
+      '<div class="sort" id="sort' + n + '"></div><div class="btns"><button class="btn primary" id="check' + n + '" type="button" disabled>Check my sorting</button></div>' +
+      '<div class="stage" id="after' + n + '" hidden><div class="callout neutral" id="up' + n + '"></div><h3>Four moves to try this week</h3><div class="moves" id="moves' + n + '"></div>' +
+      '<div class="btns"><button class="btn primary" id="next' + n + '" type="button">' + cfg.nextBtn + '</button></div></div></div>';
+    root.innerHTML = h;
+
+    cfg.decisions.forEach(function (d) {
+      var g = $('d' + n + '-' + d.id);
+      d.opts.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = d.multi ? 'btn opt' : 'btn'; b.textContent = o[1]; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          var sel = state.lv[n].sel;
+          if (d.multi) {
+            var cur = sel[d.id] || [], at = cur.indexOf(o[0]);
+            if (at > -1) cur.splice(at, 1); else cur.push(o[0]);
+            sel[d.id] = cur;
+          } else { sel[d.id] = o[0]; }
+          refreshLevel(n);
+        });
+        g.appendChild(b);
+      });
+    });
+
+    var qbox = $('q' + n);
+    qbox.innerHTML = '<h3>Quick checks</h3>';
+    cfg.quizzes.forEach(function (q) {
+      var wrap = document.createElement('div'); wrap.className = 'quiz';
+      wrap.innerHTML = '<p><b>' + q.q + '</b></p><div class="opts" role="group" aria-label="' + q.q.replace(/"/g, '') + '"></div><p class="q-out" aria-live="polite"></p>';
+      var g = wrap.querySelector('.opts'), out = wrap.querySelector('.q-out');
+      q.opts.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn opt'; b.textContent = o[0]; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          if (state.lv[n].quiz[q.id] === 'correct') return;
+          if (o[1]) {
+            state.lv[n].quiz[q.id] = 'correct';
+            Array.prototype.forEach.call(g.children, function (x) { x.disabled = true; });
+            b.setAttribute('aria-pressed', 'true'); out.textContent = q.ok; recompute();
+          } else { b.disabled = true; out.textContent = NOPE; }
+        });
+        g.appendChild(b);
+      });
+      qbox.appendChild(wrap);
+    });
+
+    $('tosort' + n).addEventListener('click', function () { reveal($('so' + n)); });
+
+    var sb = $('sort' + n);
+    cfg.sort.forEach(function (it, idx) {
+      var f = document.createElement('fieldset'); f.className = 'item';
+      f.innerHTML = '<legend>' + it.t + '</legend><div class="btns" role="group" aria-label="Sort: ' + it.t.replace(/"/g, '') + '"></div><div class="why" hidden></div>';
+      var g = f.querySelector('.btns');
+      ['choice', 'circ', 'both'].forEach(function (key) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn'; b.textContent = labels[key]; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          var L = state.lv[n];
+          if (L.checked) return;
+          L.answers[idx] = key;
+          Array.prototype.forEach.call(g.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          $('check' + n).disabled = Object.keys(L.answers).length < cfg.sort.length;
+        });
+        g.appendChild(b);
+      });
+      sb.appendChild(f);
+    });
+    $('check' + n).addEventListener('click', function () {
+      var L = state.lv[n];
+      L.checked = true;
+      Array.prototype.forEach.call(sb.querySelectorAll('.item'), function (f, idx) {
+        var it = cfg.sort[idx], mine = L.answers[idx], w = f.querySelector('.why');
+        w.innerHTML = '<span class="tag ' + it.a + '">' + labels[it.a] + '</span><span>' + (mine === it.a ? 'Your sorting matches. ' : 'You chose ' + labels[mine].toLowerCase() + '. ') + it.why + '</span>';
+        w.hidden = false;
+        Array.prototype.forEach.call(f.querySelectorAll('.btn'), function (b) { b.disabled = true; });
+      });
+      $('check' + n).disabled = true;
+      var m = matchesFor(cfg, L);
+      $('up' + n).innerHTML = '<b>Level ' + n + ' complete.</b> You matched ' + m + ' of ' + cfg.sort.length + ' sorts. Points came from your moves, answers and sorting, and never from how much money a character ended with.' + (cfg.next ? ' <b>' + cfg.next.split('. ')[0] + '.</b> ' + cfg.next.split('. ').slice(1).join('. ') : '');
+      $('moves' + n).innerHTML = cfg.moves.map(function (x) { return '<div class="move"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('');
+      recompute();
+      reveal($('after' + n));
+    });
+    $('next' + n).addEventListener('click', function () {
+      if (n < 5) { reveal($('s' + (n + 1))); refreshLevel(n + 1); } else { showFinal(); }
+    });
+    refreshLevel(n, true);
+  }
+  function refreshLevel(n, quiet) {
+    var cfg = LCFG[n], sel = state.lv[n].sel;
+    cfg.decisions.forEach(function (d) {
+      $('d' + n + '-' + d.id + '-box').hidden = d.when ? !d.when(sel) : false;
+      var g = $('d' + n + '-' + d.id);
+      Array.prototype.forEach.call(g.children, function (b, i) {
+        var v = d.opts[i][0], on = d.multi ? (sel[d.id] || []).indexOf(v) > -1 : sel[d.id] === v;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      $('d' + n + '-' + d.id + '-out').textContent = d.out ? d.out(sel) : '';
+    });
+    var early = cfg.renderEarly && cfg.renderEarly(sel), r = $('r' + n);
+    if (cfg.ready(sel) || early) {
+      r.innerHTML = cfg.render(sel); r.hidden = false;
+    } else { r.innerHTML = ''; r.hidden = true; }
+    var ready = cfg.ready(sel);
+    $('q' + n).hidden = !ready; $('tosort' + n).hidden = !ready;
+    if (!ready) $('so' + n).hidden = true;
+    recompute();
+  }
+  function resetLevels() { [3, 4, 5].forEach(function (n) { $('s' + n).hidden = true; buildLevel(n); }); }
+  function showFinal() {
+    var r = recompute(), nb = Object.keys(r.earned).length;
+    $('final').innerHTML = '<h3>All five levels complete.</h3>' +
+      '<p>You earned <b>' + r.xp + ' of ' + MAXXP + '</b> points and <b>' + nb + ' of ' + BADGES.length + '</b> in-app awards. Points came from decisions, answers and sorting. No point was ever given for how much money a character ended with.</p>' +
+      '<p><b>Five awards happen outside the app,</b> with a community partner: Account Opener, Fee Checker, Program Visit, Benefits Check and Founder Interview. A teacher or partner confirms each one, and the app records no names.</p>' +
+      '<div class="btns"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#kit">See the teacher kit</a><button class="btn" id="again2" type="button">Start over with different choices</button></div>';
+    $('again2').addEventListener('click', resetAll);
+    reveal($('final'));
+  }
+  $('to-l3').addEventListener('click', function () { reveal($('s3')); refreshLevel(3); });
+  resetLevels();
+
+  buildSort(); buildRate(); recompute();
+
+  /* ---------- tracks ---------- */
+  var tracks = {
+    ms: {
+      note: 'Ages roughly 11 to 14. Concrete and local, with teacher-led sessions, no student accounts, and privacy rules for students under 13 in mind.',
+      units: [
+        ['What things cost, and why it differs', 'The same item can cost different amounts depending on where you can shop. Prices and options vary by place.', 'Compare unit prices and plan a trip with a budget.', 'Level 1'],
+        ['Needs, wants and tight money', 'When money is tight, every choice has a cost. Stress can make planning ahead harder for anyone.', 'Build a simple three-bucket plan and practice it on a sample week.', 'Levels 1 and 2'],
+        ['Earning and creating value', 'People earn by solving a problem someone will pay to have solved. Businesses grow when they do that repeatedly.', 'Price a small service and work out what is left after costs.', 'Levels 1 and 3'],
+        ['Safe places for money', 'Cash, accounts and cards all work differently, and some cost more to use than others.', 'Read a fee table and find the cheapest way to hold $50.', 'Levels 1 and 2'],
+        ['How a neighborhood grows', 'Jobs, shops, transit and public spending shape what a community can offer.', 'Map the assets near school and interview a local business owner.', 'Levels 4 and 5'],
+        ['Fair, equal and equitable', 'Treating everyone the same and treating everyone fairly can lead to different rules.', 'Apply each idea to three real situations and defend a choice.', 'Levels 4 and 5']
+      ]
+    },
+    hs: {
+      note: 'Ages roughly 14 to 18. The same five levels with more depth: the policy history, the evidence debate, and decisions closer to adulthood like leases, loans and college costs.',
+      units: [
+        ['Pay stubs, taxes and the real value of a wage', 'Gross pay, withholding and credits decide what a wage is actually worth.', 'Read a sample pay stub and check what you may be able to claim.', 'Level 1'],
+        ['Banking, credit and the history of access', 'Who could get loans, accounts and homes has been shaped by policy, including redlining. Credit scores carry that history forward.', 'Walk through opening a no-fee account and read a sample credit report.', 'Levels 2 and 5'],
+        ['What a loan really costs', 'Student loans, payday loans and buy-now-pay-later all price time differently.', 'Convert three offers to a yearly rate and rank them.', 'Level 2'],
+        ['Upskilling, wages and bargaining', 'Training, credentials and aid can raise earnings, but the return depends on cost, time and the local job market. Pay also differs by industry, place and negotiation.', 'Compare two training paths on cost, time and expected pay, then rehearse a short negotiation.', 'Level 3'],
+        ['Networks and public supports', 'Who you know opens doors, and public programs exist to close some gaps.', 'Screen a sample household for programs and draft a note to a professional.', 'Level 4'],
+        ['Housing, wealth and family money', 'Wealth moves between generations through homes, savings and help with big costs.', 'Build a budget around a real lease and list the cash needed up front.', 'Level 5'],
+        ['Ownership and starting something', 'Owning part of something builds wealth in ways wages alone do not.', 'Sketch a micro-business and look up what licenses it needs locally.', 'Level 5'],
+        ['How we got here', 'From the 1964 War on Poverty to today, the country has tried four kinds of help: support, skills, community and assets. People still disagree about what worked.', 'Trace one program from 1964 to now and compare two sources that read its results differently.', 'All levels']
+      ]
+    }
+  };
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function showTrack(key) {
+    tabs.forEach(function (t) {
+      var on = t.dataset.track === key;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    $('panel').setAttribute('aria-labelledby', 'tab-' + key);
+    $('track-note').textContent = tracks[key].note;
+    $('panel').innerHTML = tracks[key].units.map(function (u) {
+      return '<article class="unit"><h3>' + u[0] + '</h3><p><b>How it works</b>' + u[1] + '</p><p><b>A move to make</b>' + u[2] + '</p><div class="chips"><span class="chip">' + u[3] + '</span></div></article>';
+    }).join('');
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTrack(t.dataset.track); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        n.focus(); showTrack(n.dataset.track);
+      }
+    });
+  });
+  showTrack('ms');
+
+  /* ---------- history ---------- */
+  var SRC = {
+    brit: ['Britannica: War on Poverty', 'https://www.britannica.com/topic/War-on-Poverty'],
+    eoa: ['Wikipedia: Economic Opportunity Act', 'https://en.wikipedia.org/wiki/Economic_Opportunity_Act'],
+    ucd: ['UC Davis Center for Poverty and Inequality Research: The War on Poverty 50 years later', 'https://poverty.ucdavis.edu/war-poverty-50-years-later'],
+    imf: ['IMF Finance and Development: Ensuring the American Dream (Chetty and Hendren)', 'https://www.imf.org/en/publications/fandd/issues/2022/06/ensuring-the-american-dream-chetty-hendren'],
+    ctc: ['Columbia Center on Poverty and Social Policy: The 2021 Child Tax Credit expansion', 'https://www.povertycenter.columbia.edu/publication/2021-child-poverty-reduction'],
+    cbpp: ['Center on Budget and Policy Priorities: Expiration of pandemic relief and poverty in 2022', 'https://www.cbpp.org/es/research/poverty-and-inequality/expiration-of-pandemic-relief-led-to-record-increases-in-poverty'],
+    census: ['US Census Bureau: Poverty in the United States, 2025 (P60-290)', 'https://www.census.gov/library/publications/2026/demo/p60-290.html'],
+    colspm: ['Columbia School of Social Work: safety net and poverty rates, 1967 to 2012', 'https://socialwork.columbia.edu/news/new-study-shows-crucial-role-safety-net-lowering-us-poverty-rates'],
+    cato: ['Cato Institute: Poverty and Dependency in the United States, 1939 to 2023', 'https://www.cato.org/research-briefs-economic-policy/poverty-dependency-united-states-1939-2023.md'],
+    heritage: ['Heritage Foundation: Assessing the Great Society', 'https://www.heritage.org/poverty-and-inequality/commentary/assessing-the-great-society'],
+    fha: ['Britannica: Fair Housing Act', 'https://www.britannica.com/topic/Fair-Housing-Act'],
+    cbcf: ['Congressional Black Caucus Foundation: Fair Housing history', 'https://avoice.cbcfinc.org/exhibit/fair-housing/history/'],
+    pell: ['Congressional Record, June 23, 2022: the Pell Grant program', 'https://www.govinfo.gov/content/pkg/CREC-2022-06-23/html/CREC-2022-06-23-pt1-PgH5826-2.htm'],
+    studentaid: ['Federal Student Aid: Don’t miss out on Federal Pell Grants', 'https://studentaid.gov/articles/dont-miss-out-on-pell-grants/'],
+    eitc: ['IRS: Earned Income Tax Credit celebrates 50 years', 'https://irs.gov/newsroom/earned-income-tax-credit-celebrates-50-years-of-helping-working-families'],
+    eitccrs: ['Congressional Research Service: The EITC, legislative history', 'https://www.everycrsreport.com/reports/R44825.html'],
+    csbg: ['Administration for Children and Families: History and structure of the CSBG network', 'https://acf.gov/ocs/fact-sheet/csbg-brochure-history-and-structure-csbg-network'],
+    csbgcrs: ['Congressional Research Service: Community Services Block Grants', 'https://www.everycrsreport.com/files/2025-09-12_RL32872_6bb80a6f3ce334d6bdc53003f47e00b0eb67f29a.html'],
+    cdfi: ['CDFI Fund: About', 'https://www.cdfifund.gov/about'],
+    prwora: ['HHS ASPE: AFDC and TANF overview', 'https://aspe.hhs.gov/aid-families-dependent-children-afdc-and-temporary-assistance-needy-families-tanf-overview-0'],
+    kffaca: ['KFF: The Affordable Care Act 101', 'https://www.kff.org/6028ef3'],
+    macpac: ['MACPAC: Overview of the Affordable Care Act and Medicaid', 'https://www.macpac.gov/subtopic/overview-of-the-affordable-care-act-and-medicaid/'],
+    promise: ['Youth.gov: Promise Neighborhoods', 'https://www.youth.gov/collaboration-profiles/promise-neighborhoods/about-the-collaboration'],
+    wioa: ['US Department of Labor: WIOA', 'https://www.dol.gov/agencies/eta/WIOA'],
+    clifft: ['Federal Reserve Bank of Atlanta: CLIFF tools', 'https://www.atlantafed.org/research-and-data/data/cliff-tool'],
+    stds: ['Council for Economic Education: new national standards for personal financial education', 'https://www.councilforeconed.org/new-national-standards-for-personal-financial-education/'],
+    flstat: ['Florida Statutes, section 1003.4282 (2025)', 'https://www.flsenate.gov/laws/statutes/2025/1003.4282']
+  };
+  var TL = [
+    { y: 'Jan 1964', t: '“Unconditional war on poverty”', d: 'President Lyndon Johnson announces the effort in his first State of the Union address. Nearly 20 percent of Americans were poor at the time.', s: ['all'], l: 'All levels', src: ['brit'] },
+    { y: 'Aug 1964', t: 'Economic Opportunity Act', d: 'Creates the Office of Economic Opportunity and programs including Job Corps, the Neighborhood Youth Corps, college Work-Study, VISTA, adult basic education, small-business loans and local Community Action programs.', s: ['skills', 'community', 'assets'], l: 'Levels 3 to 5', src: ['eoa', 'brit'] },
+    { y: '1964', t: 'Food Stamp Act', d: 'Food stamps, now called SNAP, are established.', s: ['support'], l: 'Level 4', src: ['ucd'] },
+    { y: '1965', t: 'Health care, schools and college aid', d: 'Medicare and Medicaid are created and Head Start launches for young children. The Elementary and Secondary Education Act and the Higher Education Act send federal help to schools serving low-income students and to college students.', s: ['support', 'skills'], l: 'Levels 3 and 4', src: ['ucd', 'brit'] },
+    { y: 'Apr 1968', t: 'Fair Housing Act', d: 'Signed April 11, 1968, a week after the assassination of Dr. Martin Luther King Jr. It bans discrimination in selling, renting and financing housing, after a long history of discriminatory housing practices.', s: ['assets', 'community'], l: 'Level 5', src: ['fha', 'cbcf'] },
+    { y: '1972', t: 'Federal college grants', d: 'Congress creates the Basic Educational Opportunity Grant for low-income college students. It was renamed the Pell Grant in 1980, and it generally does not have to be repaid.', s: ['skills'], l: 'Level 3', src: ['pell', 'studentaid'] },
+    { y: '1975', t: 'Earned Income Tax Credit', d: 'Signed March 29, 1975 as a temporary measure, with a maximum credit of $400. It was made permanent in 1978. The IRS describes it as a modest tax break to help families with low incomes and encourage work.', s: ['support'], l: 'Level 1', src: ['eitc', 'eitccrs'] },
+    { y: '1981', t: 'Community Services Block Grant', d: 'Congress folds the War on Poverty’s Community Action Program and other funding streams into one block grant that states distribute. Roughly a thousand local grantees, mostly community action agencies, still receive it.', s: ['community'], l: 'Level 4', src: ['csbg', 'csbgcrs'] },
+    { y: '1994', t: 'Community Development Financial Institutions Fund', d: 'Creates a fund, housed in the Treasury Department, that supports lenders serving places mainstream lenders under-serve. Some credit unions and community lenders qualify as CDFIs.', s: ['assets', 'community'], l: 'Levels 1, 2 and 5', src: ['cdfi'] },
+    { y: '1996', t: 'Welfare reform', d: 'Signed August 22, 1996. Cash welfare under AFDC is replaced with block grants to states, with work requirements and time limits. People still disagree about what it achieved.', s: ['support', 'skills'], l: 'Levels 2 and 3', src: ['prwora', 'heritage'] },
+    { y: '2010', t: 'Affordable Care Act and Promise Neighborhoods', d: 'The Affordable Care Act, signed in March 2010, extends Medicaid to adults with incomes up to 138 percent of the poverty level and subsidizes health coverage. A 2012 Supreme Court ruling made the expansion optional for states. The same year, Promise Neighborhoods awards its first planning grants to 21 communities that combine schools, health care and family supports.', s: ['support', 'community'], l: 'Level 4', src: ['kffaca', 'macpac', 'promise'] },
+    { y: '2014', t: 'Workforce Innovation and Opportunity Act', d: 'Signed July 22, 2014. Updates the national job-training system, including the American Job Centers and local workforce boards that connect training providers with employers.', s: ['skills', 'community'], l: 'Level 3', src: ['wioa'] },
+    { y: '2018', t: 'The Opportunity Atlas', d: 'Researchers map upward mobility in every US neighborhood. Children who moved to more upwardly mobile areas did better as adults, and moving earlier helped more.', s: ['community', 'assets'], l: 'Level 5', src: ['imf'] },
+    { y: '2021 to 2022', t: 'The expanded Child Tax Credit', d: 'In 2021 the expansion cut child poverty by 43 percent on its own, and child poverty reached a record low on the Supplemental Poverty Measure. After the expansion ended, poverty and child poverty rose in 2022.', s: ['support'], l: 'Level 2', src: ['ctc', 'cbpp'] },
+    { y: '2025', t: 'Where the numbers stand', d: 'The Census Bureau reports an official poverty rate of 10.2 percent, down 0.5 points from 2024, and a Supplemental Poverty Measure rate of 13.1 percent, not statistically different from 2024.', s: ['all'], l: 'All levels', src: ['census'] }
+  ];
+  var strandInfo = {
+    all: ['All', 'All four strands together. Filter to follow one thread through sixty years.'],
+    support: ['Support', 'Support: income and basic needs, like food, health care and tax credits.'],
+    skills: ['Skills', 'Skills: education and training that raise what a person can earn.'],
+    community: ['Community', 'Community: local organizations and places that connect people to opportunity.'],
+    assets: ['Assets', 'Assets: savings, homes, businesses and the lending that builds wealth.']
+  };
+  var sKeys = Object.keys(strandInfo);
+  sKeys.forEach(function (k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = strandInfo[k][0]; b.dataset.k = k; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { showStrand(k); });
+    $('strand-btns').appendChild(b);
+  });
+  function showStrand(k) {
+    Array.prototype.forEach.call($('strand-btns').children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'); });
+    $('strand-desc').textContent = strandInfo[k][1];
+    $('tl').innerHTML = TL.filter(function (e) { return k === 'all' || e.s.indexOf('all') > -1 || e.s.indexOf(k) > -1; }).map(function (e) {
+      var tags = e.s.indexOf('all') > -1 ? '<span class="chip">All strands</span>' : e.s.map(function (s) { return '<span class="chip">' + strandInfo[s][0] + '</span>'; }).join('');
+      var links = e.src.map(function (s) { return '<a href="' + SRC[s][1] + '" target="_blank" rel="noopener">Source</a>'; }).join(' ');
+      return '<li><span class="yr">' + e.y + '</span><div class="tb"><h3>' + e.t + '</h3><p>' + e.d + '</p>' +
+        '<div class="meta">' + tags + '<span>Feeds ' + e.l.charAt(0).toLowerCase() + e.l.slice(1) + '</span>' + links + '</div></div></li>';
+    }).join('');
+  }
+  showStrand('all');
+
+  /* ---------- sources ---------- */
+  $('src-list').innerHTML = Object.keys(SRC).map(function (k) {
+    return '<li><a href="' + SRC[k][1] + '" target="_blank" rel="noopener">' + SRC[k][0] + '</a></li>';
+  }).join('');
+})();
+</script>
+
+</body>
+</html>
