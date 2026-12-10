@@ -526,7 +526,7 @@ a.btn.primary { color: var(--on-brand); }
   <section class="quickwrap" aria-label="Where to go">
     <div class="quick">
       <a href="#play"><span class="qicon c1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg></span><b>Play the five levels</b><span>Help Maya and Devon through a paycheck, a surprise bill, training, supports and a first home.</span></a>
-      <a href="#learn"><span class="qicon c2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg></span><b>Learn the history</b><span>Grade-band tracks and sixty years of policy since 1964, with sources.</span></a>
+      <a href="#learn"><span class="qicon c2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg></span><b>Learn and explore</b><span>Life stories, a timeline game, quizzes and videos, plus sixty years of policy since 1964.</span></a>
       <a href="#teach"><span class="qicon c3"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6M9 15h4"/></svg></span><b>Teach it</b><span>A 45-minute session plan, level guides, an eight-question check and a pilot plan.</span></a>
       <a href="#privacy"><span class="qicon c4"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>Privacy</b><span>What this app collects (nothing) and what that means for students and families.</span></a>
     </div>
@@ -667,8 +667,452 @@ a.btn.primary { color: var(--on-brand); }
   <header class="banner learn">
     <p class="eyebrow">Learn</p>
     <h1 tabindex="-1">How we got here</h1>
-    <p>See what each grade band covers, then explore sixty years of public and community work since 1964, with sources and the debate about what worked.</p>
+    <p>Meet real people who beat the odds, explore history from 1601 to today, test yourself with quizzes, and watch short videos. Then see what each grade band covers and the sixty years of public and community work since 1964.</p>
+    <div class="chip-row"><span>Stories</span><span>Timeline</span><span>Quizzes</span><span>Videos</span></div>
   </header>
+
+<!-- ===== Explore section (grades 6-12), adapted from Zip Lens. Self-contained: scoped CSS, one IIFE, no storage, no outside requests. ===== -->
+<section id="explore" aria-labelledby="explore-h">
+<style>
+#explore { --ex-r: 20px; display: grid; gap: 20px; }
+#explore .ex-card { background: var(--surface); border: 2px solid var(--line); border-radius: var(--ex-r); box-shadow: var(--shadow, none); padding: 20px; display: grid; gap: 12px; min-width: 0; }
+#explore .ex-head { display: grid; gap: 10px; }
+#explore .ex-head p { max-width: 64ch; }
+#explore .ex-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+#explore .ex-tab { font: 600 1rem var(--font-body); padding: 10px 16px; border-radius: 999px; border: 2px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; min-height: 44px; }
+#explore .ex-tab[aria-selected="true"] { background: var(--brand, var(--choice)); border-color: var(--brand, var(--choice)); color: var(--on-brand, #fff); }
+#explore .ex-tab:hover { border-color: var(--focus); }
+#explore .ex-pill { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--choice-bg); color: var(--choice-ink); border: 1px solid transparent; }
+#explore .ex-pill.ex-warm { background: var(--circ-bg); color: var(--circ-ink); }
+#explore .ex-row { display: flex; flex-wrap: wrap; gap: 8px; }
+#explore .ex-pick { font: 500 .95rem var(--font-body); text-align: left; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; min-height: 44px; }
+#explore .ex-pick small { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; }
+#explore .ex-pick[aria-pressed="true"] { border-color: var(--brand, var(--choice)); box-shadow: inset 0 0 0 2px var(--brand, var(--choice)); }
+#explore .ex-pick:hover { border-color: var(--focus); }
+#explore .ex-cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+#explore .ex-lab { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+#explore .ex-note { border-left: 4px solid var(--circ); background: var(--circ-bg); color: var(--ink); padding: 10px 14px; border-radius: 0 12px 12px 0; font-size: .92rem; }
+#explore .ex-src { font-size: .85rem; color: var(--muted); }
+#explore .ex-src a { color: var(--ink); }
+#explore ul.ex-list { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+#explore .ex-sort { display: grid; gap: 8px; }
+#explore .ex-sortitem { display: grid; gap: 8px; padding: 12px; border: 2px dashed var(--line-strong); border-radius: 14px; }
+#explore .ex-sortitem.ex-done { border-style: solid; }
+#explore .ex-sortitem.ex-ok { border-color: var(--choice); }
+#explore .ex-sortitem.ex-no { border-color: var(--circ); }
+#explore .ex-btn { font: 600 .92rem var(--font-body); padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; min-height: 40px; }
+#explore .ex-btn:hover:not(:disabled) { border-color: var(--focus); }
+#explore .ex-btn:disabled { opacity: .55; cursor: default; }
+#explore .ex-btn.ex-main { background: var(--brand, var(--choice)); border-color: var(--brand, var(--choice)); color: var(--on-brand, #fff); }
+#explore .ex-fb { font-size: .92rem; padding: 8px 12px; border-radius: 12px; }
+#explore .ex-fb.ex-ok { background: var(--choice-bg); color: var(--choice-ink); }
+#explore .ex-fb.ex-no { background: var(--circ-bg); color: var(--circ-ink); }
+#explore .ex-rail { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x proximity; }
+#explore .ex-rail .ex-pick { flex: 0 0 auto; width: 170px; scroll-snap-align: start; }
+#explore .ex-year { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); display: block; }
+#explore .ex-opts { display: grid; gap: 8px; }
+#explore .ex-opt { font: 500 1rem var(--font-body); text-align: left; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; min-height: 48px; }
+#explore .ex-opt:hover:not(:disabled) { border-color: var(--focus); }
+#explore .ex-opt:disabled { cursor: default; }
+#explore .ex-opt.ex-right { border-color: var(--choice); background: var(--choice-bg); color: var(--choice-ink); }
+#explore .ex-opt.ex-wrong { border-color: var(--circ); background: var(--circ-bg); color: var(--circ-ink); }
+#explore .ex-meter { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+#explore .ex-meter span { display: block; height: 100%; background: var(--earned, var(--choice)); width: 0; transition: width .3s; }
+#explore .ex-vids { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+#explore .ex-order { display: grid; gap: 8px; }
+#explore ol.ex-picked { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+#explore h3 { font-size: 1.2rem; }
+#explore .ex-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:root[data-theme="contrast"] #explore .ex-card,
+:root[data-theme="contrast"] #explore .ex-pick,
+:root[data-theme="contrast"] #explore .ex-opt,
+:root[data-theme="contrast"] #explore .ex-btn,
+:root[data-theme="contrast"] #explore .ex-tab,
+:root[data-theme="contrast"] #explore .ex-sortitem { border-color: currentColor; box-shadow: none; }
+:root[data-theme="contrast"] #explore .ex-opt.ex-right,
+:root[data-theme="contrast"] #explore .ex-fb.ex-ok { outline: 3px solid currentColor; }
+:root[data-theme="contrast"] #explore .ex-opt.ex-wrong,
+:root[data-theme="contrast"] #explore .ex-fb.ex-no { outline: 3px dashed currentColor; }
+:root[data-theme="contrast"] #explore .ex-note { border-left-color: currentColor; }
+@media (prefers-reduced-motion: reduce) { #explore .ex-meter span { transition: none; } }
+</style>
+
+<div class="ex-head">
+  <p class="eyebrow">Explore · from the Zip Lens project</p>
+  <h2 id="explore-h">How we got here, and what helps</h2>
+  <p>Real people, real history and real research about money, work and opportunity in the United States. Read a life story and sort what helped from what stood in the way, click through four hundred years of history, test your thinking with quizzes, and watch short videos from public broadcasters.</p>
+  <p class="ex-src">Made for grades 6 to 12. Nothing you click here is saved or sent anywhere, and closing the page clears your answers. Some topics include hard history, such as deaths in a factory fire and the forced removal of Native nations; those entries carry a heads-up. This section is a draft that teachers have not yet reviewed.</p>
+</div>
+
+<div class="ex-tabs" role="tablist" aria-label="Explore activities">
+  <button class="ex-tab" role="tab" id="ex-tab-stories" aria-controls="ex-p-stories" aria-selected="true">Life stories</button>
+  <button class="ex-tab" role="tab" id="ex-tab-time" aria-controls="ex-p-time" aria-selected="false" tabindex="-1">Timeline</button>
+  <button class="ex-tab" role="tab" id="ex-tab-quiz" aria-controls="ex-p-quiz" aria-selected="false" tabindex="-1">Quizzes</button>
+  <button class="ex-tab" role="tab" id="ex-tab-vid" aria-controls="ex-p-vid" aria-selected="false" tabindex="-1">Videos</button>
+</div>
+
+<div id="ex-p-stories" role="tabpanel" aria-labelledby="ex-tab-stories" tabindex="0">
+  <div class="ex-card">
+    <p>Pick a person. Read where they started, then sort each fact: did it <b>help</b> them, or <b>stand in the way</b>? Every fact comes from the source linked at the bottom. Their stories include help, timing and luck. They are here for hope, not as a measure of anyone’s effort.</p>
+    <div class="ex-row" id="ex-people"></div>
+  </div>
+  <div class="ex-card" id="ex-story" aria-live="polite"></div>
+</div>
+
+<div id="ex-p-time" role="tabpanel" aria-labelledby="ex-tab-time" tabindex="0" hidden>
+  <div class="ex-card">
+    <p>Scroll the timeline and pick an event. Each one ends with a quick check. Then try putting events in order.</p>
+    <div class="ex-rail" id="ex-rail" aria-label="Timeline events"></div>
+  </div>
+  <div class="ex-card" id="ex-event" aria-live="polite"></div>
+  <div class="ex-card" id="ex-ordergame"></div>
+</div>
+
+<div id="ex-p-quiz" role="tabpanel" aria-labelledby="ex-tab-quiz" tabindex="0" hidden>
+  <div class="ex-card">
+    <p>Each quiz gives you a <b>reasoning point</b> for each answer you can back up, and explains every answer, right or wrong. There is no money in these quizzes and nothing is recorded.</p>
+    <div class="ex-row" id="ex-quizpick"></div>
+  </div>
+  <div class="ex-card" id="ex-quiz" aria-live="polite"></div>
+</div>
+
+<div id="ex-p-vid" role="tabpanel" aria-labelledby="ex-tab-vid" tabindex="0" hidden>
+  <div class="ex-card">
+    <p>Each link opens the video on the publisher’s own website in a new tab. Those sites have their own privacy policies, and what they offer can change. Teachers: preview each video before class. Some PBS pages offer extra content behind a sign-in; you do not need an account for these clips.</p>
+  </div>
+  <div class="ex-vids" id="ex-vids"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('explore');
+  if (!root) return;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function link(s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + '</a>'; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* ---------- Tabs ---------- */
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('.ex-tab'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, n = null;
+      if (k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      else if (k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (k === 'Home') n = tabs[0];
+      else if (k === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  /* ---------- Life stories ---------- */
+  var PEOPLE = [
+    { id: 'parton', name: 'Dolly Parton', born: '1946, Tennessee', tag: 'Grew up poor in the mountains',
+      from: 'Born in a one-room cabin in Tennessee’s Great Smoky Mountains, one of 12 children. The National Endowment for the Arts calls her “the daughter of a poor sharecropper.” Smithsonian Magazine says her parents paid the doctor who delivered her with a sack of cornmeal, because they had no money.',
+      helped: ['A family that sang together and told stories.', 'Early chances to perform on local radio and TV.', 'Writing her own songs, starting when she was about 5.'],
+      stood: ['A family too poor to pay a doctor in money.', 'Classmates who made fun of the coat her mother sewed from rags.', 'A graduation audience that laughed when she said she would become a star in Nashville.'],
+      built: 'She left for Nashville the day after high school graduation with her guitar, her songs and three paper grocery bags of belongings. She became one of the biggest stars in country music, and started the Imagination Library, which began by mailing every preschooler in her home county a free book each month. She received the National Medal of Arts in 2005.',
+      care: 'Her story comes from a magazine article, backed by a government arts agency. Neither says how she paid her bills in her first years in Nashville.',
+      think: 'Which of the things that helped her were choices she made, and which were things around her?',
+      src: [['Smithsonian Magazine, Dolly Parton', 'https://www.smithsonianmag.com/arts-culture/dolly-parton-was-one-of-the-biggest-stars-in-the-history-of-country-music-she-wanted-to-be-remembered-as-a-songwriter-180989405/'], ['National Endowment for the Arts, Dolly Parton', 'https://arts.gov/honors/medals/dolly-parton']] },
+    { id: 'latimer', name: 'Lewis Latimer', born: '1848, Massachusetts', tag: 'Left school at nine to work',
+      from: 'His parents escaped slavery in Virginia. His father was captured in Boston, and a minister and community paid for his freedom. When Lewis was 9 his father disappeared, and Lewis left school to help support the family.',
+      helped: ['A community that raised money to free his father.', 'A patent law office that let a teenager learn drafting on the job and then promoted him.', 'Teaching himself mechanical drawing by watching the office’s draftsman.'],
+      stood: ['Leaving school at age 9.', 'As a draftsman, being paid less than the man who had the job before him.', 'Another inventor claiming credit for his light bulb filament work.'],
+      built: 'He drew the plans for Alexander Graham Bell’s telephone patent in 1876. In 1882 he received his own patent for a way to make carbon filaments for light bulbs, and Thomas Edison’s company recruited him.',
+      care: 'This is the U.S. Patent Office’s account. Another source gives a different date for one event, so this follows the Patent Office.',
+      think: 'Latimer learned a skill by watching someone at work. What skill could you learn that way, and from whom?',
+      src: [['U.S. Patent and Trademark Office, Bringing Light to All', 'https://www.uspto.gov/learning-and-resources/journeys-innovation/historical-stories/bringing-light-all']] },
+    { id: 'walker', name: 'Madam C.J. Walker', born: '1867, Louisiana', tag: 'Orphaned at seven',
+      from: 'Born Sarah Breedlove. Her parents had been enslaved and became sharecroppers. She was orphaned at 7 and worked in cotton fields. She married at 14 and was widowed at about 20, a single mother of a two-year-old.',
+      helped: ['Starting as a sales agent for another Black businesswoman, Annie Turbo Malone.', 'Her husband’s help with advertising and mail orders.', 'Training and licensing a network of sales agents.'],
+      stood: ['Losing both parents at age 7.', 'Being a widow and single mother by about age 20.', 'Money trouble and hair loss at the time she started her business.'],
+      built: 'She started her own hair care company and built a factory in Indianapolis. The museum says the company employed 40,000 African American women and men. She gave money to the YWCA, to students at Tuskegee Institute and to the NAACP.',
+      care: 'The source says she started her company with $1.25 in 1905. That is a historical amount, not adjusted for inflation.',
+      think: 'Walker built a network of people. Why might a network matter as much as a good product?',
+      src: [['National Women’s History Museum, Madam C.J. Walker', 'https://www.womenshistory.org/education-resources/biographies/madam-cj-walker']] },
+    { id: 'mankiller', name: 'Wilma Mankiller', born: '1945, Oklahoma', tag: 'Cherokee Nation leader', warn: true,
+      from: 'The sixth of eleven children. Her family’s rural home had no electricity, indoor plumbing or telephone. When she was 11, a federal relocation policy moved the family to San Francisco. She later called it “my own little Trail of Tears.”',
+      helped: ['The 1969 occupation of Alcatraz, which sparked her activism.', 'Work with a California tribe that taught her about tribal self-government.', 'Volunteers working together in the community of Bell.'],
+      stood: ['A childhood without electricity, plumbing or a phone.', 'A government relocation that uprooted her family.', 'Bell had no running water and high unemployment.'],
+      built: 'She returned to Oklahoma and founded the Cherokee Nation’s Community Development Department. In Bell, about 200 families built a 16-mile waterline in 14 months. In 1985 she was elected Principal Chief and led for 10 years.',
+      care: 'The source gives no year for her family’s move or for the Bell project.',
+      think: 'The people of Bell built their own waterline. What problem in your community could people solve together?',
+      src: [['National Women’s History Museum, Wilma Mankiller', 'https://www.womenshistory.org/education-resources/biographies/wilma-mankiller']] },
+    { id: 'chavez', name: 'César Chávez', born: '1927, Arizona', tag: 'Farm worker and organizer',
+      from: 'His family lost their farm during the Great Depression and in 1939 began following the crops as migrant farm workers.',
+      helped: ['A priest, Father Donald McDonnell, who introduced him to Catholic social action.', 'More than ten years learning to organize with the Community Service Organization.', 'Dolores Huerta, who founded the farm workers’ association with him.'],
+      stood: ['Farm workers had few legal protections and could be punished for speaking up.', 'Housing was often owned by the employer, so a strike could cost a family its home.', 'Growers could get police and courts to arrest strikers and could hire replacement workers.'],
+      built: 'In 1962 he and Dolores Huerta founded the National Farm Workers Association. Its first meeting drew almost 300 farm workers. In 1965 it joined with Filipino farm workers in the Delano grape strike.',
+      care: 'This National Park Service article covers how the movement started. It does not say how the 1965 strike ended.',
+      think: 'Chávez spent more than ten years learning before he led. Why might organizing take that long?',
+      src: [['National Park Service, A new era of farm worker organizing', 'https://www.nps.gov/articles/000/new-era-of-farm-worker-organizing.htm']] },
+    { id: 'knight', name: 'Margaret Knight', born: '1838, Maine', tag: 'Mill worker at twelve',
+      from: 'Her father died when she was young. At 12 she left school to work in a cotton mill and help her mother.',
+      helped: ['Her own original drawings, which proved in court that the invention was hers.'],
+      stood: ['Leaving school at 12 to work.', 'Not knowing how patents worked, so she was never paid for her first invention.', 'A man who tried to take credit for her paper bag machine.'],
+      built: 'At the mill she designed a safety device after seeing workers get hurt. Later she invented a machine that folds and glues flat-bottomed paper bags, won her patent in 1871, started a company and held more than 25 patents.',
+      care: 'The source does not say how much money she earned from the bag machine.',
+      think: 'Knight lost out on her first invention because she did not know the rules. What “rules of the game” do you wish someone had explained to you?',
+      src: [['Lemelson-MIT, Margaret Knight', 'https://lemelson.mit.edu/resources/margaret-knight']] }
+  ];
+  var person = PEOPLE[0].id;
+  function renderPeople() {
+    $('ex-people').innerHTML = PEOPLE.map(function (p) {
+      return '<button type="button" class="ex-pick" data-p="' + p.id + '" aria-pressed="' + (p.id === person) + '">' + esc(p.name) + '<small>' + esc(p.born) + '</small></button>';
+    }).join('');
+  }
+  function renderStory() {
+    var p = PEOPLE.filter(function (x) { return x.id === person; })[0];
+    var items = shuffle(p.helped.map(function (t) { return { t: t, a: 'h' }; }).concat(p.stood.map(function (t) { return { t: t, a: 's' }; })));
+    var h = '<div><span class="ex-pill">' + esc(p.tag) + '</span></div><h3>' + esc(p.name) + '</h3>' +
+      '<div><div class="ex-lab">Where they started</div><p>' + esc(p.from) + '</p></div>' +
+      '<div class="ex-lab">Sort it: helped, or stood in the way?</div><div class="ex-sort">' +
+      items.map(function (it, i) {
+        return '<div class="ex-sortitem" data-a="' + it.a + '"><p>' + esc(it.t) + '</p><div class="ex-row">' +
+          '<button type="button" class="ex-btn" data-s="h" data-i="' + i + '">Helped</button>' +
+          '<button type="button" class="ex-btn" data-s="s" data-i="' + i + '">Stood in the way</button></div><p class="ex-fb" hidden></p></div>';
+      }).join('') + '</div>' +
+      '<p class="ex-src" id="ex-sortscore">Sorted 0 of ' + items.length + '.</p>' +
+      '<div><button type="button" class="ex-btn ex-main" id="ex-reveal" aria-expanded="false" aria-controls="ex-built">What did they build?</button></div>' +
+      '<div id="ex-built" hidden><div class="ex-lab">What they built</div><p>' + esc(p.built) + '</p></div>' +
+      '<div class="ex-note"><b>Read with care.</b> ' + esc(p.care) + '</div>' +
+      '<div><div class="ex-lab">Think about it</div><p>' + esc(p.think) + '</p></div>' +
+      '<p class="ex-src">Source: ' + p.src.map(link).join(' and ') + '.</p>';
+    $('ex-story').innerHTML = h;
+  }
+  $('ex-people').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-p]'); if (!b) return;
+    person = b.getAttribute('data-p'); renderPeople(); renderStory();
+  });
+  $('ex-story').addEventListener('click', function (e) {
+    if (e.target.id === 'ex-reveal') {
+      var open = $('ex-built').hidden; $('ex-built').hidden = !open; e.target.setAttribute('aria-expanded', open); return;
+    }
+    var b = e.target.closest('[data-s]'); if (!b) return;
+    var box = b.closest('.ex-sortitem'), ok = box.getAttribute('data-a') === b.getAttribute('data-s');
+    box.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+    box.classList.add('ex-done', ok ? 'ex-ok' : 'ex-no');
+    var fb = box.querySelector('.ex-fb'); fb.hidden = false; fb.className = 'ex-fb ' + (ok ? 'ex-ok' : 'ex-no');
+    var where = box.getAttribute('data-a') === 'h' ? 'helped' : 'stood in the way';
+    fb.textContent = (ok ? 'Yes. ' : 'Not quite. ') + 'The source lists this as something that ' + where + '.';
+    var all = $('ex-story').querySelectorAll('.ex-sortitem'), done = $('ex-story').querySelectorAll('.ex-sortitem.ex-done'), right = $('ex-story').querySelectorAll('.ex-sortitem.ex-ok');
+    $('ex-sortscore').textContent = 'Sorted ' + done.length + ' of ' + all.length + (done.length === all.length ? '. You matched the source on ' + right.length + '. Some could fit both ways: talk about which ones and why.' : '.');
+  });
+
+  /* ---------- Timeline ---------- */
+  var EVENTS = [
+    { y: 1601, yl: '1601', t: 'England’s poor laws', body: ['England’s Poor Relief Act made each parish, a local church district, collect money and help its own poor people.', 'People who could not work, such as older, blind or disabled people, got bread, clothing, fuel, rent or money. People who could work were given work, and someone who refused could be sent to a House of Correction or prison.', 'The American colonies copied these laws, including rules that you had to prove you lived in a place to get help.'], echo: 'Some benefit programs today still separate people seen as able to work from people seen as unable to work.',
+      q: ['Under the 1601 law, who was responsible for helping poor people?', ['Each local parish', 'The national army', 'Private banks'], 0, 'The law put each parish in charge of collecting money and deciding who got help.'],
+      src: [['Workhouses.org.uk, The 1601 Poor Relief Act', 'https://www.workhouses.org.uk/poorlaws/1601.shtml'], ['VCU Social Welfare History Project, Poor Relief in Early America', 'https://socialwelfare.library.vcu.edu/programs/poor-relief-early-amer/']] },
+    { y: 1830, yl: '1830 to 1840s', t: 'Indian removal and the Trail of Tears', warn: 'This entry describes thousands of deaths.', body: ['President Andrew Jackson signed the Indian Removal Act in 1830. It let the government make treaties to move Native nations living east of the Mississippi River to land in the west.', 'The National Archives says nearly 50,000 people were relocated to Indian Territory, later eastern Oklahoma, and 25 million acres were opened to white settlement.', 'Many Cherokees refused to leave. In 1838 and 1839 the Army forced them west. Some walked as far as 1,000 miles over four months, and about 4,000 of 16,000 Cherokees died.'], echo: 'Wilma Mankiller, in the Life stories tab, called her own family’s relocation in the 1950s “my own little Trail of Tears.”',
+      q: ['Where were the Cherokee forced to move?', ['Indian Territory, later eastern Oklahoma', 'Canada', 'California'], 0, 'The National Archives says nations were moved to Indian Territory, which later became eastern Oklahoma.'],
+      src: [['National Archives, On Exhibit: the Indian Removal Act', 'https://prologue.blogs.archives.gov/2017/03/16/on-exhibit-the-indian-removal-act/']] },
+    { y: 1865, yl: '1865 to 1872', t: 'The Freedmen’s Bureau', body: ['Congress created the Freedmen’s Bureau in 1865, as the Civil War ended, to help people who had been freed from slavery.', 'It gave out food and clothing, ran hospitals and refugee camps, oversaw work contracts between planters and freed people, and helped set up schools. Most of its work happened between 1865 and 1868.'], echo: 'It was one of the first times the federal government ran a large program to help people in need.',
+      q: ['Which was part of the Freedmen’s Bureau’s work?', ['Helping set up schools', 'Building highways', 'Printing money'], 0, 'The National Archives lists helping benevolent societies set up schools among its jobs.'],
+      src: [['National Archives, Freedmen’s Bureau', 'https://www.archives.gov/research/african-americans/freedmens-bureau']] },
+    { y: 1887, yl: '1887', t: 'The Dawes Act divides tribal land', body: ['The Dawes Act let the President split land that Native nations held together into small plots for individual people. The National Archives says it aimed to turn Native Americans into farmers and make them adopt White American culture.', 'Many plots were desert or near-desert, and many families had no tools, animals or seed. Land was sold to non-Native people when owners did not meet government rules, and communities lost “vast acreage.”'], echo: 'Land is a kind of wealth that can be passed down. Losing it affects grandchildren, not just the people alive at the time.',
+      q: ['What did the Dawes Act do to land that tribes held together?', ['Split it into individual plots', 'Gave tribes more of it', 'Turned it into national parks'], 0, 'It divided shared reservation land into individual allotments.'],
+      src: [['National Archives, Dawes Act (1887)', 'https://www.archives.gov/milestone-documents/dawes-act']] },
+    { y: 1910, yl: '1910s to 1970s', t: 'The Great Migration', body: ['About six million Black Americans moved from the South to the North, Midwest and West. The National Archives says they were escaping racial violence and Jim Crow laws and looking for better jobs and schools.', 'Factory jobs opened during the World Wars. But discrimination followed: rules called restrictive covenants and a practice called redlining kept Black families in certain neighborhoods, which the source says helped create the racial wealth gap.'], echo: 'Where your family could live shaped which schools and jobs were nearby.',
+      q: ['About how many people moved in the Great Migration?', ['About 6 million', 'About 60,000', 'About 60 million'], 0, 'The National Archives says about six million Black people moved.'],
+      src: [['National Archives, Great Migration', 'https://www.archives.gov/research/african-americans/migrations/great-migration']] },
+    { y: 1911, yl: '1911', t: 'The Triangle Shirtwaist fire', warn: 'This entry describes the deaths of 146 workers.', body: ['A fire at a New York clothing factory killed 146 people, most of them young immigrant women.', 'The space was crowded, many doors were locked, some exits were blocked by the fire, and fire ladders could not reach high enough.', 'Afterward, New York updated its labor laws, including rules on exits, building access and fireproofing.'], echo: 'Many workplace safety rules we take for granted were written after disasters like this one.',
+      q: ['Which made the fire so deadly?', ['Locked doors and ladders that were too short', 'A flood at the same time', 'The building was empty'], 0, 'The Library of Congress names locked doors, blocked exits and ladders that could not reach.'],
+      src: [['Library of Congress, A Factory, a Fire, and Worker Safety', 'https://blogs.loc.gov/inside_adams/2012/03/a-factory-a-fire-and-worker-safety/']] },
+    { y: 1929, yl: '1929 to 1941', t: 'The Great Depression', body: ['The Federal Reserve dates the Great Depression from 1929 to 1941.', 'The amount of money in the economy fell by nearly 30 percent between 1930 and 1933. In March 1933 the banking system collapsed and banks closed across the country.'], echo: 'When banks fail, even people who saved carefully can lose their money.',
+      q: ['What happened in March 1933?', ['The banking system collapsed', 'The Depression ended', 'Social Security began'], 0, 'The Federal Reserve says the downturn hit bottom in March 1933, when the banking system collapsed.'],
+      src: [['Federal Reserve History, The Great Depression', 'https://www.federalreservehistory.org/essays/great-depression']] },
+    { y: 1930, yl: '1930s', t: 'The Dust Bowl', body: ['Drought struck the southern Great Plains again and again in the 1930s, and huge dust storms blew away farm soil.', 'PBS says the Dust Bowl caused one of the largest migrations in American history: by 1940, 2.5 million people had left the Plains states. Many went to California to find farm work.'], echo: 'A disaster hits hardest when people have no savings and no way to move.',
+      q: ['Where did many Dust Bowl farmers go to find work?', ['California', 'Alaska', 'Florida'], 0, 'PBS says many went to California’s San Joaquin Valley to do migrant farm work.'],
+      src: [['National Drought Mitigation Center, Dust Bowl', 'https://drought.unl.edu/DustBowl/'], ['PBS American Experience, Surviving the Dust Bowl', 'https://www.pbs.org/wgbh/americanexperience/features/dust-bowl-surviving-dust-bowl/']] },
+    { y: 1935, yl: '1935', t: 'The Social Security Act', body: ['President Franklin Roosevelt signed the Social Security Act on August 14, 1935.', 'He said it provided unemployment payments, pensions for older people, and more services to protect children and prevent illness.'], echo: 'If you have a job, you may see “Social Security” taken out of your paycheck. That money funds the program.',
+      q: ['Which was part of the Social Security Act?', ['Pensions for older people', 'Free college', 'A national bank'], 0, 'Roosevelt’s signing statement lists old-age pensions and unemployment payments.'],
+      src: [['Social Security Administration, Roosevelt’s signing statement', 'https://www.ssa.gov/history/fdrsignstate.html']] },
+    { y: 1938, yl: '1938', t: 'The first federal minimum wage', body: ['The Fair Labor Standards Act set the first national minimum wage: 25 cents an hour (a historical amount, not adjusted for inflation). The original plan was 40 cents.', 'It set a maximum workweek of 44 hours and banned “oppressive child labor” in the industries it covered. At first it covered only about one-fifth of workers.'], echo: 'Rules about how many hours teenagers can work come from this law.',
+      q: ['At first, about how many workers did the law cover?', ['About one in five', 'Everyone', 'Only children'], 0, 'The Department of Labor says it covered industries employing “only about one-fifth of the labor force.”'],
+      src: [['Department of Labor, The Fair Labor Standards Act of 1938', 'https://www.dol.gov/general/aboutdol/history/flsa1938']] },
+    { y: 1942, yl: '1942 to 1964', t: 'The Bracero Program', body: ['During World War II the U.S. invited Mexican workers, mostly men, to fill farm jobs on short seasonal contracts. More than four million came over 22 years.', 'The National Archives describes low pay, charges for room and board, dangerous chemicals, long hours, racism and long separations from family.', 'The program ended in 1964. The source says the experience helped fuel César Chávez’s farm worker movement.'], echo: 'Read César Chávez’s story in the Life stories tab.',
+      q: ['What does the source say the Bracero Program helped lead to?', ['The farm worker movement', 'The end of farming', 'The Great Depression'], 0, 'The National Archives links the networks and experience from the program to the farm worker movement.'],
+      src: [['National Archives, The Bracero Program: Prelude to Cesar Chavez', 'https://prologue.blogs.archives.gov/2023/09/27/the-bracero-program-prelude-to-cesar-chavez-and-the-farm-worker-movement/']] },
+    { y: 1964, yl: '1964', t: 'The War on Poverty', body: ['President Lyndon Johnson asked Congress for a “national war on poverty” and signed the Economic Opportunity Act on August 20, 1964.', 'The law created community action programs. Today there are more than 1,000 community action agencies, serving 99% of U.S. counties.'], echo: 'There is probably a community action agency near you. It may help with heating bills, food or job training.',
+      q: ['What still exists today because of the 1964 law?', ['Community action agencies', 'The Freedmen’s Bureau', 'The Bracero Program'], 0, 'The federal government says over 1,000 community action agencies trace back to this law.'],
+      src: [['Presidential remarks on signing the Economic Opportunity Act', 'https://www.presidency.ucsb.edu/documents/remarks-upon-signing-the-economic-opportunity-act'], ['HHS, history of the community action network', 'https://acf.gov/ocs/fact-sheet/csbg-brochure-history-and-structure-csbg-network']] },
+    { y: 1968, yl: '1968', t: 'Memphis and the Poor People’s Campaign', warn: 'This entry mentions the deaths of two workers and the killing of Dr. King.', body: ['In February 1968, two Memphis garbage collectors were crushed by a broken truck. About 1,300 Black sanitation workers went on strike for a union, safer conditions and fair pay, carrying signs that said “I Am a Man.”', 'Martin Luther King Jr. came to support them and was killed in Memphis on April 4. The strike was settled on April 16.', 'King had also planned the Poor People’s Campaign, which brought protesters to the National Mall that May to demand jobs, a fair minimum wage and education.'], echo: 'Workers organized for dignity as well as money.',
+      q: ['What did the Memphis strikers’ signs say?', ['I Am a Man', 'Jobs Now', 'Equal Pay'], 0, 'The Stanford King Institute says strikers carried signs reading “I Am a Man.”'],
+      src: [['Stanford King Institute, Memphis Sanitation Workers Strike', 'https://kinginstitute.stanford.edu/memphis-sanitation-workers-strike'], ['Stanford King Institute, Poor People’s Campaign', 'https://kinginstitute.stanford.edu/poor-peoples-campaign']] },
+    { y: 1975, yl: '1975', t: 'The Earned Income Tax Credit', body: ['Congress created the Earned Income Tax Credit in 1975. It gives money back at tax time to people who work but earn low wages.', 'The IRS says four out of five people who qualify receive it, and that it has helped lift millions of workers out of poverty.'], echo: 'You usually have to file a tax return to get it, even if you owe no tax. One in five people who qualify miss out.',
+      q: ['Who is the Earned Income Tax Credit for?', ['People who work but earn low wages', 'Only people who do not work', 'Only business owners'], 0, 'The credit is tied to earned income, so it goes to workers with low or moderate pay.'],
+      src: [['IRS, 50 years of the Earned Income Tax Credit', 'https://www.irs.gov/node/147271']] },
+    { y: 1996, yl: '1996', t: 'Welfare law changes', body: ['A 1996 law replaced the main cash aid program for families with a new one, Temporary Assistance for Needy Families (TANF).', 'It set a lifetime limit of five years on federally funded cash aid for a family with an adult, and added work requirements.'], echo: 'People still disagree about this law. Some say it moved people into jobs; others say it left families without help. Ask what each side measures.',
+      q: ['What limit did the 1996 law set?', ['Five years of federally funded cash aid', 'One year of school', 'Ten jobs per person'], 0, 'TANF has a five-year (60-month) lifetime limit on federally funded aid for families with an adult.'],
+      src: [['HHS, AFDC and TANF overview', 'https://aspe.hhs.gov/aid-families-dependent-children-afdc-temporary-assistance-needy-families-tanf-overview']] }
+  ];
+  var evSel = 0;
+  function renderRail() {
+    $('ex-rail').innerHTML = EVENTS.map(function (e, i) {
+      return '<button type="button" class="ex-pick" data-e="' + i + '" aria-pressed="' + (i === evSel) + '"><span class="ex-year">' + esc(e.yl) + '</span>' + esc(e.t) + '</button>';
+    }).join('');
+  }
+  function renderEvent() {
+    var e = EVENTS[evSel];
+    var opts = shuffle(e.q[1].map(function (t, i) { return { t: t, ok: i === e.q[2] }; }));
+    $('ex-event').innerHTML = '<div><span class="ex-pill ex-warm">' + esc(e.yl) + '</span></div><h3>' + esc(e.t) + '</h3>' +
+      (e.warn ? '<div class="ex-note"><b>Heads up.</b> ' + esc(e.warn) + '</div>' : '') +
+      e.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+      '<div><div class="ex-lab">Then and now</div><p>' + esc(e.echo) + '</p></div>' +
+      '<div class="ex-lab">Quick check</div><p><b>' + esc(e.q[0]) + '</b></p><div class="ex-opts">' +
+      opts.map(function (o) { return '<button type="button" class="ex-opt" data-ok="' + o.ok + '">' + esc(o.t) + '</button>'; }).join('') +
+      '</div><p class="ex-fb" hidden></p>' +
+      '<p class="ex-src">Source: ' + e.src.map(link).join(' and ') + '.</p>';
+    $('ex-event').querySelector('.ex-fb').setAttribute('data-why', e.q[3]);
+  }
+  $('ex-rail').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-e]'); if (!b) return;
+    evSel = +b.getAttribute('data-e'); renderRail(); renderEvent();
+  });
+  function answer(container, btn) {
+    var ok = btn.getAttribute('data-ok') === 'true';
+    container.querySelectorAll('.ex-opt').forEach(function (o) {
+      o.disabled = true;
+      if (o.getAttribute('data-ok') === 'true') o.classList.add('ex-right');
+    });
+    if (!ok) btn.classList.add('ex-wrong');
+    var fb = container.querySelector('.ex-fb');
+    fb.hidden = false; fb.className = 'ex-fb ' + (ok ? 'ex-ok' : 'ex-no');
+    fb.textContent = (ok ? 'Right. ' : 'Not this time. ') + fb.getAttribute('data-why');
+    return ok;
+  }
+  $('ex-event').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.ex-opt'); if (b && !b.disabled) answer($('ex-event'), b);
+  });
+
+  /* Put-in-order game */
+  var game = null;
+  function newGame() {
+    game = { set: shuffle(EVENTS).slice(0, 5), picked: [] };
+    renderGame();
+  }
+  function renderGame() {
+    var left = game.set.filter(function (e) { return game.picked.indexOf(e) < 0; });
+    var done = left.length === 0, h = '<h3>Put them in order</h3><p>Tap these five events from earliest to latest.</p>';
+    h += '<div class="ex-row">' + left.map(function (e) { return '<button type="button" class="ex-btn" data-g="' + EVENTS.indexOf(e) + '">' + esc(e.t) + '</button>'; }).join('') + '</div>';
+    h += '<ol class="ex-picked">' + game.picked.map(function (e) { return '<li>' + esc(e.t) + (done ? ' <span class="ex-year" style="display:inline">(' + esc(e.yl) + ')</span>' : '') + '</li>'; }).join('') + '</ol>';
+    if (done) {
+      var right = 0, sorted = game.set.slice().sort(function (a, b) { return a.y - b.y; });
+      game.picked.forEach(function (e, i) { if (e === sorted[i]) right++; });
+      h += '<p class="ex-fb ' + (right === 5 ? 'ex-ok' : 'ex-no') + '">' + right + ' of 5 in the right spot. ' + (right === 5 ? 'Nice reasoning.' : 'The correct order is: ' + sorted.map(function (e) { return esc(e.t) + ' (' + esc(e.yl) + ')'; }).join(', ') + '.') + '</p>';
+    }
+    h += '<div class="ex-row"><button type="button" class="ex-btn" id="ex-gundo"' + (game.picked.length && !done ? '' : ' disabled') + '>Undo</button><button type="button" class="ex-btn ex-main" id="ex-gnew">New set</button></div>';
+    $('ex-ordergame').innerHTML = h;
+  }
+  $('ex-ordergame').addEventListener('click', function (ev) {
+    if (ev.target.id === 'ex-gnew') return newGame();
+    if (ev.target.id === 'ex-gundo') { game.picked.pop(); return renderGame(); }
+    var b = ev.target.closest('[data-g]'); if (!b) return;
+    game.picked.push(EVENTS[+b.getAttribute('data-g')]); renderGame();
+    var nb = $('ex-ordergame').querySelector('[data-g]') || $('ex-gnew'); if (nb) nb.focus();
+  });
+
+  /* ---------- Quizzes ---------- */
+  var QUIZZES = [
+    { id: 'hist', name: 'History check', lead: 'Questions from the timeline.', qs: [
+      ['The 1601 English poor laws sorted people into groups. Which split still shows up in some programs today?', ['People seen as able to work vs. unable to work', 'People with red hair vs. brown hair', 'People born in summer vs. winter'], 0, 'The poor laws gave work to people seen as able to work and aid to those seen as unable. Work requirements in some programs today use a similar split.'],
+      ['When the first federal minimum wage passed in 1938, why did it not help most workers right away?', ['It covered only about one-fifth of workers', 'Nobody earned less than 25 cents', 'It started in 1990'], 0, 'The Department of Labor says it applied to industries employing only about one-fifth of the labor force. A law matters only for the people it covers.'],
+      ['Why did many families in the Great Migration still face limits after moving north?', ['Restrictive covenants and redlining limited where they could live', 'There were no jobs at all', 'Northern cities banned newcomers by law'], 0, 'The National Archives says covenants and redlining created segregated neighborhoods, which affected wealth for generations.'],
+      ['The Dawes Act gave individual plots of land. Why did many families still lose land?', ['Much was poor farmland, and land was sold when owners did not meet government rules', 'They gave it all away on purpose', 'The plots were too big to manage'], 0, 'The source says many plots were desert or near-desert, families lacked tools and seed, and land was sold when owners did not meet requirements.'],
+      ['What led New York to change its workplace safety laws after 1911?', ['The Triangle Shirtwaist fire', 'The Dust Bowl', 'The Great Migration'], 0, 'Investigations after the fire led to new rules on exits, building access and fireproofing.'],
+      ['One in five people who qualify for the Earned Income Tax Credit do not get it. What is one likely reason?', ['You usually have to file a tax return to claim it', 'It is only for millionaires', 'It ended in 1975'], 0, 'The IRS says four out of five eligible people receive it. A benefit only helps if people know about it and claim it.']
+    ] },
+    { id: 'research', name: 'Read the research', lead: 'What studies found, and what they cannot tell you.', qs: [
+      ['A huge study found that kids from low-income families with more friends from higher-income families earned more as adults. What can we conclude?', ['The two are linked, but the study does not prove one causes the other', 'Making rich friends guarantees you will be rich', 'Friendships have nothing to do with income'], 0, 'Brookings describes this as an association, not proof of cause. Finding a link is a clue that needs more testing.'],
+      ['In the Moving to Opportunity experiment, which kids did better as adults after moving to lower-poverty neighborhoods?', ['Kids who moved before age 13', 'Only teenagers who moved at 17', 'Nobody did better'], 0, 'Children who moved before 13 earned more in their mid-twenties. For older kids, the study found “if anything, negative” effects, possibly from the disruption of moving. Timing mattered.'],
+      ['A short online lesson taught ninth graders that abilities can grow with effort. Lower-achieving students’ grades rose by about 0.10 grade points. How should we describe that?', ['A small but real gain that depended on the school setting', 'A miracle cure for bad grades', 'Proof the lesson did nothing'], 0, 'A tenth of a grade point is small, and gains were larger where classmates supported challenging work. Small, cheap changes can still matter.'],
+      ['Four job training programs were followed for 10 years. All raised earnings at some point. How many still showed a gain in year 10?', ['One', 'All four', 'None ever worked'], 0, 'Only one program still showed an effect in year 10. That does not mean the others failed; it means gains can fade.'],
+      ['In a 1990s study of Big Brothers Big Sisters, young people with mentors were less likely to start using drugs. What is a fair limit on that finding?', ['It studied one program in the 1990s, so results may differ today', 'Mentors never help anyone', 'It proves every mentor program works'], 0, 'Results describe one program at one time. Good research readers ask whether a finding still applies.'],
+      ['A researcher followed children on one Hawaiian island for decades. What made a critical difference for kids facing hardship?', ['At least one caring adult who accepted them', 'Having the newest phone', 'Never facing any problems'], 0, 'Emmy Werner found that “at least one competent person who accepted the child unconditionally” made a critical difference. Community colleges, the military and churches also helped.']
+    ] },
+    { id: 'data', name: 'Read numbers like a pro', lead: 'Skills Zip Lens uses to read public data.', qs: [
+      ['A ZIP code is really…', ['A mail delivery route, which the Census only approximates with its own areas', 'An official neighborhood boundary', 'A school district'], 0, 'ZIP codes are mail routes. The Census Bureau publishes “ZIP Code Tabulation Areas” that approximate them, and they do not match neighborhoods.'],
+      ['A Census figure says a town’s poverty rate is 20% ± 6. What does the ± 6 mean?', ['The true number is probably somewhere from 14% to 26%', 'The number went up by 6 this year', 'Six people were surveyed'], 0, 'It is the margin of error. Census figures come from a survey, so they are estimates. Small places often have wider margins.'],
+      ['A health figure for a ZIP code is “model-based.” What does that mean?', ['It is an estimate calculated from other data, not a head count', 'Someone counted every single person', 'It is made up'], 0, 'CDC PLACES figures are modeled estimates. That is useful, but it is not the same as counting.'],
+      ['A ZIP code has a high poverty rate. What does that tell you about a person who lives there?', ['Nothing about that person’s choices; it describes the place', 'That the person made bad choices', 'That the person is poor'], 0, 'A figure describes a place and its conditions. It says nothing about any one person who lives there.'],
+      ['A study of a program found “no effect.” What is the best way to read that?', ['It is useful information: the program may not change that goal, or the study was too small or too early', 'The researchers made a mistake', 'The program should be copied everywhere'], 0, 'A null result is information. Ask what the program was meant to change and how long the study lasted.'],
+      ['Which question should you ask first about any statistic online?', ['Who measured it, when, and how?', 'How many likes does the post have?', 'Is it a round number?'], 0, 'Zip Lens shows the source, date and margin of error for every number. Look for those before you share.']
+    ] }
+  ];
+  var quiz = null;
+  function renderQuizPick() {
+    $('ex-quizpick').innerHTML = QUIZZES.map(function (q) {
+      return '<button type="button" class="ex-pick" data-q="' + q.id + '" aria-pressed="' + (!!quiz && quiz.def.id === q.id) + '">' + esc(q.name) + '<small>' + esc(q.lead) + '</small></button>';
+    }).join('');
+  }
+  function startQuiz(id) {
+    var def = QUIZZES.filter(function (q) { return q.id === id; })[0];
+    quiz = { def: def, order: shuffle(def.qs), i: 0, pts: 0, answered: false };
+    renderQuizPick(); renderQuiz();
+  }
+  function renderQuiz() {
+    if (!quiz) { $('ex-quiz').innerHTML = '<p class="muted">Pick a quiz above to start.</p>'; return; }
+    var n = quiz.order.length, pct = Math.round(100 * quiz.i / n);
+    var h = '<div class="ex-row" style="justify-content:space-between;align-items:center"><h3>' + esc(quiz.def.name) + '</h3><span class="ex-pill">' + quiz.pts + ' reasoning point' + (quiz.pts === 1 ? '' : 's') + '</span></div>' +
+      '<div class="ex-meter" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + quiz.i + '"><span style="width:' + pct + '%"></span></div>';
+    if (quiz.i >= n) {
+      h += '<p><b>You earned ' + quiz.pts + ' of ' + n + ' reasoning points.</b> ' + (quiz.pts === n ? 'Every answer backed up by the evidence.' : 'Go back over the explanations: the reasoning matters more than the score.') + '</p>' +
+        '<div><div class="ex-lab">Talk about it</div><p>Which answer surprised you most, and why?</p></div>' +
+        '<div class="ex-row"><button type="button" class="ex-btn ex-main" id="ex-qagain">Try again</button></div>';
+      $('ex-quiz').innerHTML = h; return;
+    }
+    var q = quiz.order[quiz.i], opts = shuffle(q[1].map(function (t, i) { return { t: t, ok: i === q[2] }; }));
+    h += '<p class="ex-src">Question ' + (quiz.i + 1) + ' of ' + n + '</p><p><b>' + esc(q[0]) + '</b></p><div class="ex-opts">' +
+      opts.map(function (o) { return '<button type="button" class="ex-opt" data-ok="' + o.ok + '">' + esc(o.t) + '</button>'; }).join('') +
+      '</div><p class="ex-fb" hidden data-why="' + esc(q[3]) + '"></p><div class="ex-row"><button type="button" class="ex-btn ex-main" id="ex-qnext" hidden>Next</button></div>';
+    $('ex-quiz').innerHTML = h;
+  }
+  $('ex-quizpick').addEventListener('click', function (e) { var b = e.target.closest('[data-q]'); if (b) startQuiz(b.getAttribute('data-q')); });
+  $('ex-quiz').addEventListener('click', function (e) {
+    if (e.target.id === 'ex-qagain') return startQuiz(quiz.def.id);
+    if (e.target.id === 'ex-qnext') { quiz.i++; renderQuiz(); var f = $('ex-quiz').querySelector('.ex-opt') || $('ex-qagain'); if (f) f.focus(); return; }
+    var b = e.target.closest('.ex-opt'); if (!b || b.disabled) return;
+    if (answer($('ex-quiz'), b)) quiz.pts++;
+    var pill = $('ex-quiz').querySelector('.ex-pill'); pill.textContent = quiz.pts + ' reasoning point' + (quiz.pts === 1 ? '' : 's');
+    var nx = $('ex-qnext'); nx.hidden = false; nx.textContent = quiz.i + 1 >= quiz.order.length ? 'See results' : 'Next'; nx.focus();
+  });
+
+  /* ---------- Videos (plain links, verified December 2026) ---------- */
+  var VIDEOS = [
+    { t: 'Black Blizzards', s: 'The Dust Bowl, a film by Ken Burns · PBS', len: '2 min 42 s', u: 'https://www.pbs.org/video/dust-bowl-dust-bowl-black-blizzards/', watch: 'What a historian says about how often the dust storms came.', talk: 'The Dust Bowl was weather plus farming choices. Which parts could people control?', g: 'Grades 6 to 12' },
+    { t: 'The Great Migration: From Mississippi to Chicago', s: 'American Experience · PBS', len: '1 min 15 s', u: 'https://www.pbs.org/video/american-experience-great-migration-mississippi-chicago/', watch: 'What families found in Chicago, and what was still segregated.', talk: 'What would make you move far from home? What would you leave behind?', g: 'Grades 6 to 12' },
+    { t: 'The Triangle Shirtwaist Strike', s: 'American Experience · PBS', len: '1 min 30 s', u: 'https://www.pbs.org/video/american-experience-triangle-shirtwaist-strike/', watch: 'How the factory owners treated striking workers in 1909, two years before the fire.', talk: 'How might the 1909 strike connect to the 1911 fire on the timeline?', g: 'Grades 6 to 12' },
+    { t: 'The Fire of a Movement', s: 'The Future of America’s Past · VPM / PBS', len: '27 min', u: 'https://www.pbs.org/video/the-fire-of-a-movement-wwhbxf/', watch: 'The safety reforms that followed the 1911 fire. Heads up: it describes the deaths of 146 workers.', talk: 'Which safety rule at your school or a job you know might trace back to a disaster?', g: 'Grades 8 to 12' },
+    { t: 'They Didn’t Treat Us As A Man', s: 'American Experience · PBS SoCal', len: 'Short clip', u: 'https://www.pbssocal.org/shows/american-experience/clip/american-experience-they-didnt-treat-us-man', watch: 'Why the Memphis sanitation workers’ call for fair treatment drew Dr. King to Memphis.', talk: 'Why do you think the strikers chose the words “I Am a Man”?', g: 'Grades 7 to 12' },
+    { t: 'How the Delano Grape Strike of 1965 Began', s: 'Facing History & Ourselves, from the film Delano Manongs', len: '9 min 53 s', u: 'https://www.facinghistory.org/resource-library/how-delano-grape-strike-1965-began', watch: 'Larry Itliong and Filipino farm workers, who started the strike that César Chávez’s group then joined.', talk: 'History often remembers one leader. Who else made this strike happen?', g: 'Grades 8 to 12' },
+    { t: 'Social Policy', s: 'Crash Course Government and Politics #49 · PBS', len: '8 min 23 s', u: 'https://www.pbs.org/video/social-policy-crash-course-government-and-politics-49-xva6gy', watch: 'The three goals of U.S. social policy: protecting people from risk, promoting equal opportunity and helping the poor.', talk: 'Pick one event from the timeline. Which of the three goals was it trying to meet?', g: 'Grades 9 to 12' }
+  ];
+  $('ex-vids').innerHTML = VIDEOS.map(function (v) {
+    return '<article class="ex-card"><div class="ex-row"><span class="ex-pill">' + esc(v.len) + '</span><span class="ex-pill ex-warm">' + esc(v.g) + '</span></div>' +
+      '<h3>' + esc(v.t) + '</h3><p class="ex-src">' + esc(v.s) + '</p>' +
+      '<div><div class="ex-lab">Watch for</div><p>' + esc(v.watch) + '</p></div>' +
+      '<div><div class="ex-lab">Talk about it</div><p>' + esc(v.talk) + '</p></div>' +
+      '<p><a class="ex-btn ex-main" style="display:inline-block;text-decoration:none" href="' + esc(v.u) + '" target="_blank" rel="noopener noreferrer">Watch on the publisher’s site<span class="ex-sr"> (opens in a new tab)</span></a></p></article>';
+  }).join('');
+
+  renderPeople(); renderStory(); renderRail(); renderEvent(); newGame(); renderQuizPick(); renderQuiz();
+})();
+</script>
+</section>
+<!-- ===== end Explore section ===== -->
 
   <section id="tracks" aria-labelledby="tracks-h">
     <div class="head">
@@ -1763,7 +2207,7 @@ a.btn.primary { color: var(--on-brand); }
       ]
     }
   };
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#tracks [role="tab"]'));
   function showTrack(key) {
     tabs.forEach(function (t) {
       var on = t.dataset.track === key;
