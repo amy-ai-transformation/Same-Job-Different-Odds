@@ -2,7 +2,7 @@
 
 An interactive concept page for an educational app for middle and high school students (grades 6 to 12). Students play five short levels about money, training and college aid, public supports and mentors, and building wealth. Two characters, Maya and Devon, make the same moves from different starting points, so students can see how circumstances shape outcomes. The page also holds a teacher and partner kit and a timeline of U.S. anti-poverty policy.
 
-It is one self-contained file, `index.html`. There is no build step and no server. Open the file in a browser, or host it on GitHub Pages.
+It works like a small web app with five screens (Home, Play, Learn, Teach, and About and privacy), a how-to-use guide, and light, dark and high-contrast display modes plus a larger-text option. It is one self-contained file, `index.html`. There is no build step and no server. Open the file in a browser, or host it on GitHub Pages.
 
 ## What is in it
 
@@ -16,7 +16,7 @@ It is one self-contained file, `index.html`. There is no build step and no serve
 - **Timeline facts are sourced.** Entries for 1968, 1972, 1975, 1981, 1994, 1996, 2010, 2014 and 2021 to 2022 were checked against source pages on December 10, 2026. The 1964 and 1965 entries rest on secondary sources, and the 2018 Opportunity Atlas entry rests on one source. The current status of the CDFI Fund still needs checking.
 - **Standards crosswalk** matches at the topic-area level only. Check current state standards before you cite it.
 - **Not yet done:** testing on older phones, a review by a classroom teacher, and a review by a community or financial-education partner.
-- **Fonts** load from Google Fonts, which is a request to a third party. The page stores no data, sets no cookies and asks students for no personal information.
+- **Privacy.** The page collects nothing. It has no accounts, forms, cookies, analytics or trackers, stores nothing on the device, and loads nothing from other companies (it uses the device's own fonts). The in-app privacy statement explains this for students and families, and notes that GitHub Pages logs visitor IP addresses for security. The statement has not had a legal or school privacy-officer review.
 
 ## Show it on GitHub Pages
 
