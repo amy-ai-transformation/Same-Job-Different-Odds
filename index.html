@@ -478,6 +478,59 @@ a.btn.primary { color: var(--on-brand); }
 .swap { border: 1px solid var(--line-strong); border-radius: 10px; padding: 16px; margin: 18px 0; background: var(--surface); }
 .swap h3 { margin-top: 0; }
 .swap ul { margin: 10px 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+
+/* curriculum guide */
+.cur-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.cur-card { border: 2px solid var(--line); border-radius: 16px; background: var(--surface); padding: 16px 18px; display: grid; gap: 8px; align-content: start; }
+.cur-card h4, .dash h4 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; }
+.cur-card ol, .cur-card ul, .cur-list { margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; max-width: 72ch; }
+.gloss { margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.gloss > div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+.gloss dt { font-weight: 700; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gloss dd { margin: 4px 0 0; }
+/* dashboards */
+#data .tabs { margin-bottom: 16px; }
+.dash { display: grid; gap: 14px; min-width: 0; }
+.dash h3 { margin: 6px 0 0; }
+.dash-chart svg { width: 100%; height: auto; display: block; background: var(--surface); border: 2px solid var(--line); border-radius: 16px; }
+.dash-chart .dg { stroke: var(--line); stroke-width: 1; }
+.dash-chart .dt { fill: var(--muted); font-size: 12px; font-family: var(--font-mono); }
+.dash-chart .dl-line { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; }
+.dash-chart .dmark { fill: var(--circ); stroke: var(--surface); stroke-width: 2; }
+.dash-chart .dcross { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.dash-chart .dsel { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.dash-chart .dhit { fill: transparent; cursor: crosshair; }
+.dash-slider { display: grid; gap: 6px; }
+.dash-slider input, .loanctl input { width: 100%; min-height: 44px; accent-color: var(--brand); }
+.dash-read { border-left: 4px solid var(--brand); background: var(--surface); border-radius: 0 12px 12px 0; padding: 12px 16px; display: grid; gap: 8px; }
+.dash-read p, .dash-read ul { margin: 0; }
+.dash-read ul { padding-left: 1.2rem; display: grid; gap: 6px; }
+.dash-compare { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.dash-compare p { flex-basis: 100%; margin: 0; }
+.dash select, .loanctl select { font: inherit; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 2px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+.jobbars { display: grid; gap: 6px; }
+.jbar { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 6.5rem; gap: 10px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; min-height: 48px; }
+button.jbar { cursor: pointer; }
+button.jbar:hover { border-color: var(--focus); }
+.jbar[aria-pressed="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
+.jbar .jl { font-weight: 600; font-size: 0.92rem; line-height: 1.25; }
+.jbar .jl small { display: block; font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+.jbar .jt { height: 14px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.jbar .jf { display: block; height: 100%; background: var(--brand); border-radius: 0 4px 4px 0; }
+.jbar .jf.warm { background: var(--circ); }
+.jbar .jv { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; font-size: 0.9rem; }
+@media (max-width: 560px) { .jbar { grid-template-columns: minmax(0, 1fr) 5.8rem; } .jbar .jt { grid-column: 1 / -1; grid-row: 2; } }
+.jfacts { margin: 0; display: grid; gap: 8px; }
+.jfacts dt { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.jfacts dd { margin: 2px 0 0; }
+.loanctl { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.loanctl label { display: grid; gap: 6px; font-weight: 600; }
+.tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.tile { border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--surface); display: grid; gap: 2px; }
+.tile span { font-size: 0.82rem; color: var(--muted); }
+.tile b { font-family: var(--font-display); font-size: 1.6rem; }
+:root[data-theme="contrast"] .jbar, :root[data-theme="contrast"] .tile, :root[data-theme="contrast"] .cur-card, :root[data-theme="contrast"] .gloss > div { border-color: currentColor; }
+:root[data-theme="contrast"] .jbar .jt { outline: 1px solid currentColor; }
 </style>
 </head>
 <body>
@@ -534,8 +587,8 @@ a.btn.primary { color: var(--on-brand); }
   <section class="quickwrap" aria-label="Where to go">
     <div class="quick">
       <a href="#play"><span class="qicon c1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg></span><b>Play the five levels</b><span>Help Maya and Devon through a paycheck, a surprise bill, training, supports and a first home.</span></a>
-      <a href="#learn"><span class="qicon c2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg></span><b>Learn and explore</b><span>Life stories, a timeline game, quizzes and videos, plus sixty years of policy since 1964.</span></a>
-      <a href="#teach"><span class="qicon c3"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6M9 15h4"/></svg></span><b>Teach it</b><span>A 45-minute session plan, level guides, an eight-question check and a pilot plan.</span></a>
+      <a href="#learn"><span class="qicon c2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg></span><b>Learn and explore</b><span>Life stories, a timeline game, quizzes, videos and data dashboards, plus sixty years of policy since 1964.</span></a>
+      <a href="#teach"><span class="qicon c3"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 11h6M9 15h4"/></svg></span><b>Teach it</b><span>A draft curriculum guide with a ten-session unit, objectives, exit tickets, a project, a glossary and a standards map.</span></a>
       <a href="#privacy"><span class="qicon c4"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>Privacy</b><span>What this app collects (nothing) and what that means for students and families.</span></a>
     </div>
   </section>
@@ -688,8 +741,8 @@ a.btn.primary { color: var(--on-brand); }
   <header class="banner learn">
     <p class="eyebrow">Learn</p>
     <h1 tabindex="-1">How we got here</h1>
-    <p>Meet real people who beat the odds, explore history from 1601 to today, test yourself with quizzes, and watch short videos. Then see what each grade band covers and the sixty years of public and community work since 1964.</p>
-    <div class="chip-row"><span>Stories</span><span>Timeline</span><span>Quizzes</span><span>Videos</span></div>
+    <p>Meet real people who beat the odds, explore history from 1601 to today, test yourself with quizzes, watch short videos and explore data dashboards. Then see what each grade band covers and the sixty years of public and community work since 1964.</p>
+    <div class="chip-row"><span>Stories</span><span>Timeline</span><span>Quizzes</span><span>Videos</span><span>Dashboards</span></div>
   </header>
 
 <!-- ===== Explore section (grades 6-12), adapted from Zip Lens. Self-contained: scoped CSS, one IIFE, no storage, no outside requests. ===== -->
@@ -1135,6 +1188,64 @@ a.btn.primary { color: var(--on-brand); }
 </section>
 <!-- ===== end Explore section ===== -->
 
+  <section id="data" aria-labelledby="data-h">
+    <div class="head">
+      <h2 id="data-h">Data dashboards</h2>
+      <p>Three dashboards to explore. Two use real public data with sources. The loan dashboard uses numbers you pick. Nothing you choose here is saved or sent anywhere.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Dashboards">
+      <button class="btn" role="tab" id="dtab-pov" aria-controls="dpanel-pov" aria-selected="true" type="button">Poverty since 1959</button>
+      <button class="btn" role="tab" id="dtab-job" aria-controls="dpanel-job" aria-selected="false" tabindex="-1" type="button">Career and training paths</button>
+      <button class="btn" role="tab" id="dtab-loan" aria-controls="dpanel-loan" aria-selected="false" tabindex="-1" type="button">What a loan really costs</button>
+    </div>
+
+    <div class="dash" id="dpanel-pov" role="tabpanel" aria-labelledby="dtab-pov" tabindex="0">
+      <h3>Official US poverty rate, 1959 to 2025, with policies from the timeline</h3>
+      <p class="muted">Share of all people below the official poverty line each year. Dots on the line mark policies from the <a href="#history">sixty-year timeline</a>. Tap the chart or use the slider to read a year.</p>
+      <div class="dash-chart" id="pov-chart"></div>
+      <label class="dash-slider"><span>Year: <b id="pov-year-l">1964</b></span><input type="range" id="pov-year" min="1959" max="2025" step="1" value="1964" aria-describedby="pov-read"></label>
+      <div class="dash-read" id="pov-read" aria-live="polite"></div>
+      <div class="dash-compare">
+        <b>Compare two years</b>
+        <label>From <select id="pov-a"></select></label>
+        <label>to <select id="pov-b"></select></label>
+        <p id="pov-cmp" aria-live="polite"></p>
+      </div>
+      <div class="callout neutral"><b>Think like a historian.</b> A line that falls after a new policy does not prove the policy caused it. The economy, prices, jobs and other programs change at the same time. Ask what else was happening, and which measure is being used. The Supplemental Poverty Measure, which counts taxes and benefits, was 13.1 percent in 2025.</div>
+      <details class="dl"><summary>See the data as a table</summary><div class="tablewrap"><table class="cmp" id="pov-table"><thead><tr><th>Year</th><th class="num">Poverty rate</th></tr></thead><tbody></tbody></table></div></details>
+      <p class="mini">Source: US Census Bureau, Historical Poverty Tables, Table 2, official poverty measure, all people, as published in <a href="https://fred.stlouisfed.org/series/HSTPOVARAPBPP" target="_blank" rel="noopener">FRED series HSTPOVARAPBPP</a>. See also the <a href="https://www.census.gov/data/tables/time-series/demo/income-poverty/historical-poverty-people.html" target="_blank" rel="noopener">Census historical poverty tables</a>. Small changes from one year to the next may be within the survey’s margin of error.</p>
+    </div>
+
+    <div class="dash" id="dpanel-job" role="tabpanel" aria-labelledby="dtab-job" tabindex="0" hidden>
+      <h3>Typical pay and training for nine jobs, 2025</h3>
+      <p class="muted">Many paths lead to better pay, and most of these do not start with a four-year degree. Pick a job to see how people usually get there, how long it takes, and how many jobs are expected.</p>
+      <div class="btns" role="group" aria-label="Sort the jobs">
+        <button class="btn" type="button" data-jsort="pay" aria-pressed="true">Sort by pay</button>
+        <button class="btn" type="button" data-jsort="time" aria-pressed="false">Sort by training time</button>
+      </div>
+      <div class="jobbars" id="job-bars"></div>
+      <div class="dash-read" id="job-read" aria-live="polite"></div>
+      <h3>Pay and unemployment by highest education completed, 2025</h3>
+      <p class="muted">Median weekly pay for full-time workers age 25 and over. Apprenticeships and certificates are not counted as education levels in this table, so trades workers appear under their highest school level.</p>
+      <div class="jobbars" id="edu-bars"></div>
+      <div class="callout neutral"><b>Read it carefully.</b> A median is the middle value: half of workers earn less. Pay differs by state, employer and experience. Training costs money and time, and not everyone who starts a program finishes. Some fast-growing jobs are hard to enter, and a shrinking field can still have openings when people retire. Use this to ask better questions, not to pick a job.</div>
+      <p class="mini">Sources: US Bureau of Labor Statistics, <a href="https://www.bls.gov/ooh/" target="_blank" rel="noopener">Occupational Outlook Handbook</a> (2025 median pay, 2025 to 2035 outlook; each job links to its page) and <a href="https://www.bls.gov/emp/tables/unemployment-earnings-education.htm" target="_blank" rel="noopener">Unemployment rates and earnings by educational attainment, 2025</a>. BLS notes that its 2025 annual averages exclude October, when data were not collected during the federal government shutdown.</p>
+    </div>
+
+    <div class="dash" id="dpanel-loan" role="tabpanel" aria-labelledby="dtab-loan" tabindex="0" hidden>
+      <h3>What a short-term loan costs over a year</h3>
+      <p class="muted">Pick a made-up loan offer. The dashboard turns its fee into a yearly rate and shows what the fees add up to if the loan is taken out again and again for a year. These are numbers you choose, not real offers.</p>
+      <div class="loanctl">
+        <label>Amount borrowed <b id="ln-amt-l">$100</b><input type="range" id="ln-amt" min="50" max="500" step="50" value="100"></label>
+        <label>Fee for every $100 <b id="ln-fee-l">$15</b><input type="range" id="ln-fee" min="1" max="30" step="1" value="15"></label>
+        <label>Loan length <select id="ln-len"><option value="52">1 week</option><option value="26" selected>2 weeks</option><option value="12">1 month</option></select></label>
+      </div>
+      <div class="tiles" id="ln-tiles" aria-live="polite"></div>
+      <div class="jobbars" id="ln-bars"></div>
+      <div class="callout neutral"><b>Ask before you borrow.</b> What is the fee in dollars? What is the yearly rate (APR)? When is it due, and what happens if I cannot pay on time? Is there a cheaper option, like a credit union loan or a payment plan?</div>
+    </div>
+  </section>
+
   <section id="tracks" aria-labelledby="tracks-h">
     <div class="head">
       <h2 id="tracks-h">Two tracks, one path</h2>
@@ -1194,8 +1305,235 @@ a.btn.primary { color: var(--on-brand); }
   <header class="banner teach">
     <p class="eyebrow">Teach</p>
     <h1 tabindex="-1">For teachers and partners</h1>
-    <p>Draft materials for a classroom or community pilot: session plan, level guides, a check for understanding, standards map, design principles and an 18-week pilot plan. They are drafts for review, not finished curriculum.</p>
+    <p>Draft materials for a classroom or community pilot: a curriculum guide, session plan, level guides, a check for understanding, standards map, design principles and an 18-week pilot plan. They are drafts for review, not finished curriculum.</p>
   </header>
+
+  <section id="curriculum" aria-labelledby="cur-h">
+    <div class="head">
+      <h2 id="cur-h">Curriculum guide</h2>
+      <p>A draft unit that ties Play, Learn and Teach together: big ideas, learning objectives for each grade band, a ten-session sequence, exit tickets, a final project with a rubric, a glossary and a standards map. It is a draft for teachers to review and change. It has not been taught yet.</p>
+    </div>
+    <div class="kit">
+
+      <div class="kitblock">
+        <h3>Big ideas</h3>
+        <div class="cur-grid">
+          <div class="cur-card"><h4>Enduring understandings</h4>
+            <ol>
+              <li>What a person keeps and builds depends on their choices and on the conditions around them. Both matter, and they can be told apart.</li>
+              <li>Small costs such as fees, rates and lost time add up. Measuring them is a skill anyone can learn.</li>
+              <li>Training and education change the odds, through many paths besides a four-year degree. Each path has costs, time and risks to weigh.</li>
+              <li>Public and community supports were built by people over time. People disagree about what worked, and evidence can be weighed.</li>
+            </ol>
+          </div>
+          <div class="cur-card"><h4>Essential questions</h4>
+            <ul>
+              <li>Can two people make the same choices and end up in different places? Why?</li>
+              <li>What is in my control, and what would someone else have to change?</li>
+              <li>What does a path to a better-paying job cost, and who pays for it?</li>
+              <li>How do we decide whether a program worked?</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout neutral"><b>How points and grades work across the unit.</b> Points, awards, exit tickets and the project reward reasoning and evidence. A student is never scored on a character’s balance, and never on which side of a policy debate they take.</div>
+      </div>
+
+      <div class="kitblock">
+        <h3>Pacing: two ways to run it</h3>
+        <p class="muted" style="max-width:64ch">Every session is 45 minutes. Pick the short version when time is tight, or the full unit for a two-to-three week block. Both work on shared devices, with pairs at one screen.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Session</th><th>Short version (5 sessions)</th><th>Full unit (10 sessions)</th><th>Where in the app</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Level 1 with the pre-check in the first 10 minutes</td><td>Launch, pre-check and confidence check, then one life story</td><td><a href="#kit">Check</a> · <a href="#explore">Life stories</a></td></tr>
+            <tr><td>2</td><td>Level 2</td><td>Level 1, Earn and Keep, with the Rewind</td><td><a href="#play">Play</a></td></tr>
+            <tr><td>3</td><td>Level 3</td><td>Level 2, Protect, with the loan cost dashboard</td><td><a href="#play">Play</a> · <a href="#data">Dashboards</a></td></tr>
+            <tr><td>4</td><td>Level 4</td><td>History and data: timeline, sixty years of policy and the poverty dashboard</td><td><a href="#explore">Timeline</a> · <a href="#history">History</a> · <a href="#data">Dashboards</a></td></tr>
+            <tr><td>5</td><td>Level 5 with the post-check in the last 10 minutes</td><td>Level 3, Skill Up, with the career pathways dashboard</td><td><a href="#play">Play</a> · <a href="#data">Dashboards</a></td></tr>
+            <tr><td>6</td><td></td><td>Level 4, Leverage</td><td><a href="#play">Play</a></td></tr>
+            <tr><td>7</td><td></td><td>Evidence day: what the research says and where people disagree</td><td><a href="#history">Evidence</a> · <a href="#explore">Quizzes</a></td></tr>
+            <tr><td>8</td><td></td><td>Level 5, Build Wealth, with the Rewind</td><td><a href="#play">Play</a></td></tr>
+            <tr><td>9</td><td></td><td>Project work time</td><td>This guide</td></tr>
+            <tr><td>10</td><td></td><td>Project share, post-check and confidence check</td><td><a href="#kit">Check</a></td></tr>
+          </tbody>
+        </table></div>
+        <p class="mini">Progress is not saved, so each level should be finished in one sitting. Use the same “Play as” band all unit long, because switching bands restarts the path.</p>
+      </div>
+
+      <div class="kitblock">
+        <h3>Session by session</h3>
+        <p class="muted" style="max-width:64ch">Each level session follows the 45-minute plan in the teacher kit below: launch, play in pairs, compare, sort and argue, choose a move. These pages add objectives for each grade band, words to teach, a tie-in to Learn, an exit ticket and ways to adjust.</p>
+        <div class="doclist" style="display:grid;gap:10px">
+
+          <details class="dl"><summary>Session 1 (full unit): Launch and pre-check</summary><div>
+            <p><b>Objectives.</b> Grades 6 to 8: I can say what “circumstance” means and give an example from a story. Grades 9 to 12: I can explain the difference between a choice and a circumstance and why both can shape an outcome.</p>
+            <p><b>Plan.</b> 10 minutes for the pre-check and confidence check, with no names. 5 minutes for the launch question, “Can two people do the same job and keep different amounts?” 25 minutes in <a href="#explore">Life stories</a>: pairs pick one person and sort each fact as helped or stood in the way. 5 minutes to share one fact a pair argued about.</p>
+            <p><b>Words.</b> Choice, circumstance, opportunity.</p>
+            <p><b>Exit ticket.</b> Name one thing that helped the person you read about and one thing that stood in the way. Was either one something they chose?</p>
+            <p><b>Care point.</b> The stories are here for hope, not as a measure of anyone’s effort. Some entries carry a heads-up about hard history. Let students choose another person.</p>
+          </div></details>
+
+          <details class="dl"><summary>Level 1, Earn and Keep</summary><div>
+            <p><b>Objectives, grades 6 to 8.</b> I can explain why two people with the same pay can keep different amounts. I can sort a difference as a choice, a circumstance or both.</p>
+            <p><b>Objectives, grades 9 to 12.</b> I can read take-home pay and say what comes out of it. I can use the Rewind to show how much of a gap one condition explains, and say who has the power to change it.</p>
+            <p><b>Words.</b> Gross pay, take-home pay, withholding, fee, direct deposit, circumstance.</p>
+            <p><b>Learn tie-in.</b> On the <a href="#explore">timeline</a>, open the 1938 first federal minimum wage. Ask: does a wage floor change what a worker keeps, or only what they earn?</p>
+            <p><b>Exit ticket, grades 6 to 8.</b> Maya and Devon earned the same. Write one reason Devon kept less, and say whether it was a choice or a circumstance. <i>Look for:</i> the commute or the check-cashing fee, labeled as a circumstance.</p>
+            <p><b>Exit ticket, grades 9 to 12.</b> Which single Rewind swap closed the most of the gap, and who could make it happen for many students at once? <i>Look for:</i> the bus stop swap, because the commute difference is larger than the fee difference, and a transit agency, bank or employer named as the one with power.</p>
+            <p><b>Support.</b> Pre-teach the words with the ledger on screen. Sentence frame: “Devon kept less because ___. That was a ___ because ___.” <b>Stretch.</b> Find what share of take-home pay each character spent getting to work.</p>
+            <p class="mini">Standards: Personal Finance, Earning Income 8-5, Spending 8-4, Saving 12-2. C3, D2.Eco.1.6-8 and D2.Eco.1.9-12.</p>
+          </div></details>
+
+          <details class="dl"><summary>Level 2, Protect</summary><div>
+            <p><b>Objectives, grades 6 to 8.</b> I can explain how a cushion changes what a surprise bill costs. I can figure out what a loan fee adds up to over a year.</p>
+            <p><b>Objectives, grades 9 to 12.</b> I can turn a short-term loan fee into a yearly rate and compare two offers. I can explain why lower-cost credit can be harder for some people to get.</p>
+            <p><b>Words.</b> Emergency savings, interest, APR, payday loan, credit union.</p>
+            <p><b>Learn tie-in.</b> Use the <a href="#data">loan cost dashboard</a>. Pairs try three made-up offers and rank them by yearly rate before they look at the fee in dollars.</p>
+            <p><b>Exit ticket, grades 6 to 8.</b> Someone is offered $100 now for a $15 fee due in two weeks. Write the first question they should ask. <i>Look for:</i> what it costs over a year, or what happens if they cannot pay on time.</p>
+            <p><b>Exit ticket, grades 9 to 12.</b> Two made-up offers: $15 per $100 for two weeks, or $10 per $100 for one month. Which has the higher yearly rate? Show the math. <i>Look for:</i> 15% × 26 = 390% and 10% × 12 = 120%, so the first is higher even though its fee looks similar.</p>
+            <p><b>Support.</b> Use a year calendar to count 26 two-week periods. <b>Stretch.</b> Find out what a credit union requires before it makes a small loan, using a made-up applicant.</p>
+            <p class="mini">Standards: Personal Finance, Managing Credit 8-1, 8-2, 12-1 and 12-13; Saving 8-1; Managing Risk 8-1. C3, D2.Eco.2.6-8 and D2.Eco.2.9-12.</p>
+          </div></details>
+
+          <details class="dl"><summary>Session 4 (full unit): History and data</summary><div>
+            <p><b>Objectives, grades 6 to 8.</b> I can put events in order and say whether each one was a change or a continuation of something older.</p>
+            <p><b>Objectives, grades 9 to 12.</b> I can describe how the official poverty rate changed since 1959 and explain why a trend line alone cannot prove that one policy caused a change.</p>
+            <p><b>Plan.</b> 15 minutes on the <a href="#explore">timeline</a> and its ordering game. 20 minutes on the <a href="#data">poverty dashboard</a>: pairs pick two years, write the change, and list what else was happening. 10 minutes on the <a href="#history">four strands</a>: each pair follows one strand.</p>
+            <p><b>Words.</b> Poverty rate, official poverty measure, Supplemental Poverty Measure, policy, correlation, cause.</p>
+            <p><b>Exit ticket.</b> The poverty rate fell in the years after 1964. Write one reason that could explain it and one question you would need answered before you could be sure. <i>Look for:</i> any cause, plus a question about other causes, such as the economy, or about which measure was used.</p>
+            <p class="mini">Standards: C3, D2.His.2.6-8, D2.His.14.6-8, D2.His.14.9-12, D2.Civ.13.6-8 and D2.Civ.13.9-12. Personal Finance, Earning Income 8-8.</p>
+          </div></details>
+
+          <details class="dl"><summary>Level 3, Skill Up</summary><div>
+            <p><b>Objectives, grades 6 to 8.</b> I can compare training paths by cost, time and when they pay off. I can explain what a need-based grant is and why the FAFSA matters.</p>
+            <p><b>Objectives, grades 9 to 12.</b> I can compare paths including pay given up while training. I can explain why the payoff depends on finishing and on the local job market, and name paths besides a four-year degree.</p>
+            <p><b>Words.</b> Certificate, apprenticeship, associate degree, grant, FAFSA, opportunity cost, return on investment.</p>
+            <p><b>Learn tie-in.</b> Use the <a href="#data">career pathways dashboard</a>. Each pair picks one job, such as HVAC technician, welder, nurse or software developer, and records the typical training, how long it takes and the national median pay. Then take the “Read the research” <a href="#explore">quiz</a> question on job training programs followed for ten years.</p>
+            <p><b>Exit ticket, grades 6 to 8.</b> Name one job you could train for without a four-year degree, and one thing you would want to know about a program before paying for it. <i>Look for:</i> a real path from the dashboard, and a question about cost, completion or what graduates earn.</p>
+            <p><b>Exit ticket, grades 9 to 12.</b> Why did skipping the aid form cost Devon so much? Then name one risk of any training path. <i>Look for:</i> grant money that does not have to be repaid, and a risk such as not finishing, lost pay or a weak local job market.</p>
+            <p><b>Care point.</b> Median pay is a national middle value, not a promise. Half of workers earn less. Pay varies by state, employer and experience.</p>
+            <p class="mini">Standards: Personal Finance, Earning Income 8-2, 8-3, 8-4, 12-3 and 12-4; Managing Credit 12-4. C3, D2.Eco.2.6-8 and D2.Eco.2.9-12.</p>
+          </div></details>
+
+          <details class="dl"><summary>Level 4, Leverage</summary><div>
+            <p><b>Objectives, grades 6 to 8.</b> I can name places to find help nearby and explain why time is a cost. I can write a short, specific request for advice.</p>
+            <p><b>Objectives, grades 9 to 12.</b> I can explain a benefits cliff and why checking the full picture matters before a raise. I can describe what a screening tool can and cannot tell me.</p>
+            <p><b>Words.</b> Public benefits, eligible, screening tool, benefits cliff, mentor, network.</p>
+            <p><b>Learn tie-in.</b> On the <a href="#history">history</a> timeline, open the 1964 Food Stamp Act and the 1981 Community Services Block Grant. In the “Read the research” <a href="#explore">quiz</a>, discuss the questions on friendships across incomes and on mentoring.</p>
+            <p><b>Exit ticket, grades 6 to 8.</b> Write the one question you would ask a school counselor or librarian about help nearby. <i>Look for:</i> a specific, polite question.</p>
+            <p><b>Exit ticket, grades 9 to 12.</b> Why might a raise leave a household with less each month, and what should they check first? <i>Look for:</i> a program that stops at an income cutoff, and checking with a screening tool or counselor before deciding. The lesson is to check, not to turn down raises.</p>
+            <p class="mini">Standards: Personal Finance, Earning Income 8-8. C3, D2.Civ.13.6-8 and D2.Civ.13.9-12.</p>
+          </div></details>
+
+          <details class="dl"><summary>Session 7 (full unit): Evidence day</summary><div>
+            <p><b>Objectives, grades 6 to 8.</b> I can compare two claims about what helps and ask who is telling the story and what is left out.</p>
+            <p><b>Objectives, grades 9 to 12.</b> I can compare sources that read the same history differently, name which measure each uses, and say what evidence would change my mind.</p>
+            <p><b>Plan.</b> 20 minutes with <a href="#history">what the evidence says</a>: half the pairs read the supporters’ column, half the critics’, then they swap. 15 minutes on the “Read the research” and “Read numbers like a pro” <a href="#explore">quizzes</a>. 10 minutes on a four-corners check: agree, partly agree, partly disagree, disagree, with one reason.</p>
+            <p><b>Words.</b> Claim, evidence, source, measure, margin of error, bias.</p>
+            <p><b>Exit ticket.</b> Write one claim from either side, the evidence it uses, and one question you would ask its author. <i>Look for:</i> a claim matched to its evidence, and a fair question. Do not grade which side a student agrees with.</p>
+            <p class="mini">Standards: C3, D3.1.6-8, D4.1.6-8 and D2.His.16.9-12; D2.Eco.7.9-12 and D2.Eco.8.9-12.</p>
+          </div></details>
+
+          <details class="dl"><summary>Level 5, Build Wealth</summary><div>
+            <p><b>Objectives, grades 6 to 8.</b> I can explain how a home can gain value and why where a home is matters. I can name a move that helps toward owning someday.</p>
+            <p><b>Objectives, grades 9 to 12.</b> I can explain equity and how a credit habit changes a loan payment. I can explain how past housing policy can shape neighborhood values today.</p>
+            <p><b>Words.</b> Down payment, mortgage, equity, credit score, redlining, Fair Housing Act.</p>
+            <p><b>Learn tie-in.</b> On the <a href="#explore">timeline</a>, open the Great Migration entry on covenants and redlining. On the <a href="#history">history</a> timeline, open the 1968 Fair Housing Act. In the “Read the research” quiz, discuss Moving to Opportunity.</p>
+            <p><b>Exit ticket, grades 6 to 8.</b> Maya’s home gained more value than Devon’s. Give one reason that was not about effort. <i>Look for:</i> neighborhood, investment, jobs or lending.</p>
+            <p><b>Exit ticket, grades 9 to 12.</b> Use your Rewind result to name one condition that changed Devon’s outcome and one move Devon controls. <i>Look for:</i> both halves, with a number from the sample.</p>
+            <p class="mini">Standards: Personal Finance, Managing Credit 8-6, 12-3, 12-6, 12-7 and 12-8; Investing 8-2. C3, D2.His.1.6-8, D2.His.14.9-12.</p>
+          </div></details>
+
+          <details class="dl"><summary>Sessions 9 and 10 (full unit): Project and post-check</summary><div>
+            <p><b>Session 9.</b> Students work in pairs on the final project below. The teacher confers with each pair about their evidence.</p>
+            <p><b>Session 10.</b> 25 minutes for pairs to share, gallery-walk style or in small groups. 10 minutes for the post-check and confidence check, with no names. 10 minutes to compare the class’s before and after totals together.</p>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="kitblock">
+        <h3>Final project: Same job, better odds</h3>
+        <p class="muted" style="max-width:64ch">Students pick one condition from the levels, such as bus access, a bank account, a cushion, aid forms, a benefits cliff or neighborhood investment, and propose a change. They write about the characters, never about their own family.</p>
+        <div class="cur-grid">
+          <div class="cur-card"><h4>Grades 6 to 8</h4><p>A poster or a one-page letter to a local leader, written for class. It names the condition, uses one number from the app, proposes one change someone with power could make, and names one move a student can make now.</p></div>
+          <div class="cur-card"><h4>Grades 9 to 12</h4><p>A one-to-two page brief or a three-minute pitch. It adds at least one source from Learn, says which measure that source uses, weighs the cost and trade-offs of the change, and answers one counterargument.</p></div>
+        </div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Skill</th><th>Beginning</th><th>Developing</th><th>Proficient</th><th>Advanced</th></tr></thead>
+          <tbody>
+            <tr><td>Explains the gap</td><td>Describes a difference</td><td>Labels it as choice or circumstance</td><td>Explains how the condition changes the outcome, using the characters</td><td>Also separates what a student controls from what a system controls</td></tr>
+            <tr><td>Uses evidence</td><td>Gives an opinion only</td><td>Uses one number or fact</td><td>Uses a number from the app and a source, and labels sample numbers as illustrative</td><td>Says what the evidence can and cannot show</td></tr>
+            <tr><td>Weighs trade-offs</td><td>States the change</td><td>Names a benefit</td><td>Names a benefit, a cost and who pays</td><td>Answers a counterargument fairly</td></tr>
+            <tr><td>Names actions</td><td>Names no action</td><td>Names one action</td><td>Names a system change and a personal move</td><td>Explains why both are needed</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mini">Any position earns full marks if it is reasoned and supported. Standards: C3, D4.1.6-8, D2.Eco.2.6-8, D2.Eco.2.9-12, D2.Civ.13.6-8 and D2.Civ.13.9-12.</p>
+      </div>
+
+      <div class="kitblock">
+        <h3>Supporting every learner</h3>
+        <ul class="cur-list">
+          <li><b>Multilingual learners.</b> Pre-teach the session’s words with the glossary below, let partners talk before they write, and offer the sentence frames in each session.</li>
+          <li><b>Reading support.</b> Partners read aloud together. The Display menu has larger text and a high-contrast mode.</li>
+          <li><b>Students with IEPs or 504 plans.</b> Split a level across two sessions only if the student can finish it in one sitting, since progress is not saved. Exit tickets can be spoken instead of written.</li>
+          <li><b>Ready for more.</b> Advanced eighth graders can use the high school band. High school students can take the stretch task in each session.</li>
+          <li><b>Hard topics.</b> Never ask students about their own family’s money. Let the characters carry the story. If a student shares a hardship, follow your school’s procedures and connect them with the counselor.</li>
+          <li><b>Discussion norms.</b> Question the idea, not the person. Speak through the characters. Changing your mind because of evidence is a strength.</li>
+        </ul>
+      </div>
+
+      <div class="kitblock" id="glossary">
+        <h3>Glossary</h3>
+        <p class="muted" style="max-width:64ch">Plain-language definitions for the unit. Words marked 9 to 12 are mainly for the high school band.</p>
+        <dl class="gloss">
+          <div><dt>Apprenticeship</dt><dd>A job where you are paid while you learn a trade, with on-the-job training and classes. Electrician apprenticeships often take four or five years.</dd></div>
+          <div><dt>APR (yearly rate)</dt><dd>The cost of borrowing for one year, shown as a percent. It lets you compare loans with different fees and lengths.</dd></div>
+          <div><dt>Associate degree</dt><dd>A college degree that usually takes about two years of full-time study, often at a community college.</dd></div>
+          <div><dt>Benefits cliff <span class="chip">9 to 12</span></dt><dd>When a raise pushes income just past a program’s cutoff, so the household loses more help than it gains in pay.</dd></div>
+          <div><dt>Certificate</dt><dd>A short training program, often months to two years, that prepares you for a specific job, such as HVAC technician or practical nurse.</dd></div>
+          <div><dt>Circumstance</dt><dd>A condition a person did not choose, like where the bus runs or whether family can help.</dd></div>
+          <div><dt>Credit report <span class="chip">9 to 12</span></dt><dd>A record of how a person has borrowed and repaid. Lenders read it before they lend.</dd></div>
+          <div><dt>Credit score <span class="chip">9 to 12</span></dt><dd>A number based on a credit report that lenders use to judge the risk of lending to you.</dd></div>
+          <div><dt>Credit union</dt><dd>A financial cooperative owned by its members. It offers accounts and loans, often with lower fees.</dd></div>
+          <div><dt>Down payment</dt><dd>Cash paid up front when buying a home, so less has to be borrowed.</dd></div>
+          <div><dt>Emergency savings (cushion)</dt><dd>Money set aside for a surprise bill, so you do not have to borrow.</dd></div>
+          <div><dt>Equity</dt><dd>What a home is worth minus what is still owed on it.</dd></div>
+          <div><dt>FAFSA</dt><dd>The Free Application for Federal Student Aid. Filling it out is how students apply for federal grants and loans.</dd></div>
+          <div><dt>Fee</dt><dd>A charge for a service, like cashing a check or borrowing money.</dd></div>
+          <div><dt>Grant</dt><dd>Money for school or training that usually does not have to be repaid, such as a Pell Grant.</dd></div>
+          <div><dt>Gross pay</dt><dd>What you earn before anything is taken out.</dd></div>
+          <div><dt>Median</dt><dd>The middle value. Half are above it and half are below it.</dd></div>
+          <div><dt>Mortgage</dt><dd>A loan to buy a home, usually repaid over many years.</dd></div>
+          <div><dt>Opportunity cost</dt><dd>What you give up when you choose one thing over another, like pay you lose while training.</dd></div>
+          <div><dt>Payday loan</dt><dd>A small, short-term loan, often due on your next payday, that usually has a very high yearly rate.</dd></div>
+          <div><dt>Poverty rate</dt><dd>The share of people whose income is below a set threshold. The official measure and the Supplemental Poverty Measure count income differently, so they give different numbers.</dd></div>
+          <div><dt>Public benefits</dt><dd>Help from government programs, like SNAP for food or Medicaid for health care, for people who qualify.</dd></div>
+          <div><dt>Redlining <span class="chip">9 to 12</span></dt><dd>A past practice of denying or limiting loans in certain neighborhoods, often based on race. It shaped where families could buy homes.</dd></div>
+          <div><dt>Take-home pay</dt><dd>What is left of your pay after taxes and other withholdings. Also called net pay.</dd></div>
+          <div><dt>Withholding</dt><dd>Money an employer takes out of pay for taxes, Social Security and Medicare before you get it.</dd></div>
+        </dl>
+      </div>
+
+      <div class="kitblock">
+        <h3>Standards map</h3>
+        <p class="muted" style="max-width:64ch">Draft alignment to two national frameworks. Personal Finance codes follow the 2021 National Standards for Personal Financial Education: topic, then grade and standard, so “Managing Credit 12-13” is the thirteenth grade 12 standard in Managing Credit. C3 codes are indicators from the College, Career, and Civic Life Framework for Social Studies. Codes were checked against the published documents on December 10, 2026. A teacher should confirm each match and add state standards.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Session</th><th>Personal finance (2021 national standards)</th><th>C3 Framework</th></tr></thead>
+          <tbody>
+            <tr><td>Level 1, Earn and Keep</td><td>Earning Income 8-5 (take-home pay). Spending 8-4 (payment methods). Saving 12-2 (account rates and fees vary).</td><td>D2.Eco.1.6-8, D2.Eco.1.9-12</td></tr>
+            <tr><td>Level 2, Protect</td><td>Managing Credit 8-1, 8-2 (APR), 12-1 (comparing with APR), 12-13 (alternative financial services such as payday loans and check cashing). Saving 8-1. Managing Risk 8-1.</td><td>D2.Eco.2.6-8, D2.Eco.2.9-12</td></tr>
+            <tr><td>History and data</td><td>Earning Income 8-8 (government income support)</td><td>D2.His.2.6-8, D2.His.14.6-8, D2.His.14.9-12, D2.Civ.13.6-8, D2.Civ.13.9-12</td></tr>
+            <tr><td>Level 3, Skill Up</td><td>Earning Income 8-2, 8-3, 8-4 (education, training and their costs), 12-3, 12-4. Managing Credit 12-4 (paying for school after high school).</td><td>D2.Eco.2.6-8, D2.Eco.2.9-12</td></tr>
+            <tr><td>Level 4, Leverage</td><td>Earning Income 8-8</td><td>D2.Civ.13.6-8, D2.Civ.13.9-12</td></tr>
+            <tr><td>Evidence day</td><td></td><td>D3.1.6-8, D4.1.6-8, D2.His.16.9-12, D2.Eco.7.9-12, D2.Eco.8.9-12</td></tr>
+            <tr><td>Level 5, Build Wealth</td><td>Managing Credit 8-6, 12-3 (mortgage payments), 12-6 (down payments), 12-7, 12-8 (credit reports and scores). Investing 8-2.</td><td>D2.His.1.6-8, D2.His.14.9-12</td></tr>
+            <tr><td>Final project</td><td></td><td>D4.1.6-8, D2.Eco.2.6-8, D2.Eco.2.9-12, D2.Civ.13.6-8, D2.Civ.13.9-12</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mini">Sources: <a href="https://www.jumpstart.org/wp-content/uploads/2023/04/2021_Natl_Standards_Downloadable_final.pdf" target="_blank" rel="noopener">2021 National Standards for Personal Financial Education (Jump$tart and the Council for Economic Education)</a> and <a href="https://www.socialstudies.org/standards/c3" target="_blank" rel="noopener">C3 Framework (National Council for the Social Studies)</a>.</p>
+      </div>
+
+    </div>
+  </section>
 
   <section id="kit" aria-labelledby="kit-h">
     <div class="head">
@@ -1321,7 +1659,7 @@ a.btn.primary { color: var(--on-brand); }
 
       <div class="kitblock">
         <h3>Standards crosswalk</h3>
-        <p class="muted" style="max-width:64ch">A first pass at matching each level to the six topic areas in the 2021 National Standards for Personal Financial Education from the Council for Economic Education and Jump$tart. It matches areas only. Matching individual benchmarks needs the school’s own state standards and a teacher’s review.</p>
+        <p class="muted" style="max-width:64ch">A first pass at matching each level to the six topic areas in the 2021 National Standards for Personal Financial Education from the Council for Economic Education and Jump$tart. It matches areas only. A standard-by-standard draft is in the <a href="#curriculum">curriculum guide’s standards map</a>. Matching state standards needs the school’s own standards and a teacher’s review.</p>
         <div class="tablewrap"><table>
           <thead><tr><th>Level</th><th>National standards topic areas</th></tr></thead>
           <tbody>
@@ -2458,6 +2796,12 @@ a.btn.primary { color: var(--on-brand); }
     promise: ['Youth.gov: Promise Neighborhoods', 'https://www.youth.gov/collaboration-profiles/promise-neighborhoods/about-the-collaboration'],
     wioa: ['US Department of Labor: WIOA', 'https://www.dol.gov/agencies/eta/WIOA'],
     clifft: ['Federal Reserve Bank of Atlanta: CLIFF tools', 'https://www.atlantafed.org/research-and-data/data/cliff-tool'],
+    natstd: ['Jump$tart and Council for Economic Education: 2021 National Standards for Personal Financial Education (PDF)', 'https://www.jumpstart.org/wp-content/uploads/2023/04/2021_Natl_Standards_Downloadable_final.pdf'],
+    c3: ['National Council for the Social Studies: C3 Framework', 'https://www.socialstudies.org/standards/c3'],
+    povhist: ['US Census Bureau: Historical Poverty Tables, people and families, 1959 to 2024', 'https://www.census.gov/data/tables/time-series/demo/income-poverty/historical-poverty-people.html'],
+    fredpov: ['FRED: Poverty status of people, all people, below poverty threshold (HSTPOVARAPBPP)', 'https://fred.stlouisfed.org/series/HSTPOVARAPBPP'],
+    ooh: ['US Bureau of Labor Statistics: Occupational Outlook Handbook', 'https://www.bls.gov/ooh/'],
+    edupays: ['US Bureau of Labor Statistics: Unemployment rates and earnings by educational attainment, 2025', 'https://www.bls.gov/emp/tables/unemployment-earnings-education.htm'],
     stds: ['Council for Economic Education: new national standards for personal financial education', 'https://www.councilforeconed.org/new-national-standards-for-personal-financial-education/'],
     flstat: ['Florida Statutes, section 1003.4282 (2025)', 'https://www.flsenate.gov/laws/statutes/2025/1003.4282']
   };
@@ -2503,6 +2847,147 @@ a.btn.primary { color: var(--on-brand); }
     }).join('');
   }
   showStrand('all');
+
+  /* ---------- data dashboards (Learn) ---------- */
+  (function () {
+    var POV = { 1959: 22.4, 1960: 22.2, 1961: 21.9, 1962: 21.0, 1963: 19.5, 1964: 19.0, 1965: 17.3, 1966: 14.7, 1967: 14.2, 1968: 12.8, 1969: 12.1,
+      1970: 12.6, 1971: 12.5, 1972: 11.9, 1973: 11.1, 1974: 11.2, 1975: 12.3, 1976: 11.8, 1977: 11.6, 1978: 11.4, 1979: 11.7,
+      1980: 13.0, 1981: 14.0, 1982: 15.0, 1983: 15.2, 1984: 14.4, 1985: 14.0, 1986: 13.6, 1987: 13.4, 1988: 13.0, 1989: 12.8,
+      1990: 13.5, 1991: 14.2, 1992: 14.8, 1993: 15.1, 1994: 14.5, 1995: 13.8, 1996: 13.7, 1997: 13.3, 1998: 12.7, 1999: 11.9,
+      2000: 11.3, 2001: 11.7, 2002: 12.1, 2003: 12.5, 2004: 12.7, 2005: 12.6, 2006: 12.3, 2007: 12.5, 2008: 13.2, 2009: 14.3,
+      2010: 15.1, 2011: 15.0, 2012: 15.0, 2013: 14.5, 2014: 14.8, 2015: 13.5, 2016: 12.7, 2017: 12.3, 2018: 11.8, 2019: 10.5,
+      2020: 11.5, 2021: 11.6, 2022: 11.5, 2023: 11.1, 2024: 10.7, 2025: 10.2 };
+    var Y0 = 1959, Y1 = 2025, YMAX = 25;
+    var ev = {};
+    TL.forEach(function (e) {
+      var m = /\d{4}/.exec(e.y); if (!m) return;
+      var y = +m[0]; if (y < Y0 || y > Y1 || e.t === 'Where the numbers stand') return;
+      (ev[y] = ev[y] || []).push(e);
+    });
+    var W = 640, H = 290, L = 44, R = 14, T = 14, B = 34;
+    function px(y) { return L + (y - Y0) / (Y1 - Y0) * (W - L - R); }
+    function py(v) { return T + (1 - v / YMAX) * (H - T - B); }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="pov-svg-t" focusable="false"><title id="pov-svg-t">Line chart of the official US poverty rate from 22.4 percent in 1959 to 10.2 percent in 2025, with dots for policy years. The same data is in the table below.</title>';
+    [0, 5, 10, 15, 20, 25].forEach(function (v) {
+      s += '<line class="dg" x1="' + L + '" x2="' + (W - R) + '" y1="' + py(v) + '" y2="' + py(v) + '"/><text class="dt" x="' + (L - 8) + '" y="' + (py(v) + 4) + '" text-anchor="end">' + v + '%</text>';
+    });
+    for (var x = 1960; x <= 2020; x += 10) s += '<text class="dt" x="' + px(x) + '" y="' + (H - 10) + '" text-anchor="middle">' + x + '</text>';
+    var d = '';
+    for (var y = Y0; y <= Y1; y++) d += (y === Y0 ? 'M' : 'L') + px(y).toFixed(1) + ' ' + py(POV[y]).toFixed(1);
+    s += '<path class="dl-line" d="' + d + '"/>';
+    Object.keys(ev).forEach(function (y) { s += '<circle class="dmark" cx="' + px(+y) + '" cy="' + py(POV[y]) + '" r="5"/>'; });
+    s += '<line class="dcross" id="pov-cross" y1="' + T + '" y2="' + (H - B) + '"/><circle class="dsel" id="pov-dot" r="6"/>';
+    s += '<rect class="dhit" x="' + L + '" y="0" width="' + (W - L - R) + '" height="' + H + '"/></svg>';
+    var box = $('pov-chart'); box.innerHTML = s;
+    var svg = box.querySelector('svg');
+    function pick(y) {
+      y = Math.max(Y0, Math.min(Y1, y));
+      $('pov-year').value = y; $('pov-year-l').textContent = y;
+      $('pov-cross').setAttribute('x1', px(y)); $('pov-cross').setAttribute('x2', px(y));
+      $('pov-dot').setAttribute('cx', px(y)); $('pov-dot').setAttribute('cy', py(POV[y]));
+      var h = '<p><b>' + y + ': ' + POV[y].toFixed(1) + '% of people below the official poverty line.</b> ';
+      var diff = POV[y] - POV[1964];
+      if (y !== 1964) h += (diff < 0 ? Math.abs(diff).toFixed(1) + ' points lower' : diff > 0 ? diff.toFixed(1) + ' points higher' : 'The same') + ' than in 1964, when the War on Poverty began.';
+      h += '</p>';
+      if (ev[y]) h += '<ul>' + ev[y].map(function (e) { return '<li><b>' + e.t + '.</b> ' + e.d + '</li>'; }).join('') + '</ul>';
+      else h += '<p class="muted small">No timeline policy is marked for this year. Slide to a dot to see one.</p>';
+      $('pov-read').innerHTML = h;
+    }
+    $('pov-year').addEventListener('input', function () { pick(+this.value); });
+    svg.addEventListener('click', function (e) {
+      var r = svg.getBoundingClientRect(), xv = (e.clientX - r.left) / r.width * W;
+      pick(Math.round(Y0 + (xv - L) / (W - L - R) * (Y1 - Y0)));
+    });
+    var opts = '';
+    for (y = Y0; y <= Y1; y++) opts += '<option value="' + y + '">' + y + '</option>';
+    $('pov-a').innerHTML = opts; $('pov-b').innerHTML = opts;
+    $('pov-a').value = 1964; $('pov-b').value = 2025;
+    function cmp() {
+      var a = +$('pov-a').value, b = +$('pov-b').value, dd = POV[b] - POV[a];
+      var n = 0; Object.keys(ev).forEach(function (k) { if (+k > Math.min(a, b) && +k <= Math.max(a, b)) n += ev[k].length; });
+      $('pov-cmp').textContent = 'From ' + a + ' to ' + b + ', the rate went from ' + POV[a].toFixed(1) + '% to ' + POV[b].toFixed(1) + '%, ' +
+        (dd === 0 ? 'no change' : (dd < 0 ? 'down ' : 'up ') + Math.abs(dd).toFixed(1) + ' points') + '. The timeline marks ' + n + ' polic' + (n === 1 ? 'y' : 'ies') + ' in between. What else might have changed?';
+    }
+    $('pov-a').addEventListener('change', cmp); $('pov-b').addEventListener('change', cmp); cmp();
+    var tb = '';
+    for (y = Y0; y <= Y1; y++) tb += '<tr><td>' + y + (ev[y] ? ' <span class="muted small">(' + ev[y].map(function (e) { return e.t; }).join('; ') + ')</span>' : '') + '</td><td class="num">' + POV[y].toFixed(1) + '%</td></tr>';
+    $('pov-table').querySelector('tbody').innerHTML = tb;
+    pick(1964);
+
+    /* careers: BLS Occupational Outlook Handbook, 2025 median pay, 2025 to 2035 outlook */
+    var JOBS = [
+      { n: 'Nursing assistants and orderlies', pay: 41870, hr: 20.13, months: 3, path: 'A state-approved training program, then a state competency exam to be listed on the state registry. The handbook does not give a program length.', time: 'State program, length varies', grow: '3%, as fast as average', jobs: '1,558,700', u: 'https://www.bls.gov/ooh/healthcare/nursing-assistants.htm' },
+      { n: 'Welders, cutters, solderers and brazers', pay: 53750, hr: 25.84, months: 6, path: 'A high school diploma and several months of on-the-job training. Technical school training and certification help, and some employers pay for them.', time: 'Months', grow: '2%, slower than average', jobs: '437,700', u: 'https://www.bls.gov/ooh/production/welders-cutters-solderers-and-brazers.htm' },
+      { n: 'HVAC mechanics and installers', pay: 61010, hr: 29.33, months: 12, path: 'A certificate or associate degree program of 6 months to 2 years, or an apprenticeship of several years. Nearly all need EPA certification to handle refrigerants.', time: '6 months to 2 years', grow: '11%, much faster than average', jobs: '440,900', u: 'https://www.bls.gov/ooh/installation-maintenance-and-repair/heating-air-conditioning-and-refrigeration-mechanics-and-installers.htm' },
+      { n: 'Computer support specialists', pay: 62890, hr: 30.24, months: 18, path: 'Some college classes, an associate degree, or a high school diploma plus IT certifications. Some employers prefer a bachelor’s degree.', time: 'Months to 2 years', grow: '−3%, declining', jobs: '903,100', u: 'https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm' },
+      { n: 'Electricians', pay: 63190, hr: 30.38, months: 54, path: 'A high school diploma, then a paid apprenticeship of 4 or 5 years, with about 2,000 hours of paid on-the-job training each year. Most states require a license.', time: '4 to 5 years, paid', grow: '9%, much faster than average', jobs: '821,000', u: 'https://www.bls.gov/ooh/construction-and-extraction/electricians.htm' },
+      { n: 'Licensed practical nurses (LPN/LVN)', pay: 64400, hr: 30.96, months: 12, path: 'A state-approved practical nursing program, usually about 1 year, then a licensing exam.', time: 'About 1 year', grow: '3%, as fast as average', jobs: '666,900', u: 'https://www.bls.gov/ooh/healthcare/licensed-practical-and-licensed-vocational-nurses.htm' },
+      { n: 'Registered nurses', pay: 97550, hr: 46.90, months: 36, path: 'A bachelor’s degree in nursing, an associate degree in nursing, or a diploma program, then a state licensing exam. Some employers, especially hospitals, may require a bachelor’s.', time: '2 to 4 years', grow: '6%, faster than average', jobs: '3,465,400', u: 'https://www.bls.gov/ooh/healthcare/registered-nurses.htm' },
+      { n: 'Data scientists', pay: 120230, hr: 57.80, months: 48, path: 'Typically a bachelor’s degree. The handbook links growth to wider use of AI-based systems.', time: 'About 4 years', grow: '35%, much faster than average', jobs: '275,600', u: 'https://www.bls.gov/ooh/math/data-scientists.htm' },
+      { n: 'Software developers, testers and QA analysts', pay: 134040, hr: 64.44, months: 48, path: 'Typically a bachelor’s degree in computer and information technology or a related field. The handbook links growth partly to software for AI.', time: 'About 4 years', grow: '10%, much faster than average', jobs: '1,905,400', u: 'https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm' }
+    ];
+    var EDU = [['Less than high school', 770, 6.1], ['High school diploma', 966, 4.3], ['Some college, no degree', 1062, 3.8], ['Associate degree', 1135, 3.0], ['Bachelor’s degree', 1578, 2.8], ['Master’s degree', 1876, 2.6], ['Professional degree', 2294, 1.9], ['Doctoral degree', 2307, 1.8]];
+    function usd(n) { return '$' + n.toLocaleString('en-US'); }
+    var jsel = 0, jorder = 'pay';
+    function drawJobs() {
+      var list = JOBS.map(function (j, i) { return i; }).sort(function (a, b) { return jorder === 'pay' ? JOBS[b].pay - JOBS[a].pay : JOBS[a].months - JOBS[b].months || JOBS[b].pay - JOBS[a].pay; });
+      var max = 140000;
+      $('job-bars').innerHTML = list.map(function (i) {
+        var j = JOBS[i];
+        return '<button type="button" class="jbar" data-j="' + i + '" aria-pressed="' + (i === jsel) + '"><span class="jl">' + j.n + '<small>' + j.time + '</small></span><span class="jt"><span class="jf" style="width:' + (j.pay / max * 100).toFixed(1) + '%"></span></span><span class="jv">' + usd(j.pay) + '</span></button>';
+      }).join('');
+      Array.prototype.forEach.call($('job-bars').querySelectorAll('.jbar'), function (b) {
+        b.addEventListener('click', function () { jsel = +b.dataset.j; drawJobs(); readJob(); });
+      });
+    }
+    function readJob() {
+      var j = JOBS[jsel];
+      $('job-read').innerHTML = '<h4>' + j.n + '</h4><dl class="jfacts"><div><dt>Median pay, 2025</dt><dd>' + usd(j.pay) + ' a year, about $' + j.hr.toFixed(2) + ' an hour</dd></div>' +
+        '<div><dt>How people usually get there</dt><dd>' + j.path + '</dd></div><div><dt>Typical training time</dt><dd>' + j.time + '</dd></div>' +
+        '<div><dt>Jobs in 2025</dt><dd>' + j.jobs + '</dd></div><div><dt>Expected growth, 2025 to 2035</dt><dd>' + j.grow + '</dd></div></dl>' +
+        '<p class="small"><a href="' + j.u + '" target="_blank" rel="noopener">Read the full BLS page for this job</a>, including pay in each state.</p>';
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-jsort]'), function (b) {
+      b.addEventListener('click', function () {
+        jorder = b.dataset.jsort;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-jsort]'), function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        drawJobs();
+      });
+    });
+    drawJobs(); readJob();
+    $('edu-bars').innerHTML = EDU.map(function (e) {
+      return '<div class="jbar static"><span class="jl">' + e[0] + '<small>' + e[2].toFixed(1) + '% unemployed</small></span><span class="jt"><span class="jf" style="width:' + (e[1] / 2400 * 100).toFixed(1) + '%"></span></span><span class="jv">' + usd(e[1]) + '/wk</span></div>';
+    }).join('');
+
+    /* loan cost: student-chosen, illustrative inputs */
+    function loan() {
+      var amt = +$('ln-amt').value, fee = +$('ln-fee').value, per = +$('ln-len').value;
+      var one = amt * fee / 100, yr = one * per, apr = fee * per;
+      $('ln-amt-l').textContent = usd(amt); $('ln-fee-l').textContent = usd(fee);
+      $('ln-tiles').innerHTML = '<div class="tile"><span>Fee for one loan</span><b>' + usd(Math.round(one)) + '</b></div>' +
+        '<div class="tile"><span>Yearly rate (APR)</span><b>' + apr + '%</b></div>' +
+        '<div class="tile"><span>Fees if renewed all year</span><b>' + usd(Math.round(yr)) + '</b></div>';
+      var max = Math.max(amt, yr);
+      $('ln-bars').innerHTML = [['Amount borrowed', amt], ['Fees over a year', Math.round(yr)]].map(function (r) {
+        return '<div class="jbar static"><span class="jl">' + r[0] + '</span><span class="jt"><span class="jf' + (r[0] === 'Fees over a year' ? ' warm' : '') + '" style="width:' + (r[1] / max * 100).toFixed(1) + '%"></span></span><span class="jv">' + usd(r[1]) + '</span></div>';
+      }).join('') + '<p class="mini">The yearly rate is the fee per $100 times the number of loan periods in a year (' + per + '). Made-up numbers you chose; real lenders, fees and state rules differ.</p>';
+    }
+    ['ln-amt', 'ln-fee', 'ln-len'].forEach(function (id) { $(id).addEventListener('input', loan); $(id).addEventListener('change', loan); });
+    loan();
+
+    /* tabs */
+    var dt = Array.prototype.slice.call(document.querySelectorAll('#data [role="tab"]'));
+    function showD(t) {
+      dt.forEach(function (o) { var on = o === t; o.setAttribute('aria-selected', on ? 'true' : 'false'); o.tabIndex = on ? 0 : -1; $(o.getAttribute('aria-controls')).hidden = !on; });
+    }
+    dt.forEach(function (t, i) {
+      t.addEventListener('click', function () { showD(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!k) return; e.preventDefault(); var n = dt[(i + k + dt.length) % dt.length]; showD(n); n.focus();
+      });
+    });
+  })();
 
   /* ---------- sources ---------- */
   $('src-list').innerHTML = Object.keys(SRC).map(function (k) {

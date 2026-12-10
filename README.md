@@ -11,12 +11,15 @@ It works like a small web app with five screens (Home, Play, Learn, Teach, and A
 - "Rewind: swap one thing" steps in Level 1 and Level 5. A student gives Devon one thing Maya has (a bus stop, a free bank account, a cushion at home, faster price growth, a family gift, a shorter commute) and sees what it was worth.
 - A teacher and partner kit: a 45-minute session plan, guides for each level, an 8-question pre/post check for high school and a 6-question version for middle school, each with an answer key, and a standards crosswalk.
 - A policy timeline with sources.
+- A draft curriculum guide on the Teach screen: big ideas and essential questions, a 5-session and a 10-session pacing plan, objectives for each grade band, words to teach, exit tickets with what to look for, a final project with a rubric, supports for different learners, a glossary and a standards map (2021 National Standards for Personal Financial Education and the C3 Framework).
+- Three data dashboards on the Learn screen: the official US poverty rate from 1959 to 2025 with timeline policies marked on it, typical pay and training for nine jobs (including HVAC, welding, electrical, nursing and software and AI roles) with pay by education level, and a loan cost dashboard that turns a fee into a yearly rate.
 
 ## What is real and what is not
 
 - **All dollar amounts in the levels are illustrative.** They are labeled that way on the page. They are built to teach reasoning, not to report real prices.
 - **Timeline facts are sourced.** Entries for 1968, 1972, 1975, 1981, 1994, 1996, 2010, 2014 and 2021 to 2022 were checked against source pages on December 10, 2026. The 1964 and 1965 entries rest on secondary sources, and the 2018 Opportunity Atlas entry rests on one source. The current status of the CDFI Fund still needs checking.
-- **Standards crosswalk** matches at the topic-area level only. Check current state standards before you cite it.
+- **Standards crosswalk** matches at the topic-area level only. The curriculum guide's standards map names individual standards and C3 indicators; codes were checked against the published documents on December 10, 2026, but each match still needs a teacher's review. Check current state standards before you cite either.
+- **Dashboard data is real and sourced.** Poverty rates are the Census Bureau's official measure (Historical Poverty Tables, Table 2), read from FRED. Job and education figures are from the Bureau of Labor Statistics (2025 data). Recheck them each year. The loan dashboard uses numbers the student picks.
 - **Not yet done:** testing on older phones, a review by a classroom teacher, and a review by a community or financial-education partner. The middle school wording and six-question check are first drafts and have not been tried with students.
 - **Privacy.** The page collects nothing. It has no accounts, forms, cookies, analytics or trackers, stores nothing on the device, and loads nothing from other companies (it uses the device's own fonts). The in-app privacy statement explains this for students and families, and notes that GitHub Pages logs visitor IP addresses for security. The statement has not had a legal or school privacy-officer review.
 
