@@ -7,7 +7,9 @@ It works like a small web app with five screens (Home, Play, Learn, Teach, and A
 ## What is in it
 
 - Five playable levels with points and nine badges. Points reward skills and reasoning, never the ending balance.
-- A teacher and partner kit: a 45-minute session plan, guides for each level, an 8-question pre/post check with an answer key, and a standards crosswalk.
+- Two grade bands, chosen with the "Play as" switch at the top of the lab. **Middle school (grades 6 to 8)** uses plain wording and whole-dollar math. **High school (grades 9 to 12)** adds yearly rates, ten-year totals, the raise cliff, loan payments and home equity. Switching bands restarts the path.
+- "Rewind: swap one thing" steps in Level 1 and Level 5. A student gives Devon one thing Maya has (a bus stop, a free bank account, a cushion at home, faster price growth, a family gift, a shorter commute) and sees what it was worth.
+- A teacher and partner kit: a 45-minute session plan, guides for each level, an 8-question pre/post check for high school and a 6-question version for middle school, each with an answer key, and a standards crosswalk.
 - A policy timeline with sources.
 
 ## What is real and what is not
@@ -15,7 +17,7 @@ It works like a small web app with five screens (Home, Play, Learn, Teach, and A
 - **All dollar amounts in the levels are illustrative.** They are labeled that way on the page. They are built to teach reasoning, not to report real prices.
 - **Timeline facts are sourced.** Entries for 1968, 1972, 1975, 1981, 1994, 1996, 2010, 2014 and 2021 to 2022 were checked against source pages on December 10, 2026. The 1964 and 1965 entries rest on secondary sources, and the 2018 Opportunity Atlas entry rests on one source. The current status of the CDFI Fund still needs checking.
 - **Standards crosswalk** matches at the topic-area level only. Check current state standards before you cite it.
-- **Not yet done:** testing on older phones, a review by a classroom teacher, and a review by a community or financial-education partner.
+- **Not yet done:** testing on older phones, a review by a classroom teacher, and a review by a community or financial-education partner. The middle school wording and six-question check are first drafts and have not been tried with students.
 - **Privacy.** The page collects nothing. It has no accounts, forms, cookies, analytics or trackers, stores nothing on the device, and loads nothing from other companies (it uses the device's own fonts). The in-app privacy statement explains this for students and families, and notes that GitHub Pages logs visitor IP addresses for security. The statement has not had a legal or school privacy-officer review.
 
 ## Show it on GitHub Pages

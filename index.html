@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Same Job, Different Odds</title>
-<meta name="claude:search" content="Interactive concept page for an educational app where middle and high school students play five levels of simulations about money, training and college aid, public supports and mentors, and building wealth, earning points and badges. Two characters make the same moves from different starting points. Includes a timeline of anti-poverty policy from the 1964 War on Poverty to today, an evidence section with supporters and critics, a teacher and partner kit with an eight-question check, standards crosswalk, privacy notes and an 18-week pilot plan for a school or nonprofit.">
+<meta name="claude:search" content="Interactive concept page for an educational app where middle school (grades 6 to 8) and high school (grades 9 to 12) students play five levels of simulations about money, training and college aid, public supports and mentors, and building wealth. Two characters make the same moves from different starting points, and a Rewind step lets students swap one condition to see what it was worth. Includes a teacher and partner kit, a pilot plan and a timeline of anti-poverty policy from the 1964 War on Poverty. Sample numbers are illustrative.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#6D3BF5">
 <meta name="color-scheme" content="light dark">
@@ -470,6 +470,14 @@ a.btn.primary { color: var(--on-brand); }
 :root[data-theme="contrast"] .logo rect:first-child { fill: #000000; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+.bandbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 18px; }
+.bandbar .lbl { font-weight: 600; }
+.bandbar .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.bandnote { flex-basis: 100%; margin: 0; }
+.swap { border: 1px solid var(--line-strong); border-radius: 10px; padding: 16px; margin: 18px 0; background: var(--surface); }
+.swap h3 { margin-top: 0; }
+.swap ul { margin: 10px 0; padding-left: 1.2rem; display: grid; gap: 6px; }
 </style>
 </head>
 <body>
@@ -599,13 +607,20 @@ a.btn.primary { color: var(--on-brand); }
       <p>This is a working sample of all five simulations, from “First Paycheck” to “From First Lease to First Deed.” Each level takes a few minutes, and the progress panel shows how points and awards work. Every dollar figure is illustrative and invented for the sample. In a real pilot they would be replaced with verified figures for the school’s community.</p>
     </div>
 
+    <div class="bandbar" role="group" aria-label="Grade band">
+      <span class="lbl">Play as</span>
+      <button class="btn" id="band-ms" type="button" aria-pressed="false">Middle school, grades 6 to 8</button>
+      <button class="btn" id="band-hs" type="button" aria-pressed="true">High school, grades 9 to 12</button>
+      <p class="muted small bandnote" id="band-note"></p>
+    </div>
+
     <div class="lab">
       <div class="hud" id="hud" aria-live="polite">
         <div class="hud-top">
           <div><span class="eyebrow">Your path</span><br><b id="hud-title">Level 1 of 5: Earn and Keep</b></div>
-          <div class="mono"><span id="xp">0</span> / <span id="xpmax">435</span> points</div>
+          <div class="mono"><span id="xp">0</span> / <span id="xpmax">455</span> points</div>
         </div>
-        <div class="meter" id="meter" role="progressbar" aria-label="Points earned" aria-valuemin="0" aria-valuemax="435" aria-valuenow="0"><div class="meter-fill" id="xpfill"></div></div>
+        <div class="meter" id="meter" role="progressbar" aria-label="Points earned" aria-valuemin="0" aria-valuemax="455" aria-valuenow="0"><div class="meter-fill" id="xpfill"></div></div>
         <ul class="lv" id="hud-levels"></ul>
         <div class="badges" id="badges"></div>
       </div>
@@ -630,7 +645,7 @@ a.btn.primary { color: var(--on-brand); }
         <div class="pair" id="res" aria-live="polite"></div>
         <div class="callout neutral" id="verdict" hidden></div>
         <div class="rate" id="rate" hidden>
-          <p><b>Quick check.</b> A storefront lender charges $15 for every $100 borrowed for two weeks. About what yearly rate is that?</p>
+          <p id="rate-q"><b>Quick check.</b> A storefront lender charges $15 for every $100 borrowed for two weeks. About what yearly rate is that?</p>
           <div class="btns" id="rate-btns" role="group" aria-label="Yearly rate"></div>
           <p class="small muted" id="rate-out" aria-live="polite"></p>
         </div>
@@ -646,6 +661,12 @@ a.btn.primary { color: var(--on-brand); }
         </div>
         <div id="after" hidden class="stage">
           <div class="callout neutral" id="levelup"></div>
+          <div class="swap" id="swap1">
+            <h3>Rewind: swap one thing</h3>
+            <p id="swap1-p"></p>
+            <div class="opts" id="swap1-btns" role="group" aria-label="Give Devon one thing Maya has"></div>
+            <div id="swap1-out" aria-live="polite"></div>
+          </div>
           <h3>Four moves to try this week</h3>
           <div class="moves" id="moves"></div>
           <div class="btns">
@@ -1117,7 +1138,7 @@ a.btn.primary { color: var(--on-brand); }
   <section id="tracks" aria-labelledby="tracks-h">
     <div class="head">
       <h2 id="tracks-h">Two tracks, one path</h2>
-      <p>Both tracks climb the same five levels. Every unit pairs one idea about how the system works with one move the student can make, and shows which level it feeds. Students always get both halves.</p>
+      <p>Both tracks climb the same five levels. Every unit pairs one idea about how the system works with one move the student can make, and shows which level it feeds. Students always get both halves. On the Play screen, the “Play as” switch changes the wording and how much math each level shows.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Grade band">
       <button class="btn" role="tab" id="tab-ms" data-track="ms" aria-selected="true" aria-controls="panel" type="button">Middle school, grades 6 to 8</button>
@@ -1244,6 +1265,23 @@ a.btn.primary { color: var(--on-brand); }
       </div>
 
       <div class="kitblock">
+        <h3>Two grade bands, one path</h3>
+        <p class="muted" style="max-width:64ch">The “Play as” switch changes the wording and how much math students see. The five levels, the characters and the scoring rules are the same in both.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Level</th><th>Middle school, grades 6 to 8</th><th>High school, grades 9 to 12</th></tr></thead>
+          <tbody>
+            <tr><td>1. Earn and Keep</td><td>Five sorting items in plain words. The loan check asks what $15 on $100 adds up to over a year ($390).</td><td>Six sorting items. The loan check asks for the yearly rate (390%).</td></tr>
+            <tr><td>2. Protect</td><td>Same repair choice, same cushion lesson.</td><td>Same, plus the point that cheaper loans usually need membership first.</td></tr>
+            <tr><td>3. Skill Up</td><td>Cost after help and months until ahead. No 3-year or 10-year totals.</td><td>Adds pay given up while training and 3-year and 10-year totals.</td></tr>
+            <tr><td>4. Leverage</td><td>Knock on doors and compare the time each took. No raise decision.</td><td>Adds the raise decision and the table that shows where a raise leaves a household worse off.</td></tr>
+            <tr><td>5. Build Wealth</td><td>Where to live while saving, then whether each can buy. No credit habit, loan rate or equity.</td><td>Adds the credit habit, loan payments and equity at year 10.</td></tr>
+            <tr><td>Rewind</td><td>Swap one of three things in Levels 1 and 5 and see its dollar value.</td><td>Same swaps, with equity shown in Level 5 and a prompt about who has the power to make each one happen.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mini">Both bands are drafts. Teachers should decide which band fits each class, and may use the middle school path with ninth graders or the high school path with advanced eighth graders.</p>
+      </div>
+
+      <div class="kitblock">
         <h3>The eight-question check</h3>
         <p class="muted" style="max-width:64ch">Students answer the same eight questions before the pilot and after it, with no names attached. The teacher compares class totals. An answer key follows.</p>
         <ol id="check8" style="margin:0;padding-left:1.3rem;display:grid;gap:14px;max-width:72ch">
@@ -1258,6 +1296,18 @@ a.btn.primary { color: var(--on-brand); }
         </ol>
         <details class="dl"><summary>Answer key</summary><div>
           <p class="keyline">1 b. 2 c (two weeks fits into a year 26 times, and 26 × 10% is 260%). 3 b. 4 a (12 × $8 is $96). 5 c. 6 a ($2 × 30 hours is $60 a week, and $3,000 ÷ $60 is 50 weeks). 7 a. 8 c.</p>
+        </div></details>
+        <details class="dl"><summary>Middle school version: six questions</summary><div>
+          <p class="muted" style="max-width:64ch">Use the same before-and-after routine. The six questions cover the same ideas with whole-dollar math.</p>
+          <ol style="margin:0;padding-left:1.3rem;display:grid;gap:14px;max-width:72ch">
+            <li>A worker is paid $420 before taxes, but the paycheck is smaller. What is the main reason?<br><span class="mini">(a) The boss made a mistake. (b) Taxes and other withholdings come out before pay. (c) Pay is always smaller in the first month.</span></li>
+            <li>A lender charges $10 to borrow $100 for two weeks. Two weeks fits into a year 26 times. If someone borrowed $100 that way 26 times in a year, about how much would they pay in fees?<br><span class="mini">(a) $10. (b) $26. (c) $260.</span></li>
+            <li>What is a cushion, or emergency savings, mainly for?<br><span class="mini">(a) Buying things on sale. (b) Covering a surprise bill without borrowing. (c) Paying taxes.</span></li>
+            <li>A checking account charges $8 a month unless you keep $500 in it. You usually have about $120. About how much does the account cost for a year?<br><span class="mini">(a) $96. (b) $8. (c) $500.</span></li>
+            <li>Which of these usually does not have to be paid back?<br><span class="mini">(a) A student loan. (b) A payday loan. (c) A need-based grant.</span></li>
+            <li>Two people have the same job and the same pay, but one keeps more each month. Which is the most likely reason in the sample?<br><span class="mini">(a) One of them works harder in the same hours. (b) One lives near a bus stop and has a free bank account. (c) Pay is random.</span></li>
+          </ol>
+          <p class="keyline">1 b. 2 c (26 × $10 is $260). 3 b. 4 a (12 × $8 is $96). 5 c. 6 b.</p>
         </div></details>
         <h3 style="margin-top:8px">Confidence check</h3>
         <p class="muted" style="max-width:64ch">Students rate each statement from 1 (not at all sure) to 4 (very sure), before and after.</p>
@@ -1475,8 +1525,25 @@ a.btn.primary { color: var(--on-brand); }
   var gapAmt = C.maya.left - C.devon.left;
 
   function freshLv() { return { sel: {}, quiz: {}, answers: {}, checked: false }; }
-  function freshState() { return { share: null, move: null, rate: null, answers: {}, checked: false, lv: { 3: freshLv(), 4: freshLv(), 5: freshLv() } }; }
+  function freshState() { return { share: null, move: null, rate: null, answers: {}, checked: false, swaps: {}, lv: { 3: freshLv(), 4: freshLv(), 5: freshLv() } }; }
   var state = freshState();
+
+  /* ---------- grade band ---------- */
+  var band = 'hs';
+  function CFG(n) {
+    if (band !== 'ms' || !LMS[n]) return LCFG[n];
+    var c = {}, k;
+    for (k in LCFG[n]) c[k] = LCFG[n][k];
+    for (k in LMS[n]) c[k] = LMS[n][k];
+    return c;
+  }
+  function setMax() {
+    var m = 75 + items.length * 10 + 10;
+    [3, 4, 5].forEach(function (n) { var c = CFG(n); m += c.decisions.length * 10 + c.quizzes.length * 15 + c.sort.length * 10; });
+    MAXXP = m;
+    $('xpmax').textContent = m;
+    $('meter').setAttribute('aria-valuemax', m);
+  }
 
   var chars = '';
   ['maya', 'devon'].forEach(function (k) {
@@ -1507,7 +1574,7 @@ a.btn.primary { color: var(--on-brand); }
   $('gap').innerHTML = 'Same job, same hours, same spending on food and fun. Devon ends the month with <span class="mono">' + money(gapAmt) + '</span> less. The amber rows are circumstances, not choices.';
 
   /* ---------- sorting data ---------- */
-  var items = [
+  var ITEMS_HS = [
     { t: 'Maya paid $0 to cash her paycheck. Devon paid $23.', a: 'circ', why: 'Free accounts depend on having the right ID, an adult to co-sign if you are under 18, and a bank that serves your area. None of that is earned by working harder.' },
     { t: 'Maya’s commute cost $40 less a month.', a: 'circ', why: 'Where a bus line runs was decided long before either of them had a job.' },
     { t: 'Both saved the same share of what was left.', a: 'choice', why: 'This was the one decision they made. The share is a choice even though the dollars came out different.' },
@@ -1515,6 +1582,14 @@ a.btn.primary { color: var(--on-brand); }
     { t: 'Asking for the fee in dollars and the due date before agreeing to a loan.', a: 'choice', why: 'This is a skill that can be taught, and it protects people in every situation.' },
     { t: 'Having to pick between a $21 fee and going without a working phone.', a: 'both', why: 'Circumstance narrowed the options and the student still chose among them. Research on scarcity suggests money stress can narrow attention to the immediate problem, which is one reason a cushion matters.' }
   ];
+  var ITEMS_MS = [
+    { t: 'Maya paid $0 to cash her paycheck. Devon paid $23.', a: 'circ', why: 'Free accounts need the right ID, a bank near you and sometimes a grown-up to co-sign. Working harder does not change that.' },
+    { t: 'Maya’s commute cost $40 less a month.', a: 'circ', why: 'Where a bus line runs was decided long before either of them had a job.' },
+    { t: 'Both saved the same share of what was left.', a: 'choice', why: 'This was the one decision they made. The share is a choice, even though the dollars came out different.' },
+    { t: 'Maya’s family could cover the repair. Devon’s could not.', a: 'circ', why: 'A cushion at home works like free insurance. It does not depend on anything the student did.' },
+    { t: 'Asking for the fee in dollars and the due date before agreeing to a loan.', a: 'choice', why: 'Anyone can learn to do this, and it helps in every situation.' }
+  ];
+  var items = ITEMS_HS;
   var labels = { choice: 'Choice', circ: 'Circumstance', both: 'Both' };
   function matches() {
     var n = 0;
@@ -1529,9 +1604,10 @@ a.btn.primary { color: var(--on-brand); }
     if (state.share !== null) { xp += 10; if (shares[state.share][0] > 0) { xp += 15; earned['Cushion Builder'] = true; } }
     if (state.move !== null) xp += 10;
     if (state.rate === 'correct') { xp += 15; earned['Rate Reader'] = true; }
-    if (state.checked) { var m = matches(); xp += m * 10; if (m >= 5) { xp += 25; earned['System Reader'] = true; } }
+    if (Object.keys(state.swaps).filter(function (k) { return state.swaps[k]; }).length >= 2) xp += 10;
+    if (state.checked) { var m = matches(); xp += m * 10; if (m >= items.length - 1) { xp += 25; earned['System Reader'] = true; } }
     [3, 4, 5].forEach(function (n) {
-      var L = state.lv[n], cfg = LCFG[n];
+      var L = state.lv[n], cfg = CFG(n);
       cfg.decisions.forEach(function (d) { var v = L.sel[d.id]; if (d.multi ? (v && v.length) : v) xp += 10; });
       cfg.quizzes.forEach(function (q) { if (L.quiz[q.id] === 'correct') { xp += 15; earned[q.badge] = true; } });
       if (L.checked) xp += matchesFor(cfg, L) * 10;
@@ -1635,10 +1711,18 @@ a.btn.primary { color: var(--on-brand); }
   $('to-sort').addEventListener('click', function () { reveal($('s2')); });
 
   /* rate check */
-  var rateOpts = [['15% a year', false], ['90% a year', false], ['390% a year', true]];
+  var RATEQ = {
+    hs: { q: '<b>Quick check.</b> A storefront lender charges $15 for every $100 borrowed for two weeks. About what yearly rate is that?',
+      opts: [['15% a year', false], ['90% a year', false], ['390% a year', true]],
+      ok: 'Correct. Two weeks fits into a year 26 times, and 26 times 15% is 390%. Always ask for the yearly rate.' },
+    ms: { q: '<b>Quick check.</b> A storefront lender charges $15 to borrow $100 for two weeks. Two weeks fits into a year 26 times. If someone borrowed $100 that way 26 times in a year, about how much would they pay in fees?',
+      opts: [['$15', false], ['$90', false], ['$390', true]],
+      ok: 'Correct. 26 times $15 is $390, almost four times what was borrowed. Always ask what a fee adds up to over a year.' }
+  };
   function buildRate() {
-    var box = $('rate-btns'); box.innerHTML = '';
-    rateOpts.forEach(function (o) {
+    var R = RATEQ[band], box = $('rate-btns'); box.innerHTML = '';
+    $('rate-q').innerHTML = R.q;
+    R.opts.forEach(function (o) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = o[0]; b.setAttribute('aria-pressed', 'false');
       if (state.rate === 'correct') { b.disabled = true; if (o[1]) b.setAttribute('aria-pressed', 'true'); }
@@ -1648,7 +1732,7 @@ a.btn.primary { color: var(--on-brand); }
       });
       box.appendChild(b);
     });
-    $('rate-out').textContent = state.rate === 'correct' ? 'Correct. Two weeks fits into a year 26 times, and 26 times 15% is 390%. Always ask for the yearly rate.' : '';
+    $('rate-out').textContent = state.rate === 'correct' ? R.ok : '';
   }
 
   /* ---------- step 3: sort ---------- */
@@ -1699,14 +1783,53 @@ a.btn.primary { color: var(--on-brand); }
     $('moves').innerHTML = mv.map(function (x) { return '<div class="move"><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('');
     reveal($('after'));
   });
-  function resetAll() {
-    state = freshState(); resetLevels();
+  function resetAll(noScroll) {
+    state = freshState(); resetLevels(); buildSwap1();
     pressed($('share-btns'), -1); pressed($('move-btns'), -1);
     $('share-out').textContent = ''; $('res').innerHTML = ''; $('verdict').hidden = true; $('to-sort').hidden = true; $('rate').hidden = true;
     $('s1').hidden = true; $('s2').hidden = true; $('after').hidden = true; $('final').hidden = true; buildSort(); buildRate(); recompute();
-    $('s0').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (noScroll !== true) $('s0').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
-  $('again').addEventListener('click', resetAll);
+  $('again').addEventListener('click', function () { resetAll(); });
+
+  /* ---------- rewind: swap one thing (Level 1) ---------- */
+  var SW1 = [
+    ['transit', 'A bus stop near home'],
+    ['bank', 'A free checking account'],
+    ['cushion', 'A cushion at home']
+  ];
+  function buildSwap1() {
+    var box = $('swap1-btns'); box.innerHTML = ''; $('swap1-out').innerHTML = '';
+    $('swap1-p').textContent = band === 'ms'
+      ? 'Rewind the month. Give Devon one thing Maya already has and see what changes. Try more than one.'
+      : 'Rewind month 1. Give Devon one condition Maya already has and see how much of the gap it explains. Try more than one, then ask who has the power to make each swap happen.';
+    SW1.forEach(function (x) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn opt'; b.textContent = x[1]; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        state.swaps[x[0]] = !state.swaps[x[0]];
+        b.setAttribute('aria-pressed', state.swaps[x[0]] ? 'true' : 'false');
+        showSwap1(); recompute();
+      });
+      box.appendChild(b);
+    });
+  }
+  function showSwap1() {
+    var out = $('swap1-out'), lines = [], add = 0;
+    var dT = C.devon.transport - C.maya.transport, dF = C.devon.fees - C.maya.fees;
+    if (state.swaps.transit) { add += dT; lines.push('<b>A bus stop near home.</b> Devon pays ' + money(C.maya.transport) + ' a month to get to work instead of ' + money(C.devon.transport) + '. That leaves ' + money(dT) + ' more each month.'); }
+    if (state.swaps.bank) { add += dF; lines.push('<b>A free checking account.</b> No check-cashing fee, so ' + money(dF) + ' more is left each month.'); }
+    if (state.swaps.cushion) lines.push('<b>A cushion at home.</b> A ' + money(REPAIR) + ' surprise bill costs Devon ' + money(0) + ' in loan fees instead of ' + money(Math.round(REPAIR * RATE)) + '.');
+    if (!lines.length) { out.innerHTML = ''; return; }
+    var left = C.devon.left + add, gap = C.maya.left - left;
+    var msg = 'Devon’s month would end with ' + money(left) + ', and the gap to Maya’s month would be ' + money(gap) + ' instead of ' + money(gapAmt) + '.';
+    if (gap === 0) msg += ' Two swaps closed the whole monthly gap, and neither was something Devon did.';
+    msg += ' Notice who could make each swap happen: a bus system, a bank, or a household with savings.';
+    var talk = band === 'ms'
+      ? 'Talk it over: which swap would help the most students in a town like this?'
+      : 'Talk it over: which swap could a town or a bank change for many students at once, and which can a student only work around?';
+    out.innerHTML = '<ul>' + lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul><p>' + msg + '</p><p class="muted small">' + talk + '</p>';
+  }
 
   /* ---------- levels 3 to 5: data ---------- */
   function nameOf(k) { return k === 'maya' ? 'Maya' : 'Devon'; }
@@ -1760,14 +1883,11 @@ a.btn.primary { color: var(--on-brand); }
           lines.push('No aid form, so no grant. He pays the full price.');
         }
       }
-      h += resCard(nameOf(k), lines, [
-        ['Cost after help', money(r.net)],
-        ['Travel and supplies', money(r.extra)],
-        ['Pay change while training', money(r.payDelta)],
-        ['Ahead of today’s pay after', beText(r)],
-        ['Ahead after 3 years', money(r.d3)],
-        ['Ahead after 10 years', money(r.d10)]
-      ]);
+      var rowsA = [['Cost after help', money(r.net)], ['Travel and supplies', money(r.extra)]];
+      if (band === 'hs') rowsA.push(['Pay change while training', money(r.payDelta)]);
+      rowsA.push(['Ahead of today’s pay after', beText(r)]);
+      if (band === 'hs') rowsA.push(['Ahead after 3 years', money(r.d3)], ['Ahead after 10 years', money(r.d10)]);
+      h += resCard(nameOf(k), lines, rowsA);
     });
     h += '</div>';
     var d1 = run3(p, 'devon', false).net - run3(p, 'devon', true).net;
@@ -1777,13 +1897,20 @@ a.btn.primary { color: var(--on-brand); }
         ? 'Filing the aid form cut Devon’s price by ' + money(d1) + '. The grant only exists if someone files for it.'
         : 'Skipping the aid form cost Devon ' + money(d1) + ' on this path. The grant only exists if someone files for it.');
     h += '<div class="callout">' + msg + '</div>';
-    h += '<h3>All three paths side by side</h3><div class="tablewrap"><table class="cmp"><thead><tr><th>Path</th><th class="num">Maya, ahead after</th><th class="num">Maya, 10 years</th><th class="num">Devon, ahead after</th><th class="num">Devon, 10 years</th></tr></thead><tbody>';
+    var ms3 = band === 'ms';
+    h += '<h3>All three paths side by side</h3><div class="tablewrap"><table class="cmp"><thead><tr><th>Path</th>' + (ms3
+      ? '<th class="num">Maya, cost after help</th><th class="num">Maya, ahead after</th><th class="num">Devon, cost after help</th><th class="num">Devon, ahead after</th>'
+      : '<th class="num">Maya, ahead after</th><th class="num">Maya, 10 years</th><th class="num">Devon, ahead after</th><th class="num">Devon, 10 years</th>') + '</tr></thead><tbody>';
     Object.keys(P3).forEach(function (key) {
       var q = P3[key], a = run3(q, 'maya', filed), b = run3(q, 'devon', filed);
-      h += '<tr' + (key === sel.path ? ' class="hl"' : '') + '><td>' + q.name + '</td><td class="num">' + beText(a) + '</td><td class="num">' + money(a.d10) + '</td><td class="num">' + beText(b) + '</td><td class="num">' + money(b.d10) + '</td></tr>';
+      h += '<tr' + (key === sel.path ? ' class="hl"' : '') + '><td>' + q.name + '</td>' + (ms3
+        ? '<td class="num">' + money(a.net) + '</td><td class="num">' + beText(a) + '</td><td class="num">' + money(b.net) + '</td><td class="num">' + beText(b) + '</td>'
+        : '<td class="num">' + beText(a) + '</td><td class="num">' + money(a.d10) + '</td><td class="num">' + beText(b) + '</td><td class="num">' + money(b.d10) + '</td>') + '</tr>';
     });
     h += '</tbody></table></div>';
-    h += '<p class="mini">Illustrative numbers, before taxes. Pay stays flat after training, hours go back to 30 a week, and each program is finished. Real raises, taxes, job markets and dropping out would change every figure. “Ahead” means total pay minus costs, compared with staying at $14 an hour.</p>';
+    h += ms3
+      ? '<p class="mini">Illustrative numbers, before taxes. “Ahead” means total pay minus costs, compared with staying at $14 an hour. Real raises, job markets and dropping out would change every figure.</p>'
+      : '<p class="mini">Illustrative numbers, before taxes. Pay stays flat after training, hours go back to 30 a week, and each program is finished. Real raises, taxes, job markets and dropping out would change every figure. “Ahead” means total pay minus costs, compared with staying at $14 an hour.</p>';
     return h;
   }
 
@@ -1863,8 +1990,10 @@ a.btn.primary { color: var(--on-brand); }
   var LIVE5 = { alone: 'on their own', shared: 'with roommates', family: 'with family' };
   function pmt(L, r, n) { var i = r / 12; return L * i / (1 - Math.pow(1 + i, -n)); }
   function bal(L, r, n, k) { var i = r / 12, p = pmt(L, r, n); return L * Math.pow(1 + i, k) - p * (Math.pow(1 + i, k) - 1) / i; }
-  function run5(k, live, credit) {
-    var t = T5[k], save = TAKE5 - t.living - t.rent[live], saved = save * 60 + t.gift, need = Math.round(t.price * 0.08);
+  function run5(k, live, credit, ov) {
+    var t = T5[k], key;
+    if (ov) { t = {}; for (key in T5[k]) t[key] = T5[k][key]; for (key in ov) t[key] = ov[key]; }
+    var save = TAKE5 - t.living - t.rent[live], saved = save * 60 + t.gift, need = Math.round(t.price * 0.08);
     var o = { rent: t.rent[live], save: save, saved: saved, need: need, can: saved >= need, price: t.price, gift: t.gift };
     if (o.can) {
       var L = t.price * 0.95, r = RATE5[credit];
@@ -1873,17 +2002,38 @@ a.btn.primary { color: var(--on-brand); }
     }
     return o;
   }
+  var SW5 = {
+    g: { ov: { g: 0.04 }, what: 'homes in his neighborhood gained value as fast as Maya’s (4% a year, not 2%)' },
+    gift: { ov: { gift: 10000 }, what: 'a $10,000 family gift toward a first home, like Maya’s' },
+    ride: { ov: { living: 1350 }, what: 'a shorter commute that saves $100 a month' }
+  };
+  function swap5(sel) {
+    var sw = SW5[sel.swap], credit = sel.credit || 'secured', ms = band === 'ms';
+    var a = run5('devon', sel.live, credit), b = run5('devon', sel.live, credit, sw.ov);
+    function desc(o) {
+      if (!o.can) return 'is short by ' + money(o.need - o.saved) + ' at year 5, so not buying yet';
+      return 'buys at year 5, and the home is worth ' + money(o.value) + ' at year 10' + (ms ? ' (a gain of ' + money(o.value - o.price) + ')' : ', leaving ' + money(o.equity) + ' in equity');
+    }
+    return '<div class="swap"><h3>Rewind: give Devon one thing</h3><p>With ' + sw.what + ':</p>' +
+      '<ul><li>Without it, Devon ' + desc(a) + '.</li><li>With it, Devon ' + desc(b) + '.</li></ul>' +
+      '<p>None of these is something Devon did or failed to do. A lender, a city, an employer or a family would have to make it happen.</p></div>';
+  }
   function render5(sel) {
-    var h = '<div class="pair">', out = {};
+    var ms = band === 'ms', credit = sel.credit || 'secured', h = '<div class="pair">', out = {};
     ['maya', 'devon'].forEach(function (k) {
-      var o = run5(k, sel.live, sel.credit), lines = [];
+      var o = run5(k, sel.live, credit), lines = [];
       out[k] = o;
       lines.push('Rent: ' + money(o.rent) + ' a month, living ' + LIVE5[sel.live] + '.');
       if (o.gift) lines.push('Family gives ' + money(o.gift) + ' toward a first home.');
       var rows = [['Saved each month', money(o.save)], ['Saved by year 5', money(o.saved)], ['Needed to buy', money(o.need)]];
       if (o.can) {
-        lines.push('Buys a ' + money(o.price) + ' home at year 5 with a ' + (RATE5[sel.credit] * 100).toFixed(1) + '% loan.');
-        rows.push(['Monthly loan payment', money(o.pmt)], ['Home value at year 10', money(o.value)], ['Still owed at year 10', money(o.bal)], ['Equity at year 10', money(o.equity)]);
+        if (ms) {
+          lines.push('Buys a ' + money(o.price) + ' home at year 5.');
+          rows.push(['Home value at year 10', money(o.value)], ['Gain in value', money(o.value - o.price)]);
+        } else {
+          lines.push('Buys a ' + money(o.price) + ' home at year 5 with a ' + (RATE5[credit] * 100).toFixed(1) + '% loan.');
+          rows.push(['Monthly loan payment', money(o.pmt)], ['Home value at year 10', money(o.value)], ['Still owed at year 10', money(o.bal)], ['Equity at year 10', money(o.equity)]);
+        }
       } else {
         lines.push('Short by ' + money(o.need - o.saved) + ', so not buying yet. Many cities and states offer down payment help, and a community lender can say what is available nearby.');
       }
@@ -1893,11 +2043,13 @@ a.btn.primary { color: var(--on-brand); }
     var msg;
     if (out.maya.can && out.devon.can) {
       msg = 'Same job, same effort. Maya’s home gained ' + money(out.maya.gain) + ' in value over five years and Devon’s gained ' + money(out.devon.gain) + '. Prices grew at different speeds for reasons neither of them controlled, including decades of unequal lending and investment.';
-      if (sel.credit !== 'secured') {
-        var dm = run5('maya', sel.live, 'secured').pmt, dd = run5('devon', sel.live, 'secured').pmt;
-        msg += ' This credit habit also added ' + money(out.maya.pmt - dm) + ' a month to Maya’s payment and ' + money(out.devon.pmt - dd) + ' to Devon’s, compared with a secured card paid in full.';
-      } else {
-        msg += ' A secured card paid in full each month earned the lowest rate here, 6.5%.';
+      if (!ms) {
+        if (sel.credit !== 'secured') {
+          var dm = run5('maya', sel.live, 'secured').pmt, dd = run5('devon', sel.live, 'secured').pmt;
+          msg += ' This credit habit also added ' + money(out.maya.pmt - dm) + ' a month to Maya’s payment and ' + money(out.devon.pmt - dd) + ' to Devon’s, compared with a secured card paid in full.';
+        } else {
+          msg += ' A secured card paid in full each month earned the lowest rate here, 6.5%.';
+        }
       }
     } else if (!out.maya.can && !out.devon.can) {
       msg = 'Neither can buy yet. On their own at full rent, almost nothing is left to save. Sharing a place or staying with family for a few years changes what is possible.';
@@ -1905,7 +2057,10 @@ a.btn.primary { color: var(--on-brand); }
       msg = 'One of them can buy and the other cannot yet. Look at the starting points: Maya had a family gift for the down payment and Devon did not.';
     }
     h += '<div class="callout">' + msg + '</div>';
-    h += '<p class="mini">Illustrative numbers. Take-home pay about $2,300 a month for years 1 to 5. Buying costs 8% of the price in cash (5% down plus closing costs), and the loan is a 30-year fixed rate. Home values grow 4% a year in Maya’s neighborhood and 2% in Devon’s in this sample only. Real prices, rates and growth vary and can fall. Related on the timeline: the 1968 Fair Housing Act and the 1994 CDFI Fund.</p>';
+    h += ms
+      ? '<p class="mini">Illustrative numbers. Take-home pay about $2,300 a month for years 1 to 5. Buying costs 8% of the price in cash. Home values grow 4% a year in Maya’s neighborhood and 2% in Devon’s in this sample only. Real prices vary and can fall. Related on the timeline: the 1968 Fair Housing Act.</p>'
+      : '<p class="mini">Illustrative numbers. Take-home pay about $2,300 a month for years 1 to 5. Buying costs 8% of the price in cash (5% down plus closing costs), and the loan is a 30-year fixed rate. Home values grow 4% a year in Maya’s neighborhood and 2% in Devon’s in this sample only. Real prices, rates and growth vary and can fall. Related on the timeline: the 1968 Fair Housing Act and the 1994 CDFI Fund.</p>';
+    if (sel.swap) h += swap5(sel);
     return h;
   }
 
@@ -2001,7 +2156,9 @@ a.btn.primary { color: var(--on-brand); }
         { id: 'live', label: 'Where they live', prompt: 'Years 1 to 5. Where do they live while they save? Take-home pay is about $2,300 a month for both.',
           opts: [['alone', 'On their own'], ['shared', 'With roommates'], ['family', 'With family']] },
         { id: 'credit', label: 'Credit habit', when: function (s) { return !!s.live; }, prompt: 'How do they build a credit history over those years?',
-          opts: [['secured', 'A secured card, paid in full each month'], ['none', 'No credit card, pay with cash'], ['store', 'A store card, carrying a balance']] }
+          opts: [['secured', 'A secured card, paid in full each month'], ['none', 'No credit card, pay with cash'], ['store', 'A store card, carrying a balance']] },
+        { id: 'swap', label: 'Rewind', when: function (s) { return !!(s.live && s.credit); }, prompt: 'Rewind. Give Devon one thing Maya has and see what it was worth. Pick one.',
+          opts: [['g', 'Price growth like Maya’s neighborhood'], ['gift', 'A $10,000 family gift'], ['ride', 'A shorter commute']] }
       ],
       ready: function (s) { return !!(s.live && s.credit); },
       render: render5,
@@ -2030,13 +2187,40 @@ a.btn.primary { color: var(--on-brand); }
       nextBtn: 'See my results'
     }
   };
-  MAXXP = 135;
-  [3, 4, 5].forEach(function (n) {
-    var c = LCFG[n];
-    MAXXP += c.decisions.length * 10 + c.quizzes.length * 15 + c.sort.length * 10;
-  });
-  $('xpmax').textContent = MAXXP;
-  $('meter').setAttribute('aria-valuemax', MAXXP);
+  /* ---------- middle school overrides ---------- */
+  function withPrompt(d, p) { var c = {}, k; for (k in d) c[k] = d[k]; c.prompt = p; return c; }
+  var LMS = {
+    3: {
+      intro: 'Maya and Devon are 18 now and still at the grocery store, working 30 hours a week at $14 an hour. Both want to reach $20 an hour. They looked at three paths. For each one, the sample shows what it costs, how long it takes, and when they come out ahead of staying put.',
+      decisions: [LCFG[3].decisions[0], withPrompt(LCFG[3].decisions[1], 'Before they start, do they fill out the FAFSA? It is the federal form that asks for grant money that does not have to be paid back.')],
+      quizzes: [LCFG[3].quizzes[0], { id: 'plan', badge: 'Pathway Planner', q: 'Look at the side-by-side table. Which path costs the most to start?',
+        opts: [['The degree', true], ['Working up at the store', false], ['The certificate', false]],
+        ok: 'Right. The degree costs the most up front. That does not make it a bad choice. Ask any program how many students finish and what graduates earn.' }]
+    },
+    4: {
+      decisions: [LCFG[4].decisions[0]],
+      ready: function (s) { return !!(s.doors && s.doors.length); },
+      sort: LCFG[4].sort.filter(function (x, i) { return i !== 3; }),
+      moves: [LCFG[4].moves[0], ['Run a benefits check', 'With a counselor or an official screening tool, check what a household may qualify for.'], LCFG[4].moves[2], LCFG[4].moves[3]],
+      next: 'Next up, Level 5: Build Wealth. Simulation: “From First Lease to First Deed.” Follow two characters through renting and buying a first home.'
+    },
+    5: {
+      intro: 'Maya and Devon are 21 and want a place of their own. For five years they save. Then, if they can, they buy a home. The sample jumps ahead to year 10 to show what owning looks like for each of them.',
+      decisions: [LCFG[5].decisions[0], { id: 'swap', label: 'Rewind', when: function (s) { return !!s.live; }, prompt: 'Rewind. Give Devon one thing Maya has and see what it was worth. Pick one.', opts: LCFG[5].decisions[2].opts }],
+      ready: function (s) { return !!s.live; },
+      quizzes: [
+        { id: 'own', badge: 'Asset Builder', q: 'How can owning a home build wealth, even though it has costs?',
+          opts: [['Part of each payment pays down what you owe, so you own more of the home over time. Owning also costs money for repairs, and prices can fall', true], ['Owning is always cheaper than renting', false], ['Rent turns into ownership if you pay on time', false]],
+          ok: 'Right. What a home is worth minus what is still owed is called equity. Owning can build it, and it comes with repairs, taxes and the chance that prices fall.' },
+        { id: 'where', badge: 'Opportunity Mapper', q: 'Maya’s home gained about $45,000 in value and Devon’s about $16,000, with similar effort. Which explanation fits best?',
+          opts: [['Maya simply worked harder', false], ['Devon should have bought a bigger house', false], ['Neighborhoods get different amounts of investment, jobs and lending, so the same effort can pay off differently depending on where a home is', true]],
+          ok: 'Right. In this sample, where a home sits is circumstance, not effort.' }
+      ],
+      sort: [LCFG[5].sort[0], LCFG[5].sort[1], LCFG[5].sort[2],
+        { t: 'Asking a credit union or community lender what help exists for first-time buyers.', a: 'choice', why: 'Asking is a move anyone can make, and it can open doors nobody advertises.' }],
+      moves: [LCFG[5].moves[0], LCFG[5].moves[1], ['Ask about down payment help', 'Ask a grown-up you trust or a credit union what first-time buyer help exists nearby.'], ['Ask about a youth account', 'Ask a credit union what a youth account needs and whether a parent or guardian has to co-sign.']]
+    }
+  };
 
   /* ---------- levels 3 to 5: engine ---------- */
   function matchesFor(cfg, L) {
@@ -2045,7 +2229,7 @@ a.btn.primary { color: var(--on-brand); }
     return n;
   }
   function buildLevel(n) {
-    var cfg = LCFG[n], root = $('s' + n), h = '';
+    var cfg = CFG(n), root = $('s' + n), h = '';
     h += '<div class="stage-title"><h3>' + cfg.title + '</h3><span class="mono">Level ' + n + ' of 5</span></div><p>' + cfg.intro + '</p>';
     h += '<div class="pair">' + cfg.chars.map(function (c) {
       return '<div class="char"><h3>' + c.name + '</h3><dl>' + c.conds.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl></div>';
@@ -2146,7 +2330,7 @@ a.btn.primary { color: var(--on-brand); }
     refreshLevel(n, true);
   }
   function refreshLevel(n, quiet) {
-    var cfg = LCFG[n], sel = state.lv[n].sel;
+    var cfg = CFG(n), sel = state.lv[n].sel;
     cfg.decisions.forEach(function (d) {
       $('d' + n + '-' + d.id + '-box').hidden = d.when ? !d.when(sel) : false;
       var g = $('d' + n + '-' + d.id);
@@ -2168,17 +2352,33 @@ a.btn.primary { color: var(--on-brand); }
   function resetLevels() { [3, 4, 5].forEach(function (n) { $('s' + n).hidden = true; buildLevel(n); }); }
   function showFinal() {
     var r = recompute(), nb = Object.keys(r.earned).length;
-    $('final').innerHTML = '<h3>All five levels complete.</h3>' +
+    $('final').innerHTML = '<h3>All five levels complete.</h3><p class="muted small">' + (band === 'ms' ? 'Middle school path' : 'High school path') + '</p>' +
       '<p>You earned <b>' + r.xp + ' of ' + MAXXP + '</b> points and <b>' + nb + ' of ' + BADGES.length + '</b> in-app awards. Points came from decisions, answers and sorting. No point was ever given for how much money a character ended with.</p>' +
       '<p><b>Five awards happen outside the app,</b> with a community partner: Account Opener, Fee Checker, Program Visit, Benefits Check and Founder Interview. A teacher or partner confirms each one, and the app records no names.</p>' +
       '<div class="btns"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#kit">See the teacher kit</a><button class="btn" id="again2" type="button">Start over with different choices</button></div>';
-    $('again2').addEventListener('click', resetAll);
+    $('again2').addEventListener('click', function () { resetAll(); });
     reveal($('final'));
   }
   $('to-l3').addEventListener('click', function () { reveal($('s3')); refreshLevel(3); });
   resetLevels();
 
-  buildSort(); buildRate(); recompute();
+  buildSort(); buildRate(); buildSwap1(); setMax(); recompute();
+
+  var BANDNOTE = {
+    ms: 'Middle school path: plain words and whole-dollar math, with no yearly-rate, raise-cliff or loan tables. Switching restarts the path.',
+    hs: 'High school path: adds yearly rates, ten-year totals, the raise cliff, loan payments and home equity. Switching restarts the path.'
+  };
+  function setBand(b) {
+    if (b === band) return;
+    band = b; items = (b === 'ms') ? ITEMS_MS : ITEMS_HS;
+    $('band-ms').setAttribute('aria-pressed', b === 'ms' ? 'true' : 'false');
+    $('band-hs').setAttribute('aria-pressed', b === 'hs' ? 'true' : 'false');
+    $('band-note').textContent = BANDNOTE[b];
+    setMax(); resetAll(true); showTrack(b);
+  }
+  $('band-ms').addEventListener('click', function () { setBand('ms'); });
+  $('band-hs').addEventListener('click', function () { setBand('hs'); });
+  $('band-note').textContent = BANDNOTE.hs;
 
   /* ---------- tracks ---------- */
   var tracks = {
