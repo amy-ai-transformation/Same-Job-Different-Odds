@@ -536,6 +536,50 @@ button.jbar:hover { border-color: var(--focus); }
 .tile b { font-family: var(--font-display); font-size: 1.6rem; }
 :root[data-theme="contrast"] .jbar, :root[data-theme="contrast"] .tile, :root[data-theme="contrast"] .cur-card, :root[data-theme="contrast"] .gloss > div { border-color: currentColor; }
 :root[data-theme="contrast"] .jbar .jt { outline: 1px solid currentColor; }
+
+/* sandbox */
+.sb { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 820px) { .sb { grid-template-columns: minmax(0, 1fr); } }
+.sb-ctl { display: grid; gap: 14px; }
+.sb-ctl label { display: grid; gap: 6px; font-weight: 600; }
+.sb-ctl input { width: 100%; min-height: 44px; accent-color: var(--brand); }
+.sb-ctl fieldset { border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px 14px; margin: 0; background: var(--surface); }
+.sb-ctl legend { font-weight: 700; padding: 0 6px; }
+.sb-out { display: grid; gap: 14px; position: sticky; top: 80px; }
+@media (max-width: 820px) { .sb-out { position: static; } }
+/* family sheet */
+.famsheet { border: 2px solid var(--line); border-radius: 16px; background: var(--surface); padding: 20px 22px; display: grid; gap: 10px; max-width: 80ch; }
+.famsheet h3 { margin: 8px 0 0; }
+.famsheet p, .famsheet ol { margin: 0; }
+.famsheet ol { padding-left: 1.3rem; display: grid; gap: 6px; }
+/* print-only worksheets */
+.print-only { display: none; }
+.ws-opts { list-style: none; padding: 0; margin: 4px 0 8px; display: grid; gap: 4px; }
+.ws-lines { height: 5.5em; border-bottom: 1px solid #888; background: repeating-linear-gradient(transparent, transparent 1.8em, #bbb 1.8em, #bbb calc(1.8em + 1px)); margin-bottom: 8px; }
+.ws-lines.short { height: 3.6em; }
+table.ws-sort { min-width: 0; font-size: 0.9rem; }
+@media print {
+  html, html[data-theme] { --bg: #FFFFFF !important; --surface: #FFFFFF !important; --ink: #000000 !important; --muted: #333333 !important; --line: #999999 !important; --line-strong: #666666 !important; --brand: #000000 !important; --choice-bg: #FFFFFF !important; --circ-bg: #FFFFFF !important; --choice-ink: #000000 !important; --circ-ink: #000000 !important; }
+  body { background: #FFFFFF !important; color: #000000; font-size: 11pt; }
+  .appbar, .tabbar, .foot, .skip, .banner, .no-print, .hero-art { display: none !important; }
+  .tablewrap { overflow: visible !important; border: 0; }
+  table { min-width: 0 !important; }
+  a { color: #000000; }
+  details > summary { list-style: none; font-weight: 700; }
+  body.print-packet [data-screen]:not(#teach), body.print-family [data-screen]:not(#teach) { display: none !important; }
+  body.print-packet #teach, body.print-family #teach { display: block !important; }
+  body.print-packet #teach > section:not(#curriculum):not(#kit):not(#worksheets) { display: none !important; }
+  body.print-packet #worksheets { display: block !important; break-before: page; }
+  body.print-family #teach > section:not(#family) { display: none !important; }
+  body.print-family .famsheet { border: 0; padding: 0; }
+  .famsheet h3 { margin-top: 10pt; }
+  .ws { break-before: page; }
+  .ws h3 { margin-top: 0; }
+  .cur-card, .gloss > div, tr { break-inside: avoid; }
+  .kit, .kitblock, .famsheet, .cur-grid { display: block !important; }
+  .kitblock { margin-bottom: 18pt; }
+  body.print-family #family .head p { display: none; }
+}
 </style>
 </head>
 <body>
@@ -743,6 +787,31 @@ button.jbar:hover { border-color: var(--focus); }
       <div class="final" id="final" hidden aria-live="polite"></div>
     </div>
   </section>
+  <section id="sandbox" aria-labelledby="sb-h">
+    <div class="head">
+      <h2 id="sb-h">Budget sandbox</h2>
+      <p>Try a month on your own. Pick a wage, hours, a place to live and a way to get around, and see what is left. <b>Every dollar amount here is invented and illustrative.</b> Real prices depend on where you live. Nothing is scored, saved or sent anywhere.</p>
+    </div>
+    <div class="sb">
+      <div class="sb-ctl">
+        <label>Hourly wage <b id="sb-wage-l"></b><input type="range" id="sb-wage" min="10" max="30" step="0.5" value="16"></label>
+        <label>Hours a week <b id="sb-hrs-l"></b><input type="range" id="sb-hrs" min="10" max="40" step="5" value="30"></label>
+        <fieldset><legend>Where you live</legend><div class="btns" data-sb="home"></div></fieldset>
+        <fieldset><legend>Getting around</legend><div class="btns" data-sb="move"></div></fieldset>
+        <fieldset><legend>Food</legend><div class="btns" data-sb="food"></div></fieldset>
+        <fieldset><legend>Phone and internet</legend><div class="btns" data-sb="phone"></div></fieldset>
+        <fieldset><legend>Savings</legend><div class="btns" data-sb="save"></div></fieldset>
+        <fieldset><legend>Food help program</legend><div class="btns" data-sb="help"></div><p class="mini">An invented program that gives $200 a month for food when monthly pay before taxes is under $2,000, and stops completely above that. Real programs have their own rules, and many phase out more gradually.</p></fieldset>
+      </div>
+      <div class="sb-out">
+        <div class="tiles" id="sb-tiles" aria-live="polite"></div>
+        <div class="jobbars" id="sb-bars"></div>
+        <div class="dash-read" id="sb-note" aria-live="polite"></div>
+        <p class="mini">Illustrative sandbox. Pay before taxes is wage × hours × 52 weeks ÷ 12 months. Take-home pay subtracts Social Security and Medicare (7.65%) only. It leaves out income tax and tax credits to keep it simple.</p>
+      </div>
+    </div>
+  </section>
+
   </div>
 
   <div class="screen wrap" id="learn" data-screen role="region" aria-label="Learn" hidden>
@@ -1314,8 +1383,43 @@ button.jbar:hover { border-color: var(--focus); }
   <header class="banner teach">
     <p class="eyebrow">Teach</p>
     <h1 tabindex="-1">For teachers and partners</h1>
-    <p>Draft materials for a classroom or community pilot: a curriculum guide, session plan, level guides, a check for understanding, standards map, design principles and an 18-week pilot plan. They are drafts for review, not finished curriculum.</p>
+    <p>Draft materials for a classroom or community pilot: print and offline options, a curriculum guide, session plan, level guides, a check for understanding, standards map, design principles and an 18-week pilot plan. They are drafts for review, not finished curriculum.</p>
   </header>
+
+  <section id="print" class="no-print" aria-labelledby="print-h">
+    <div class="head">
+      <h2 id="print-h">Print and offline</h2>
+      <p>For classrooms with few devices or spotty Wi-Fi. Printing opens your browser’s print window, where you can also save as a PDF.</p>
+    </div>
+    <div class="how">
+      <div class="howcard">
+        <h3>Teacher packet</h3>
+        <p>The curriculum guide, the teacher and partner kit with answer keys, and a student worksheet for each level, with its own answer key. Worksheets go with a level played on one shared screen.</p>
+        <div class="btns" role="group" aria-label="Worksheet grade band">
+          <button class="btn" type="button" data-wsband="ms" aria-pressed="false">Worksheets for grades 6 to 8</button>
+          <button class="btn" type="button" data-wsband="hs" aria-pressed="true">Worksheets for grades 9 to 12</button>
+        </div>
+        <div class="btns"><button class="btn primary" type="button" id="print-packet">Print the teacher packet</button></div>
+      </div>
+      <div class="howcard">
+        <h3>Family conversation guide</h3>
+        <p>A take-home sheet that explains the unit to families, with questions to talk about at home. It never asks a family to share its own money details.</p>
+        <div class="btns"><a class="btn" href="#family">Read it</a><button class="btn primary" type="button" id="print-family">Print the family guide</button></div>
+      </div>
+      <div class="howcard">
+        <h3>Use it offline</h3>
+        <p>The whole app is one file that loads nothing from other sites, so a saved copy works with no internet.</p>
+        <div class="btns"><a class="btn primary" id="offline-dl" href="index.html" download="same-job-different-odds.html">Download for offline use</a></div>
+        <ol class="small">
+          <li>On the Chromebook, press the button above. The file saves to <b>Downloads</b>.</li>
+          <li>Later, with or without Wi-Fi, open the <b>Files</b> app, go to Downloads and open the file. It opens in Chrome.</li>
+          <li>Or press Ctrl + S on any screen and choose “Webpage, Complete.”</li>
+          <li>Download it again when the app is updated, because a saved copy does not update itself.</li>
+        </ol>
+        <p class="mini">Some school-managed Chromebooks block downloads or opening saved files. If so, ask your school’s IT team. The saved copy, like the online one, collects nothing.</p>
+      </div>
+    </div>
+  </section>
 
   <section id="curriculum" aria-labelledby="cur-h">
     <div class="head">
@@ -1751,6 +1855,34 @@ button.jbar:hover { border-color: var(--focus); }
       </ul>
     </div>
   </section>
+  <section id="family" aria-labelledby="fam-h">
+    <div class="head">
+      <h2 id="fam-h">Family conversation guide</h2>
+      <p>A take-home sheet for families. Teachers can print it from the <a href="#print">Print and offline</a> panel. It is a draft for teachers and families to review.</p>
+    </div>
+    <div class="famsheet">
+      <h3>What your student is learning</h3>
+      <p>In <b>Same Job, Different Odds</b>, students follow two made-up teenagers, Maya and Devon, who have the same job and the same pay but different starting points, like how far the bus stop is or whether family can help with a surprise bill. Students see how the same choices can play out differently, and they practice moves anyone can make: asking what a loan really costs, comparing training paths, finding help nearby and building savings. They also learn some of the history of public programs and how to weigh evidence. Every dollar amount in the app is invented.</p>
+      <h3>Our promise about privacy</h3>
+      <p>The app never asks students about their family’s money, and it collects nothing: no names, no accounts, no tracking. These questions do not ask about your family’s money either. You choose what to share.</p>
+      <h3>Questions to talk about together</h3>
+      <ol>
+        <li>Maya and Devon earned the same pay but kept different amounts. What do you think made the difference?</li>
+        <li>What is a money skill you wish someone had taught you at this age?</li>
+        <li>If a loan offer said “$15 for every $100,” what questions would you ask before saying yes?</li>
+        <li>What are some jobs around here that people train for without a four-year degree? Who could we ask about them?</li>
+        <li>Where could someone in our community go for help with food, school costs or job training?</li>
+        <li>What is one thing in our town that makes it easier, or harder, for young people to get ahead?</li>
+      </ol>
+      <h3>Words your student is learning</h3>
+      <p><b>Take-home pay:</b> pay after taxes come out. <b>APR:</b> the yearly cost of borrowing, as a percent. <b>Emergency savings:</b> money set aside for a surprise bill. <b>Apprenticeship:</b> a paid job where you learn a trade. <b>Grant:</b> school money that usually does not have to be repaid. <b>Benefits cliff:</b> when a raise means losing more help than the raise adds. <b>Equity:</b> what a home is worth minus what is still owed.</p>
+      <h3>Try it together</h3>
+      <p>Ask your student to show you a level or the budget sandbox on a phone, tablet or computer. There is nothing to sign up for.</p>
+    </div>
+  </section>
+
+  <section id="worksheets" class="print-only" aria-hidden="true"></section>
+
   </div>
 
   <div class="screen wrap" id="about" data-screen role="region" aria-label="About and privacy" hidden>
@@ -3085,6 +3217,74 @@ button.jbar:hover { border-color: var(--focus); }
     });
   })();
 
+  /* ---------- printable worksheets, teacher packet and family guide ---------- */
+  function wsEsc(t) { return String(t).replace(/<[^>]+>/g, ''); }
+  function buildWorksheets(b) {
+    var old = band; band = b;
+    var its = b === 'ms' ? ITEMS_MS : ITEMS_HS, gl = b === 'ms' ? 'grades 6 to 8' : 'grades 9 to 12', key = [];
+    function box(opts) { return '<ul class="ws-opts">' + opts.map(function (o) { return '<li>☐ ' + wsEsc(o) + '</li>'; }).join('') + '</ul>'; }
+    function sortTable(list) {
+      return '<table class="ws-sort"><thead><tr><th>What happened</th><th>Choice</th><th>Circumstance</th><th>Both</th></tr></thead><tbody>' +
+        list.map(function (x) { return '<tr><td>' + wsEsc(x.t) + '</td><td>☐</td><td>☐</td><td>☐</td></tr>'; }).join('') + '</tbody></table>';
+    }
+    function reflect(n) {
+      var R = REFLECT[n];
+      return '<h4>Reflect</h4><p>' + R.q + ' Circle the strongest reasoning.</p>' + box(R.opts.map(function (o) { return o[0]; })) +
+        '<p>Now write your own answer. Name a choice, a circumstance, one number from the level, and who could change things.</p><div class="ws-lines"></div>';
+    }
+    function keyFor(n, list, quizzes) {
+      var k = '<p><b>Level ' + n + '.</b> Sort: ' + list.map(function (x, i) { return (i + 1) + ' ' + labels[x.a]; }).join(', ') + '.';
+      (quizzes || []).forEach(function (q) { var c = q.opts.filter(function (o) { return o[1]; })[0]; if (c) k += ' ' + wsEsc(q.q) + ' Answer: ' + wsEsc(c[0]) + '.'; });
+      var r = REFLECT[n].opts.filter(function (o) { return o[1]; })[0];
+      return k + ' Strongest reflection: “' + r[0] + '”</p>';
+    }
+    var h = '<h2>Student worksheets, ' + gl + '</h2><p class="mini">Use with the level shown on one shared screen. Every dollar amount is invented and illustrative.</p>';
+    // Level 1
+    h += '<article class="ws"><h3>Level 1: ' + LEVELS[0].name + ' · ' + LEVELS[0].sim + '</h3><p>Name or number: ______________________</p>' +
+      '<p>Maya and Devon both work 15 hours a week at $14 an hour at the same grocery store. Here is their first month.</p><table class="ws-sort"><thead><tr><th>Month 1</th><th>Maya</th><th>Devon</th></tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr><td>' + r.k + '</td><td>' + money(r.m) + '</td><td>' + money(r.d) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p>1. Which rows are different for Maya and Devon? Why?</p><div class="ws-lines"></div>' +
+      '<p>2. Your move: they each save the same share of what is left. Which share would you pick, and why?</p>' + box(shares.map(function (s) { return s[1]; })) + reflect(1) + '</article>';
+    // Level 2
+    var R = RATEQ[b];
+    h += '<article class="ws"><h3>Level 2: ' + LEVELS[1].name + ' · ' + LEVELS[1].sim + '</h3><p>Name or number: ______________________</p>' +
+      '<p>In month 2 the phone screen cracks. The repair costs $140, and both need a working phone for work schedules.</p>' +
+      '<p>1. ' + wsEsc(R.q) + '</p>' + box(R.opts.map(function (o) { return o[0]; })) +
+      '<p>2. Sort what happened in Levels 1 and 2.</p>' + sortTable(its) + reflect(2) + '</article>';
+    key.push('<p><b>Level 2.</b> Quick check: ' + R.opts.filter(function (o) { return o[1]; })[0][0] + '. Sort: ' + its.map(function (x, i) { return (i + 1) + ' ' + labels[x.a]; }).join(', ') + '. Strongest reflection, Level 1: “' + REFLECT[1].opts.filter(function (o) { return o[1]; })[0][0] + '” Level 2: “' + REFLECT[2].opts.filter(function (o) { return o[1]; })[0][0] + '”</p>');
+    [3, 4, 5].forEach(function (n) {
+      var c = CFG(n);
+      h += '<article class="ws"><h3>Level ' + n + ': ' + LEVELS[n - 1].name + ' · ' + LEVELS[n - 1].sim + '</h3><p>Name or number: ______________________</p><p>' + wsEsc(c.intro) + '</p>';
+      var q = 1;
+      c.decisions.forEach(function (d) { h += '<p>' + (q++) + '. ' + wsEsc(d.prompt) + ' What did the class pick, and how did it play out for each of them?</p>' + box(d.opts.map(function (o) { return o[1]; })) + '<div class="ws-lines short"></div>'; });
+      c.quizzes.forEach(function (z) { h += '<p>' + (q++) + '. ' + wsEsc(z.q) + '</p>' + box(z.opts.map(function (o) { return o[0]; })); });
+      h += '<p>' + (q++) + '. Sort what happened.</p>' + sortTable(c.sort) + reflect(n) + '</article>';
+      key.push(keyFor(n, c.sort, c.quizzes));
+    });
+    h += '<article class="ws"><h3>Answer key, ' + gl + '</h3><p><b>Level 1.</b> The rows for getting to work and for cashing the check differ; both are circumstances. Any share is fine if the reason is explained.</p>' + key.join('') + '</article>';
+    band = old;
+    $('worksheets').innerHTML = h;
+  }
+  var wsBand = 'hs';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-wsband]'), function (btn) {
+    btn.addEventListener('click', function () {
+      wsBand = btn.dataset.wsband;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-wsband]'), function (o) { o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
+    });
+  });
+  function doPrint(cls, scope) {
+    var opened = [];
+    Array.prototype.forEach.call(document.querySelectorAll(scope), function (d) { if (!d.open) { d.open = true; opened.push(d); } });
+    document.body.classList.add(cls);
+    function done() { document.body.classList.remove(cls); opened.forEach(function (d) { d.open = false; }); window.removeEventListener('afterprint', done); }
+    window.addEventListener('afterprint', done);
+    window.print();
+    setTimeout(function () { if (document.body.classList.contains(cls) && !window.matchMedia('print').matches) done(); }, 1500);
+  }
+  $('print-packet').addEventListener('click', function () { buildWorksheets(wsBand); doPrint('print-packet', '#curriculum details, #kit details'); });
+  $('print-family').addEventListener('click', function () { doPrint('print-family', '#family details'); });
+  $('offline-dl').setAttribute('href', location.href.split('#')[0]);
+
   /* ---------- sources ---------- */
   $('src-list').innerHTML = Object.keys(SRC).map(function (k) {
     return '<li><a href="' + SRC[k][1] + '" target="_blank" rel="noopener">' + SRC[k][0] + '</a></li>';
@@ -3092,6 +3292,60 @@ button.jbar:hover { border-color: var(--focus); }
 })();
 </script>
 
+<script>
+/* Budget sandbox: every amount is illustrative. Nothing is scored, stored or sent. */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function usd(n) { var r = Math.round(n); return (r < 0 ? '−' : '') + '$' + Math.abs(r).toLocaleString('en-US'); }
+  var OPT = {
+    home: [['family', 'Live with family, chip in $200', 200], ['share', 'Share an apartment, $650', 650], ['studio', 'Studio on your own, $1,100', 1100]],
+    move: [['walk', 'Walk or bike, $0', 0], ['bus', 'Bus pass, $60', 60], ['car', 'Used car with insurance and gas, $450', 450]],
+    food: [['cook', 'Cook most meals, $300', 300], ['mix', 'Some cooking, some eating out, $400', 400], ['out', 'Eat out often, $600', 600]],
+    phone: [['pre', 'Prepaid phone, $30', 30], ['both', 'Phone plan and home internet, $110', 110]],
+    save: [['0', 'Save nothing', 0], ['5', 'Save 5%', 0.05], ['10', 'Save 10%', 0.10]],
+    help: [['no', 'Not signed up', 0], ['yes', 'Signed up', 1]]
+  };
+  var sel = { home: 'share', move: 'bus', food: 'mix', phone: 'pre', save: '5', help: 'no' };
+  function pick(k) { return OPT[k].filter(function (o) { return o[0] === sel[k]; })[0]; }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sb]'), function (g) {
+    var k = g.dataset.sb;
+    g.setAttribute('role', 'group');
+    OPT[k].forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn opt'; b.textContent = o[1];
+      b.addEventListener('click', function () { sel[k] = o[0]; draw(); });
+      b.dataset.v = o[0]; g.appendChild(b);
+    });
+  });
+  function draw() {
+    var wage = +$('sb-wage').value, hrs = +$('sb-hrs').value;
+    $('sb-wage-l').textContent = '$' + wage.toFixed(2); $('sb-hrs-l').textContent = hrs;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sb]'), function (g) {
+      Array.prototype.forEach.call(g.children, function (b) { b.setAttribute('aria-pressed', b.dataset.v === sel[g.dataset.sb] ? 'true' : 'false'); });
+    });
+    var gross = wage * hrs * 52 / 12, take = gross * (1 - 0.0765);
+    var eligible = gross < 2000, help = sel.help === 'yes' && eligible ? 200 : 0;
+    var savePct = pick('save')[2];
+    var lines = [['Where you live', pick('home')[2]], ['Getting around', pick('move')[2]], ['Food', Math.max(0, pick('food')[2] - help)], ['Phone and internet', pick('phone')[2]], ['Savings', take * savePct]];
+    var spend = lines.reduce(function (a, l) { return a + l[1]; }, 0), left = take - spend;
+    $('sb-tiles').innerHTML = '<div class="tile"><span>Pay before taxes</span><b>' + usd(gross) + '</b></div><div class="tile"><span>Take-home pay</span><b>' + usd(take) + '</b></div>' +
+      '<div class="tile"><span>' + (left < 0 ? 'Short by' : 'Left over') + '</span><b>' + usd(Math.abs(left)) + '</b></div>';
+    var max = Math.max(take, 1);
+    $('sb-bars').innerHTML = lines.map(function (l) {
+      return '<div class="jbar static"><span class="jl">' + l[0] + (l[0] === 'Food' && help ? '<small>after $200 food help</small>' : '') + '</span><span class="jt"><span class="jf" style="width:' + Math.min(100, l[1] / max * 100).toFixed(1) + '%"></span></span><span class="jv">' + usd(l[1]) + '</span></div>';
+    }).join('');
+    var n = [];
+    if (left < 0) n.push('<b>This month does not add up.</b> Which line could you change? Which ones depend on where you live, like rent or how far the bus runs?');
+    else n.push('<b>This month adds up, with ' + usd(left) + ' to spare.</b> What would happen if a surprise bill came? Try adding savings.');
+    if (sel.help === 'yes' && !eligible) n.push('Pay before taxes is over the program’s $2,000 cutoff, so the food help stopped. Try lowering hours by 5 and see whether the month gets better or worse. That is a benefits cliff.');
+    if (sel.help === 'yes' && eligible) n.push('Food help adds $200 while pay before taxes stays under $2,000. Try raising the wage and watch what happens past the cutoff.');
+    n.push('<span class="muted small">Every amount here is invented for practice. A real budget needs real local prices.</span>');
+    $('sb-note').innerHTML = n.map(function (x) { return '<p>' + x + '</p>'; }).join('');
+  }
+  $('sb-wage').addEventListener('input', draw); $('sb-hrs').addEventListener('input', draw);
+  draw();
+})();
+</script>
 <script>
 /* App shell: screens, navigation and display settings. Nothing here is stored or sent anywhere. */
 (function () {
