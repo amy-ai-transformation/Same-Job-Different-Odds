@@ -103,6 +103,8 @@ h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
 p { margin: 0; }
 .lede { font-size: 1.15rem; max-width: 62ch; color: var(--ink); }
 .muted { color: var(--muted); }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 8px; }
 .small { font-size: 0.875rem; }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .eyebrow { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
@@ -477,6 +479,9 @@ a.btn.primary { color: var(--on-brand); }
 .bandnote { flex-basis: 100%; margin: 0; }
 .swap { border: 1px solid var(--line-strong); border-radius: 10px; padding: 16px; margin: 18px 0; background: var(--surface); }
 .swap h3 { margin-top: 0; }
+.reflect { border: 2px solid var(--brand); border-radius: 14px; padding: 16px; margin: 18px 0; background: var(--surface); display: grid; gap: 10px; }
+.reflect h3, .reflect p { margin: 0; }
+.reflect .yourturn ul { margin: 6px 0 0; padding-left: 1.2rem; }
 .swap ul { margin: 10px 0; padding-left: 1.2rem; display: grid; gap: 6px; }
 
 /* curriculum guide */
@@ -534,6 +539,7 @@ button.jbar:hover { border-color: var(--focus); }
 </style>
 </head>
 <body>
+<a class="skip" href="#app" id="skip">Skip to main content</a>
 <header class="appbar">
   <div class="appbar-in">
     <a class="brand" href="#home" aria-label="Same Job, Different Odds, home">
@@ -569,7 +575,7 @@ button.jbar:hover { border-color: var(--focus); }
 
 <main id="app">
 
-  <div class="screen wrap" id="home" data-screen aria-label="Home">
+  <div class="screen wrap" id="home" data-screen role="region" aria-label="Home">
   <section class="hero" aria-labelledby="top">
     <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span></div>
     <p class="eyebrow">Concept for a school or nonprofit pilot. Working title.</p>
@@ -646,7 +652,7 @@ button.jbar:hover { border-color: var(--focus); }
   </section>
   </div>
 
-  <div class="screen wrap" id="play" data-screen aria-label="Play" hidden>
+  <div class="screen wrap" id="play" data-screen role="region" aria-label="Play" hidden>
   <header class="banner play">
     <p class="eyebrow">Play</p>
     <h1 tabindex="-1">Five levels. Two players. Same job.</h1>
@@ -671,9 +677,9 @@ button.jbar:hover { border-color: var(--focus); }
       <div class="hud" id="hud" aria-live="polite">
         <div class="hud-top">
           <div><span class="eyebrow">Your path</span><br><b id="hud-title">Level 1 of 5: Earn and Keep</b></div>
-          <div class="mono"><span id="xp">0</span> / <span id="xpmax">455</span> points</div>
+          <div class="mono"><span id="xp">0</span> / <span id="xpmax">505</span> points</div>
         </div>
-        <div class="meter" id="meter" role="progressbar" aria-label="Points earned" aria-valuemin="0" aria-valuemax="455" aria-valuenow="0"><div class="meter-fill" id="xpfill"></div></div>
+        <div class="meter" id="meter" role="progressbar" aria-label="Points earned" aria-valuemin="0" aria-valuemax="505" aria-valuenow="0"><div class="meter-fill" id="xpfill"></div></div>
         <ul class="lv" id="hud-levels"></ul>
         <div class="badges" id="badges"></div>
       </div>
@@ -689,6 +695,7 @@ button.jbar:hover { border-color: var(--focus); }
           <div class="btns" id="share-btns" role="group" aria-label="Share of leftover money to save"></div>
           <p class="muted small" id="share-out" aria-live="polite"></p>
         </div>
+        <div class="reflect" id="rf1" hidden></div>
       </div>
 
       <div class="stage" id="s1" hidden>
@@ -714,6 +721,7 @@ button.jbar:hover { border-color: var(--focus); }
         </div>
         <div id="after" hidden class="stage">
           <div class="callout neutral" id="levelup"></div>
+          <div class="reflect" id="rf2"></div>
           <div class="swap" id="swap1">
             <h3>Rewind: swap one thing</h3>
             <p id="swap1-p"></p>
@@ -737,7 +745,7 @@ button.jbar:hover { border-color: var(--focus); }
   </section>
   </div>
 
-  <div class="screen wrap" id="learn" data-screen aria-label="Learn" hidden>
+  <div class="screen wrap" id="learn" data-screen role="region" aria-label="Learn" hidden>
   <header class="banner learn">
     <p class="eyebrow">Learn</p>
     <h1 tabindex="-1">How we got here</h1>
@@ -819,10 +827,10 @@ button.jbar:hover { border-color: var(--focus); }
 </div>
 
 <div class="ex-tabs" role="tablist" aria-label="Explore activities">
-  <button class="ex-tab" role="tab" id="ex-tab-stories" aria-controls="ex-p-stories" aria-selected="true">Life stories</button>
-  <button class="ex-tab" role="tab" id="ex-tab-time" aria-controls="ex-p-time" aria-selected="false" tabindex="-1">Timeline</button>
-  <button class="ex-tab" role="tab" id="ex-tab-quiz" aria-controls="ex-p-quiz" aria-selected="false" tabindex="-1">Quizzes</button>
-  <button class="ex-tab" role="tab" id="ex-tab-vid" aria-controls="ex-p-vid" aria-selected="false" tabindex="-1">Videos</button>
+  <button class="ex-tab" type="button" role="tab" id="ex-tab-stories" aria-controls="ex-p-stories" aria-selected="true">Life stories</button>
+  <button class="ex-tab" type="button" role="tab" id="ex-tab-time" aria-controls="ex-p-time" aria-selected="false" tabindex="-1">Timeline</button>
+  <button class="ex-tab" type="button" role="tab" id="ex-tab-quiz" aria-controls="ex-p-quiz" aria-selected="false" tabindex="-1">Quizzes</button>
+  <button class="ex-tab" type="button" role="tab" id="ex-tab-vid" aria-controls="ex-p-vid" aria-selected="false" tabindex="-1">Videos</button>
 </div>
 
 <div id="ex-p-stories" role="tabpanel" aria-labelledby="ex-tab-stories" tabindex="0">
@@ -1166,19 +1174,20 @@ button.jbar:hover { border-color: var(--focus); }
 
   /* ---------- Videos (plain links, verified December 2026) ---------- */
   var VIDEOS = [
-    { t: 'Black Blizzards', s: 'The Dust Bowl, a film by Ken Burns · PBS', len: '2 min 42 s', u: 'https://www.pbs.org/video/dust-bowl-dust-bowl-black-blizzards/', watch: 'What a historian says about how often the dust storms came.', talk: 'The Dust Bowl was weather plus farming choices. Which parts could people control?', g: 'Grades 6 to 12' },
-    { t: 'The Great Migration: From Mississippi to Chicago', s: 'American Experience · PBS', len: '1 min 15 s', u: 'https://www.pbs.org/video/american-experience-great-migration-mississippi-chicago/', watch: 'What families found in Chicago, and what was still segregated.', talk: 'What would make you move far from home? What would you leave behind?', g: 'Grades 6 to 12' },
-    { t: 'The Triangle Shirtwaist Strike', s: 'American Experience · PBS', len: '1 min 30 s', u: 'https://www.pbs.org/video/american-experience-triangle-shirtwaist-strike/', watch: 'How the factory owners treated striking workers in 1909, two years before the fire.', talk: 'How might the 1909 strike connect to the 1911 fire on the timeline?', g: 'Grades 6 to 12' },
-    { t: 'The Fire of a Movement', s: 'The Future of America’s Past · VPM / PBS', len: '27 min', u: 'https://www.pbs.org/video/the-fire-of-a-movement-wwhbxf/', watch: 'The safety reforms that followed the 1911 fire. Heads up: it describes the deaths of 146 workers.', talk: 'Which safety rule at your school or a job you know might trace back to a disaster?', g: 'Grades 8 to 12' },
-    { t: 'They Didn’t Treat Us As A Man', s: 'American Experience · PBS SoCal', len: 'Short clip', u: 'https://www.pbssocal.org/shows/american-experience/clip/american-experience-they-didnt-treat-us-man', watch: 'Why the Memphis sanitation workers’ call for fair treatment drew Dr. King to Memphis.', talk: 'Why do you think the strikers chose the words “I Am a Man”?', g: 'Grades 7 to 12' },
-    { t: 'How the Delano Grape Strike of 1965 Began', s: 'Facing History & Ourselves, from the film Delano Manongs', len: '9 min 53 s', u: 'https://www.facinghistory.org/resource-library/how-delano-grape-strike-1965-began', watch: 'Larry Itliong and Filipino farm workers, who started the strike that César Chávez’s group then joined.', talk: 'History often remembers one leader. Who else made this strike happen?', g: 'Grades 8 to 12' },
-    { t: 'Social Policy', s: 'Crash Course Government and Politics #49 · PBS', len: '8 min 23 s', u: 'https://www.pbs.org/video/social-policy-crash-course-government-and-politics-49-xva6gy', watch: 'The three goals of U.S. social policy: protecting people from risk, promoting equal opportunity and helping the poor.', talk: 'Pick one event from the timeline. Which of the three goals was it trying to meet?', g: 'Grades 9 to 12' }
+    { t: 'Black Blizzards', s: 'The Dust Bowl, a film by Ken Burns · PBS', len: '2 min 42 s', u: 'https://www.pbs.org/video/dust-bowl-dust-bowl-black-blizzards/', cc: 'The publisher’s page says this video has closed captions. Turn them on with the CC button in the player.', watch: 'What a historian says about how often the dust storms came.', talk: 'The Dust Bowl was weather plus farming choices. Which parts could people control?', g: 'Grades 6 to 12' },
+    { t: 'The Great Migration: From Mississippi to Chicago', s: 'American Experience · PBS', len: '1 min 15 s', u: 'https://www.pbs.org/video/american-experience-great-migration-mississippi-chicago/', cc: 'The publisher’s page says this video has closed captions. Turn them on with the CC button in the player.', watch: 'What families found in Chicago, and what was still segregated.', talk: 'What would make you move far from home? What would you leave behind?', g: 'Grades 6 to 12' },
+    { t: 'The Triangle Shirtwaist Strike', s: 'American Experience · PBS', len: '1 min 30 s', u: 'https://www.pbs.org/video/american-experience-triangle-shirtwaist-strike/', cc: 'The publisher’s page says this video has closed captions. Turn them on with the CC button in the player.', watch: 'How the factory owners treated striking workers in 1909, two years before the fire.', talk: 'How might the 1909 strike connect to the 1911 fire on the timeline?', g: 'Grades 6 to 12' },
+    { t: 'The Fire of a Movement', s: 'The Future of America’s Past · VPM / PBS', len: '27 min', u: 'https://www.pbs.org/video/the-fire-of-a-movement-wwhbxf/', cc: 'The publisher’s page says this video has closed captions. Turn them on with the CC button in the player.', watch: 'The safety reforms that followed the 1911 fire. Heads up: it describes the deaths of 146 workers.', talk: 'Which safety rule at your school or a job you know might trace back to a disaster?', g: 'Grades 8 to 12' },
+    { t: 'They Didn’t Treat Us As A Man', s: 'American Experience · PBS SoCal', len: 'Short clip', u: 'https://www.pbssocal.org/shows/american-experience/clip/american-experience-they-didnt-treat-us-man', cc: 'Captions were not confirmed on this page. Check the player before class, or pick another video for students who need captions.', watch: 'Why the Memphis sanitation workers’ call for fair treatment drew Dr. King to Memphis.', talk: 'Why do you think the strikers chose the words “I Am a Man”?', g: 'Grades 7 to 12' },
+    { t: 'How the Delano Grape Strike of 1965 Began', s: 'Facing History & Ourselves, from the film Delano Manongs', len: '9 min 53 s', u: 'https://www.facinghistory.org/resource-library/how-delano-grape-strike-1965-began', cc: 'The publisher’s page shows the spoken words as text below the video.', watch: 'Larry Itliong and Filipino farm workers, who started the strike that César Chávez’s group then joined.', talk: 'History often remembers one leader. Who else made this strike happen?', g: 'Grades 8 to 12' },
+    { t: 'Social Policy', s: 'Crash Course Government and Politics #49 · PBS', len: '8 min 23 s', u: 'https://www.pbs.org/video/social-policy-crash-course-government-and-politics-49-xva6gy', cc: 'The publisher’s page says this video has closed captions and has a transcript section.', tr: 'https://www.pbs.org/video/social-policy-crash-course-government-and-politics-49-xva6gy/#transcript', watch: 'The three goals of U.S. social policy: protecting people from risk, promoting equal opportunity and helping the poor.', talk: 'Pick one event from the timeline. Which of the three goals was it trying to meet?', g: 'Grades 9 to 12' }
   ];
   $('ex-vids').innerHTML = VIDEOS.map(function (v) {
     return '<article class="ex-card"><div class="ex-row"><span class="ex-pill">' + esc(v.len) + '</span><span class="ex-pill ex-warm">' + esc(v.g) + '</span></div>' +
       '<h3>' + esc(v.t) + '</h3><p class="ex-src">' + esc(v.s) + '</p>' +
       '<div><div class="ex-lab">Watch for</div><p>' + esc(v.watch) + '</p></div>' +
       '<div><div class="ex-lab">Talk about it</div><p>' + esc(v.talk) + '</p></div>' +
+      '<div><div class="ex-lab">Captions and transcript</div><p>' + esc(v.cc) + (v.tr ? ' <a href="' + esc(v.tr) + '" target="_blank" rel="noopener noreferrer">Open the transcript<span class="ex-sr"> (opens in a new tab)</span></a>' : '') + '</p></div>' +
       '<p><a class="ex-btn ex-main" style="display:inline-block;text-decoration:none" href="' + esc(v.u) + '" target="_blank" rel="noopener noreferrer">Watch on the publisher’s site<span class="ex-sr"> (opens in a new tab)</span></a></p></article>';
   }).join('');
 
@@ -1301,7 +1310,7 @@ button.jbar:hover { border-color: var(--focus); }
   </section>
   </div>
 
-  <div class="screen wrap" id="teach" data-screen aria-label="Teach" hidden>
+  <div class="screen wrap" id="teach" data-screen role="region" aria-label="Teach" hidden>
   <header class="banner teach">
     <p class="eyebrow">Teach</p>
     <h1 tabindex="-1">For teachers and partners</h1>
@@ -1744,7 +1753,7 @@ button.jbar:hover { border-color: var(--focus); }
   </section>
   </div>
 
-  <div class="screen wrap" id="about" data-screen aria-label="About and privacy" hidden>
+  <div class="screen wrap" id="about" data-screen role="region" aria-label="About and privacy" hidden>
   <header class="banner about">
     <p class="eyebrow">About and privacy</p>
     <h1 tabindex="-1">Safe for students by design</h1>
@@ -1797,6 +1806,36 @@ button.jbar:hover { border-color: var(--focus); }
       </div>
     </div>
     <p class="updated">Last updated December 10, 2026. This statement is written in plain language and has not been reviewed by a lawyer or a school privacy officer.</p>
+  </section>
+
+  <section id="accessibility" aria-labelledby="a11y-h">
+    <div class="head">
+      <h2 id="a11y-h">Accessibility</h2>
+      <p>The app aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. It has not had a professional accessibility audit, so treat this as a list of what was built and checked, not a certification.</p>
+    </div>
+    <div class="how">
+      <div class="howcard">
+        <h3>What is built in</h3>
+        <ul>
+          <li>Everything works with a keyboard alone. Tab moves between controls, Enter or Space presses them, and arrow keys move between tabs. A “Skip to main content” link appears on the first Tab.</li>
+          <li>Buttons, groups, tabs and live updates are labeled for screen readers. Results and points are announced when they change.</li>
+          <li>Every chart has a text readout and a table view.</li>
+          <li>Light, dark and high-contrast modes, plus larger text, in the Display menu. The page also follows the device’s reduced-motion setting.</li>
+          <li>Each video lists whether the publisher offers captions or a transcript. Only the publisher’s own captions and transcripts are linked.</li>
+          <li>Touch targets are at least 44 pixels, and the layout works on a narrow phone screen without sideways scrolling.</li>
+        </ul>
+      </div>
+      <div class="howcard">
+        <h3>How it was checked, and what is left</h3>
+        <ul>
+          <li>Checked with the axe-core automated rules in light, dark and high-contrast modes on every screen, with no violations found on December 10, 2026. Automated tools catch only part of what matters.</li>
+          <li>All five levels were played to the end in both grade bands using only the keyboard.</li>
+          <li>Not yet done: testing with real screen readers such as NVDA, JAWS, VoiceOver and ChromeOS ChromeVox, and review by students who use them.</li>
+          <li>One video page did not confirm captions. Its card says so.</li>
+          <li>If something does not work for you, tell your teacher. A school can ask the app’s maintainer through GitHub.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="sources" class="src" aria-labelledby="src-h">
@@ -1863,7 +1902,7 @@ button.jbar:hover { border-color: var(--focus); }
   var gapAmt = C.maya.left - C.devon.left;
 
   function freshLv() { return { sel: {}, quiz: {}, answers: {}, checked: false }; }
-  function freshState() { return { share: null, move: null, rate: null, answers: {}, checked: false, swaps: {}, lv: { 3: freshLv(), 4: freshLv(), 5: freshLv() } }; }
+  function freshState() { return { share: null, move: null, rate: null, answers: {}, checked: false, swaps: {}, rf: {}, lv: { 3: freshLv(), 4: freshLv(), 5: freshLv() } }; }
   var state = freshState();
 
   /* ---------- grade band ---------- */
@@ -1876,7 +1915,7 @@ button.jbar:hover { border-color: var(--focus); }
     return c;
   }
   function setMax() {
-    var m = 75 + items.length * 10 + 10;
+    var m = 75 + items.length * 10 + 10 + 50;  /* 50 = five reflections, 10 points each */
     [3, 4, 5].forEach(function (n) { var c = CFG(n); m += c.decisions.length * 10 + c.quizzes.length * 15 + c.sort.length * 10; });
     MAXXP = m;
     $('xpmax').textContent = m;
@@ -1943,6 +1982,7 @@ button.jbar:hover { border-color: var(--focus); }
     if (state.move !== null) xp += 10;
     if (state.rate === 'correct') { xp += 15; earned['Rate Reader'] = true; }
     if (Object.keys(state.swaps).filter(function (k) { return state.swaps[k]; }).length >= 2) xp += 10;
+    [1, 2, 3, 4, 5].forEach(function (n) { if (state.rf[n] === 'correct') xp += 10; });
     if (state.checked) { var m = matches(); xp += m * 10; if (m >= items.length - 1) { xp += 25; earned['System Reader'] = true; } }
     [3, 4, 5].forEach(function (n) {
       var L = state.lv[n], cfg = CFG(n);
@@ -1991,6 +2031,7 @@ button.jbar:hover { border-color: var(--focus); }
     pressed($('move-btns'), -1);
     $('s2').hidden = true; $('after').hidden = true; buildSort();
     recompute();
+    $('rf1').hidden = false;
     if ($('s1').hidden) reveal($('s1'));
   }
 
@@ -2122,13 +2163,67 @@ button.jbar:hover { border-color: var(--focus); }
     reveal($('after'));
   });
   function resetAll(noScroll) {
-    state = freshState(); resetLevels(); buildSwap1();
+    state = freshState(); resetLevels(); buildSwap1(); buildReflect(1); buildReflect(2); $('rf1').hidden = true;
     pressed($('share-btns'), -1); pressed($('move-btns'), -1);
     $('share-out').textContent = ''; $('res').innerHTML = ''; $('verdict').hidden = true; $('to-sort').hidden = true; $('rate').hidden = true;
     $('s1').hidden = true; $('s2').hidden = true; $('after').hidden = true; $('final').hidden = true; buildSort(); buildRate(); recompute();
     if (noScroll !== true) $('s0').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
   $('again').addEventListener('click', function () { resetAll(); });
+
+  /* ---------- reflections: one per level, scored on reasoning only ---------- */
+  var REFLECT = {
+    1: { q: 'Maya and Devon saved the same share but ended up with different dollars. Which reflection shows the strongest reasoning?',
+      opts: [
+        ['Devon should have tried harder to save more.', false, 'This blames Devon without looking at what he had to work with. He saved the same share as Maya.'],
+        ['Saving the same share was their choice. Devon’s longer commute and check-cashing fee were circumstances that left him less to save from.', true, 'Strong reasoning. It separates the choice from the circumstances and explains how they connect.'],
+        ['Maya is just better with money.', false, 'Nothing in the level shows that. Both made the same choice.']
+      ] },
+    2: { q: 'Why did the same phone repair cost Maya and Devon different amounts?',
+      opts: [
+        ['Maya’s family could cover it, so she paid no loan fee. Devon had to borrow and paid a fee. Asking for the yearly rate is a move either of them could make.', true, 'Strong reasoning. It names the circumstance, the cost it caused, and a move a person controls.'],
+        ['Devon picked the wrong move.', false, 'They made the same move. The difference came from what each had to fall back on.'],
+        ['Some people always pay more, so nothing can be done.', false, 'The gap is real, but there are still moves to make and rules that could change.']
+      ] },
+    3: { q: 'What decides whether a training path pays off?',
+      opts: [
+        ['College always pays off more than anything else.', false, 'Not always. In the level, the payoff depended on cost, time and finishing, and shorter paths came out ahead sooner.'],
+        ['The cost after aid, the time and pay given up, whether you finish, and what the job pays. Filling out the aid form is a move anyone can make.', true, 'Strong reasoning. It weighs several factors and names a move a person controls.'],
+        ['Whichever program is cheapest is always best.', false, 'Cost matters, but so do time, aid, finishing and what the job pays.']
+      ] },
+    4: { q: 'Why did it take Devon longer to find help, and what could he do about it?',
+      opts: [
+        ['He did not care enough to look.', false, 'He knocked on the same doors as Maya. Reaching them took him longer.'],
+        ['Help only exists for some people.', false, 'Help existed for both of them. It was harder for Devon to reach.'],
+        ['Help was farther away and harder to reach without internet at home, so time became a cost. He could still ask one specific question of a counselor or mentor.', true, 'Strong reasoning. It treats time as a cost and still names a move he controls.']
+      ] },
+    5: { q: 'Why did Maya’s and Devon’s homes build different amounts of wealth?',
+      opts: [
+        ['Habits matter, and so does where a home is. Neighborhoods got different amounts of investment and lending, which shaped how fast home values grew.', true, 'Strong reasoning. It holds two ideas at once: personal habits and place both matter.'],
+        ['Maya worked harder.', false, 'They made similar efforts. Where each home sat made a large difference.'],
+        ['Owning a home always makes you rich.', false, 'Homes can gain or lose value, and owning has costs like repairs and taxes.']
+      ] }
+  };
+  function buildReflect(n) {
+    var box = $('rf' + n), R = REFLECT[n];
+    if (!box) return;
+    box.innerHTML = '<h3>Reflect</h3><p>' + R.q + '</p><p class="muted small">Pick the answer with the strongest reasoning. It is worth 10 points for reasoning, never for anyone’s balance. Try again if you like.</p>' +
+      '<div class="opts" role="group" aria-label="Reflection answers for level ' + n + '"></div><p class="small" aria-live="polite"></p>' +
+      '<div class="yourturn"><b>Your turn.</b> Write or say your own answer to a partner. Nothing is typed or saved here. Strong reflections usually:<ul><li>name a choice,</li><li>name a circumstance,</li><li>use one number from the level,</li><li>and say who could change things.</li></ul></div>';
+    var g = box.querySelector('.opts'), out = box.querySelector('[aria-live]');
+    R.opts.forEach(function (o, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn opt'; b.textContent = o[0]; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(g.children, function (c, j) { c.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+        if (state.rf[n] !== 'correct') state.rf[n] = o[1] ? 'correct' : 'tried';
+        out.textContent = (o[1] ? 'Yes. ' : 'Not quite. ') + o[2];
+        recompute();
+      });
+      g.appendChild(b);
+    });
+  }
+  buildReflect(1); buildReflect(2);
 
   /* ---------- rewind: swap one thing (Level 1) ---------- */
   var SW1 = [
@@ -2581,9 +2676,10 @@ button.jbar:hover { border-color: var(--focus); }
     h += '<div class="stage" id="so' + n + '" hidden><div class="stage-title"><h3>Sort it out.</h3><span class="mono">Last step</span></div>' +
       '<p>For each statement, decide whether it came from a <b>choice</b>, from <b>circumstance</b>, or from <b>both</b>. Then check your sorting.</p>' +
       '<div class="sort" id="sort' + n + '"></div><div class="btns"><button class="btn primary" id="check' + n + '" type="button" disabled>Check my sorting</button></div>' +
-      '<div class="stage" id="after' + n + '" hidden><div class="callout neutral" id="up' + n + '"></div><h3>Four moves to try this week</h3><div class="moves" id="moves' + n + '"></div>' +
+      '<div class="stage" id="after' + n + '" hidden><div class="callout neutral" id="up' + n + '"></div><div class="reflect" id="rf' + n + '"></div><h3>Four moves to try this week</h3><div class="moves" id="moves' + n + '"></div>' +
       '<div class="btns"><button class="btn primary" id="next' + n + '" type="button">' + cfg.nextBtn + '</button></div></div></div>';
     root.innerHTML = h;
+    buildReflect(n);
 
     cfg.decisions.forEach(function (d) {
       var g = $('d' + n + '-' + d.id);
@@ -3018,7 +3114,14 @@ button.jbar:hover { border-color: var(--focus); }
     var title = screen.getAttribute('aria-label');
     document.title = (screen.id === 'home' ? '' : title + ' · ') + 'Same Job, Different Odds';
     if (target && target !== screen) {
-      setTimeout(function () { target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, 30);
+      setTimeout(function () {
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        if (!initial) {
+          var f = target.matches('a, button, input, select, textarea, [tabindex]') ? target : (target.querySelector('h2, h3') || target);
+          if (!f.hasAttribute('tabindex') && !f.matches('a, button, input, select, textarea')) f.setAttribute('tabindex', '-1');
+          f.focus({ preventScroll: true });
+        }
+      }, 30);
     } else if (!initial || changed) {
       window.scrollTo(0, 0);
     }
@@ -3028,6 +3131,11 @@ button.jbar:hover { border-color: var(--focus); }
     }
   }
   window.addEventListener('hashchange', function () { show(location.hash); });
+  document.getElementById('skip').addEventListener('click', function (e) {
+    e.preventDefault();
+    var h = current && current.querySelector('h1');
+    if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus(); }
+  });
   show(location.hash, true);
 
   /* display settings: colors and text size, for this visit only */
