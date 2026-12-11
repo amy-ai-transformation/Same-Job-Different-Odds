@@ -40,6 +40,10 @@ It works like a small web app with five screens (Home, Play, Learn, Teach, and A
 
 Edit `index.html` in any text editor, open it in a browser to look, then commit and push.
 
-## Credit and license
+## Credits and ownership
 
-Built by Amy Smith with AI assistance (Claude, by Anthropic). The code is MIT licensed (see `LICENSE`). Sources keep their publishers' terms.
+Built by Amy Smith with AI assistance (Claude, by Anthropic).
+
+No general open-source license is granted for the original project code and original materials. This repository is public for viewing and evaluation. Any reuse beyond the permissions provided by GitHub's Terms of Service or applicable law requires prior written permission.
+
+Third-party software, educational references, data, and other externally sourced materials remain subject to their respective licenses and terms.
