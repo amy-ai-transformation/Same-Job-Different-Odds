@@ -587,6 +587,38 @@ table.ws-sort { min-width: 0; font-size: 0.9rem; }
 .langsw button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .es-banner { max-width: 1040px; margin: 8px auto 0; padding: 6px 12px; border-radius: 10px; font-size: 0.82rem !important; background: var(--circ-bg); color: var(--circ-ink); font-size: 0.92rem; }
 @media print { .langsw, .es-banner { display: none !important; } }
+
+/* Software-learning workspace visual direction preview. Keep the existing learning content and game interactions intact. */
+:root{
+ --bg:#071625;--surface:#10243a;--ink:#edf5fb;--muted:#b5c7d5;
+ --line:#29465e;--line-strong:#3e607a;--brand:#38b9d4;--brand-ink:#8ee8f4;--brand-bg:#12374a;--on-brand:#04131f;
+ --choice:#4ed6c4;--choice-bg:#103b3a;--choice-ink:#b5fff2;
+ --circ:#ffbd69;--circ-bg:#463019;--circ-ink:#ffe0b5;
+ --focus:#ffe27a;--shadow:0 16px 42px #020b14a8;
+ color-scheme:dark;
+}
+body{background:radial-gradient(ellipse at 78% 0%,#16385b 0,transparent 34%),var(--bg);color:var(--ink);padding-top:18px}
+.topbar{background:#081a2b;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:36px;box-shadow:var(--shadow)}
+.topbar strong{color:#f4f8fc;letter-spacing:.01em}
+.topbar nav a{color:#c2d5e3;padding:6px 8px;border-radius:7px}
+.topbar nav a:hover{background:#17344d;color:#fff}
+.wrap{max-width:1120px;gap:54px}
+.hero{background:linear-gradient(125deg,#0b2036,#102d49 65%,#18294b);border:1px solid #315674;border-radius:22px;padding:clamp(22px,4vw,42px);box-shadow:var(--shadow)}
+.hero h1{color:#f6f9fd;letter-spacing:-.035em}
+.hero .lede{color:#d2e1ed}
+.hero li{background:#102f48;border-color:#3b607b;color:#d9f3f7;border-radius:7px}
+section,.panel,.card,.level,.scenario,.result,.tool-card{border-radius:14px}
+h2,h3{color:#f0f6fb}
+a{color:#9ce8f2}
+a:hover{color:#fff}
+button,.button,[role=button]{border-radius:8px}
+button{transition:transform .15s ease,border-color .15s ease,background .15s ease}
+button:hover{border-color:#59cfe0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.display,details.display{background:#10263d;border:1px solid #355570;border-radius:12px}
+input,select,textarea{background:#0c2034;color:#f1f7fb;border-color:#41617b}
+@media(max-width:650px){.topbar{margin-bottom:22px;padding:12px}.hero{border-radius:14px}.wrap{gap:34px}}
+
 </style>
 </head>
 <body>
