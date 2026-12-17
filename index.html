@@ -3537,6 +3537,8 @@ input,select,textarea{background:#0c2034;color:#f1f7fb;border-color:#41617b}
   });
   var big = document.getElementById('bigtext');
   big.addEventListener('change', function () { if (big.checked) root.setAttribute('data-text', 'large'); else root.removeAttribute('data-text'); });
+  var reduceMotion = document.getElementById('reducemotion');
+  reduceMotion.addEventListener('change', function () { if (reduceMotion.checked) root.setAttribute('data-motion', 'reduce'); else root.removeAttribute('data-motion'); });
   var display = document.querySelector('.display');
   document.addEventListener('click', function (e) { if (display.open && !display.contains(e.target)) display.open = false; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && display.open) { display.open = false; display.querySelector('summary').focus(); } });
