@@ -49,11 +49,16 @@ footer{background:var(--navy);color:#fff;padding:24px max(20px,calc((100% - 980p
 .display-panel p{font-size:10px;color:#56636b}
 @media(max-width:650px){.display-settings{margin-left:0}.display-settings[open] .display-panel{left:0;right:auto}}
 
+/* Skip navigation and visible keyboard focus */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:#172d40;color:#fff;padding:10px 14px;border-radius:6px}
+.skip-link:focus{top:10px}
+:focus-visible{outline:3px solid #075bd8;outline-offset:3px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header><a href="./" aria-label="Back to Same Job, Different Odds">← Same Job, Different Odds</a><span>Classroom pilot · Grades 6–12</span><details class="display-settings" id="displaySettings"><summary aria-label="Accessibility and display settings">Accessibility ▾</summary><div class="display-panel"><fieldset><legend>Color display</legend><label><input type="radio" name="displayTheme" value="default" checked> Original design</label><label><input type="radio" name="displayTheme" value="light"> Light</label><label><input type="radio" name="displayTheme" value="dark"> Dark</label><label><input type="radio" name="displayTheme" value="contrast"> High contrast</label></fieldset><fieldset><legend>Text and motion</legend><label><input type="checkbox" id="displayLargeText"> Larger text</label><label><input type="checkbox" id="displayReduceMotion"> Reduce motion</label></fieldset><p>Settings are saved in this browser on this device.</p></div></details></header>
-<main>
+<main id="main-content">
 <section class="intro">
 <p class="eyebrow">A new learning journey</p>
 <h1>My Future,<br>Our Community.</h1>
