@@ -19,10 +19,40 @@ main{max-width:980px;margin:auto;padding:28px 20px 72px}.eyebrow{text-transform:
 footer{background:var(--navy);color:#fff;padding:24px max(20px,calc((100% - 980px)/2));font-size:.9rem}footer a{color:white}
 @media(max-width:650px){.steps,.grid{grid-template-columns:1fr}.panel{padding:18px}header{padding:16px 20px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Accessible display settings: preserve the original classroom design by default. */
+:root[data-display="light"]{color-scheme:light}
+:root[data-display="light"] body{background:#f3efe5;color:#172d40}
+:root[data-display="light"] .panel,:root[data-display="light"] .step,:root[data-display="light"] .choice{background:#fff;color:#172d40}
+:root[data-display="dark"]{color-scheme:dark}
+:root[data-display="dark"] body{background:#142330;color:#f3efe5}
+:root[data-display="dark"] header,:root[data-display="dark"] footer{background:#091724;color:#fff}
+:root[data-display="dark"] .panel,:root[data-display="dark"] .step,:root[data-display="dark"] .choice{background:#1b2f3e;color:#f3efe5;border-color:#526675}
+:root[data-display="dark"] h1,:root[data-display="dark"] h2,:root[data-display="dark"] h3,:root[data-display="dark"] .step b,:root[data-display="dark"] .choice strong{color:#f3efe5}
+:root[data-display="dark"] .note{color:#d1d8d7}
+:root[data-display="contrast"]{color-scheme:dark}
+:root[data-display="contrast"] body,:root[data-display="contrast"] header,:root[data-display="contrast"] footer{background:#000!important;color:#fff!important}
+:root[data-display="contrast"] *{border-color:#fff!important;box-shadow:none!important}
+:root[data-display="contrast"] h1,:root[data-display="contrast"] h2,:root[data-display="contrast"] h3,:root[data-display="contrast"] p,:root[data-display="contrast"] li,:root[data-display="contrast"] a{color:#fff!important}
+:root[data-display="contrast"] button{background:#000!important;color:#ff0!important;border:2px solid #ff0!important}
+:root[data-large-text="true"]{font-size:120%}
+:root[data-large-text="true"] p,:root[data-large-text="true"] li,:root[data-large-text="true"] label,:root[data-large-text="true"] button,:root[data-large-text="true"] .note{font-size:1.12em}
+:root[data-reduce-motion="true"] *, :root[data-reduce-motion="true"] *::before, :root[data-reduce-motion="true"] *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+.display-settings{margin-left:auto;position:relative}
+.display-settings summary{cursor:pointer;list-style:none;border:1px solid #d8d2c5;border-radius:7px;padding:7px 10px;font-size:12px}
+.display-settings summary::-webkit-details-marker{display:none}
+.display-settings[open] .display-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(280px,85vw);padding:14px;background:#fff;color:#172d40;border:1px solid #d8d2c5;border-radius:8px;box-shadow:0 10px 28px #0003}
+.display-panel fieldset{border:0;border-top:1px solid #d8d2c5;padding:8px 0;margin:0}
+.display-panel legend{font-weight:700;font-size:12px;padding-top:6px}
+.display-panel label{display:block;font-size:12px;padding:4px 0}
+.display-panel input{margin-right:6px}
+.display-panel p{font-size:10px;color:#56636b}
+@media(max-width:650px){.display-settings{margin-left:0}.display-settings[open] .display-panel{left:0;right:auto}}
+
 </style>
 </head>
 <body>
-<header><a href="./" aria-label="Back to Same Job, Different Odds">← Same Job, Different Odds</a><span>Classroom pilot · Grades 6–12</span></header>
+<header><a href="./" aria-label="Back to Same Job, Different Odds">← Same Job, Different Odds</a><span>Classroom pilot · Grades 6–12</span><details class="display-settings" id="displaySettings"><summary aria-label="Accessibility and display settings">Accessibility ▾</summary><div class="display-panel"><fieldset><legend>Color display</legend><label><input type="radio" name="displayTheme" value="default" checked> Original design</label><label><input type="radio" name="displayTheme" value="light"> Light</label><label><input type="radio" name="displayTheme" value="dark"> Dark</label><label><input type="radio" name="displayTheme" value="contrast"> High contrast</label></fieldset><fieldset><legend>Text and motion</legend><label><input type="checkbox" id="displayLargeText"> Larger text</label><label><input type="checkbox" id="displayReduceMotion"> Reduce motion</label></fieldset><p>Settings are saved in this browser on this device.</p></div></details></header>
 <main>
 <section class="intro">
 <p class="eyebrow">A new learning journey</p>
@@ -154,5 +184,6 @@ footer{background:var(--navy);color:#fff;padding:24px max(20px,calc((100% - 980p
  }
 })();
 </script>
+<script>(()=>{const root=document.documentElement,key='same-job-community-';const themes=[...document.querySelectorAll('input[name="displayTheme"]')],large=document.getElementById('displayLargeText'),motion=document.getElementById('displayReduceMotion');function get(k){try{return localStorage.getItem(key+k)}catch(e){return null}}function set(k,v){try{localStorage.setItem(key+k,v)}catch(e){}}const theme=get('theme')||'default';root.dataset.display=theme==='default'?'':theme;themes.forEach(i=>i.checked=i.value===theme);large.checked=get('large')==='true';motion.checked=get('motion')==='true';root.dataset.largeText=String(large.checked);root.dataset.reduceMotion=String(motion.checked);themes.forEach(i=>i.addEventListener('change',()=>{if(i.checked){root.dataset.display=i.value==='default'?'':i.value;set('theme',i.value)}}));large.addEventListener('change',()=>{root.dataset.largeText=String(large.checked);set('large',large.checked)});motion.addEventListener('change',()=>{root.dataset.reduceMotion=String(motion.checked);set('motion',motion.checked)});})();</script>
 </body>
 </html>
