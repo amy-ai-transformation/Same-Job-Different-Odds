@@ -18,6 +18,7 @@ Two characters, Maya and Devon, work the same job and make the same choices, but
 **For students**
 
 - Five playable levels covering earning, training and college aid, public supports and mentors, borrowing, and building wealth.
+- A linked **My Future, Our Community** pilot journey: a fictional budget decision, post-high-school pathway comparison, and community challenge investigation. The pilot collects no student information and does not save progress.
 - Two grade bands. Middle school uses plain wording and whole-dollar math. High school adds yearly rates, ten-year totals, the "raise cliff," loan payments and home equity.
 - "Rewind" moments that let a student give Devon one thing Maya has and see what it was worth.
 - Points and badges that reward reasoning and skill, never the ending balance.

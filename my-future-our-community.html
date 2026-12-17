@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172d40">
+<title>My Future, Our Community | Same Job, Different Odds</title>
+<meta name="description" content="A classroom-ready pilot journey exploring money choices, pathways after high school, and community problem-solving.">
+<style>
+:root{--navy:#172d40;--paper:#f3efe5;--green:#47766f;--amber:#d59a48;--terra:#b95f50;--white:#fff;--ink:#20313d;--muted:#56636b;--line:#d8d2c5;--focus:#075bd8;font-family:system-ui,-apple-system,Segoe UI, sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0;line-height:1.6}a{color:inherit}button,select{font:inherit}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header{background:var(--navy);color:white;padding:18px max(20px,calc((100% - 980px)/2));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}header a{text-decoration:none}
+main{max-width:980px;margin:auto;padding:28px 20px 72px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;color:var(--green)}h1,h2,h3{line-height:1.15;color:var(--navy)}h1{font-family:Georgia,serif;font-size:clamp(2.5rem,7vw,4.8rem);max-width:800px;margin:.25em 0}h2{font-family:Georgia,serif;font-size:clamp(1.8rem,4vw,2.6rem)}.lede{font-size:1.2rem;max-width:70ch}.intro{padding:30px 0 24px;border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}.step{background:white;border-top:4px solid var(--green);padding:16px;border-radius:8px}.step b{display:block;color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,4vw,30px);margin:24px 0;box-shadow:0 8px 26px #172d4010}.panel[hidden]{display:none}.panel h2{margin-top:0}.kicker{font-weight:700;color:var(--green);font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.choice{display:block;border:1px solid var(--line);border-radius:9px;padding:14px;background:#fff;text-align:left;cursor:pointer;width:100%;color:var(--ink)}.choice:hover,.choice[aria-pressed=true]{border:2px solid var(--green);padding:13px;background:#f1f7f4}.choice strong{display:block;color:var(--navy);margin-bottom:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:7px;padding:11px 18px;background:var(--navy);color:white;cursor:pointer;font-weight:700}.btn.secondary{background:white;color:var(--navy);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.feedback{background:#edf4f0;border-left:4px solid var(--green);padding:14px;margin-top:16px;border-radius:4px}.note{font-size:.93rem;color:var(--muted)}.meter{height:8px;background:#e7e2d8;border-radius:9px;overflow:hidden}.meter span{display:block;height:100%;background:var(--green);width:0;transition:width .2s}
+footer{background:var(--navy);color:#fff;padding:24px max(20px,calc((100% - 980px)/2));font-size:.9rem}footer a{color:white}
+@media(max-width:650px){.steps,.grid{grid-template-columns:1fr}.panel{padding:18px}header{padding:16px 20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a href="./" aria-label="Back to Same Job, Different Odds">← Same Job, Different Odds</a><span>Classroom pilot · Grades 6–12</span></header>
+<main>
+<section class="intro">
+<p class="eyebrow">A new learning journey</p>
+<h1>My Future,<br>Our Community.</h1>
+<p class="lede">Build skills. Explore possible paths after high school. Work with others to understand a community challenge. Your choices matter—and so do the resources, barriers, and systems around you.</p>
+<p class="note">This is a fictional learning simulation, not a test of your life or your family's circumstances. You never need to enter personal or financial information.</p>
+<div class="steps" aria-label="Three parts of the journey">
+<div class="step"><b>01 · Build my skills</b>Practice a money decision and respond to a surprise.</div>
+<div class="step"><b>02 · Find my path</b>Compare different routes after high school.</div>
+<div class="step"><b>03 · Strengthen my community</b>Investigate a challenge and consider who a solution reaches.</div>
+</div>
+</section>
+
+<section class="panel" id="money">
+<p class="kicker">Mission 1 · Money &amp; Future Lab</p><h2>A paycheck, a plan, and a surprise</h2>
+<p>In this fictional scenario, Jordan receives <strong>$900</strong> after taxes for the month. These amounts are invented for practice. There is no single perfect budget.</p>
+<div class="grid" role="group" aria-label="Choose a first budget priority">
+<button class="choice" data-money="save"><strong>Put $120 into savings</strong>Build a cushion for an unexpected cost.</button>
+<button class="choice" data-money="goal"><strong>Put $120 toward a goal</strong>Save for a course, transit pass, or needed item.</button>
+<button class="choice" data-money="needs"><strong>Keep more cash for this month</strong>Cover current needs when the budget is tight.</button>
+</div>
+<div id="money-feedback" class="feedback" aria-live="polite" hidden></div>
+<div class="actions"><button class="btn" id="surprise" disabled>Introduce a surprise expense</button></div>
+<div id="surprise-feedback" class="feedback" aria-live="polite" hidden></div>
+<p class="note">Learning point: saving can help, but a person cannot save money that is already needed for essentials. Unexpected costs and available support affect what choices are possible.</p>
+</section>
+
+<section class="panel" id="pathway">
+<p class="kicker">Mission 2 · Next Steps Studio</p><h2>There is more than one way forward</h2>
+<p>Choose two pathways to compare. The details below are prompts for research—not promises about cost, admission, pay, or employment. Programs and requirements vary.</p>
+<div class="grid" id="path-choices" role="group" aria-label="Choose a pathway">
+<button class="choice" data-path="community"><strong>Community or two-year college</strong>Explore transfer options, certificates, and support services.</button>
+<button class="choice" data-path="apprentice"><strong>Registered apprenticeship or skilled trade</strong>Investigate paid learning, entry requirements, and local openings.</button>
+<button class="choice" data-path="certificate"><strong>Industry certificate or workforce training</strong>Check recognition, total cost, outcomes, and employer demand.</button>
+<button class="choice" data-path="work"><strong>Employment with on-the-job learning</strong>Ask about training, advancement, scheduling, and benefits.</button>
+<button class="choice" data-path="fouryear"><strong>Four-year college</strong>Compare net price, financial aid, program fit, and transfer credits.</button>
+<button class="choice" data-path="entrepreneur"><strong>Entrepreneurship or creative work</strong>Consider startup costs, income uncertainty, customers, and support.</button>
+</div>
+<div id="path-feedback" class="feedback" aria-live="polite" hidden></div>
+<p class="note">Before choosing a real program, verify current information with the school, training provider, employer, or official public source. Ask about fees, materials, financial aid, credential recognition, and refund policies.</p>
+</section>
+
+<section class="panel" id="community">
+<p class="kicker">Mission 3 · Community Challenge Hub</p><h2>Understand the challenge before designing a fix</h2>
+<p>A fictional neighborhood library notices that many residents cannot attend its free digital-skills workshops. What should the team investigate first?</p>
+<div class="grid" role="group" aria-label="Choose an investigation step">
+<button class="choice" data-community="listen"><strong>Listen to different residents</strong>Ask about schedules, access needs, language, transport, and what would make a workshop useful.</button>
+<button class="choice" data-community="data"><strong>Check what information exists</strong>Review attendance patterns and identify what the numbers cannot tell you.</button>
+<button class="choice" data-community="design"><strong>Immediately announce a new workshop</strong>Choose a time and assume it will work for everyone.</button>
+<button class="choice" data-community="partners"><strong>Talk with possible partners</strong>Ask the library, schools, transit groups, and community organizations what they know.</button>
+</div>
+<div id="community-feedback" class="feedback" aria-live="polite" hidden></div>
+<div class="actions"><button class="btn" id="reflect" disabled>Complete my reflection</button></div>
+<div id="reflection" class="feedback" hidden>
+<strong>Pause and reflect</strong>
+<ul><li>Who might benefit from the idea?</li><li>Who could still be left out, and why?</li><li>What resources, partners, or policy changes might be needed?</li><li>What evidence would help determine whether access improved?</li></ul>
+<p>A modeled idea is not a proven impact. Real outcomes require community input, implementation, and careful measurement.</p>
+</div>
+</section>
+
+<section class="panel" id="passport">
+<p class="kicker">Your learning passport</p><h2>Skills practiced—not a score of your life</h2>
+<div class="meter" aria-label="Missions explored"><span id="progress"></span></div>
+<p id="progress-label" aria-live="polite">0 of 3 missions explored</p>
+<ul id="passport-list"><li>Money Navigator — practice a budget trade-off</li><li>Future Explorer — compare pathways</li><li>Community Listener — investigate different perspectives</li></ul>
+<p class="note">These are optional in-game acknowledgements, not accredited credentials. No account is created and progress is not saved when you leave or reload this page.</p>
+</section>
+
+<section class="panel">
+<h2>Designed with care</h2>
+<ul>
+<li>All people, amounts, and scenarios in this pilot are fictional.</li>
+<li>No accounts, student names, family details, or personal financial information are requested.</li>
+<li>No public student feed, direct messaging, or external submission is included.</li>
+<li>Helping others is encouraged but never required to complete the learning journey.</li>
+<li>Educators should review age-appropriateness, accessibility, and local curriculum alignment before classroom use.</li>
+</ul>
+<p class="note">Concept pilot by Amy Smith. The experience is for discussion and evaluation; it has not yet been validated through student or educator testing.</p>
+</section>
+</main>
+<footer><a href="./">Return to Same Job, Different Odds</a> · © 2026 Amy Smith. Original project materials are not offered under a general open-source license. External sources, when added, will retain their own terms.</footer>
+<script>
+(function(){
+ const done=new Set(),selectedPaths=[];
+ const moneyText={
+ save:"Jordan chose a cushion. That may help with a surprise, but it also means less cash is available for another current need or goal.",
+ goal:"Jordan chose a future goal. A goal can be motivating, but it may need to change if an essential expense comes up.",
+ needs:"Jordan kept more cash available now. That can be a reasonable response when current essentials are not fully covered."
+ };
+ document.querySelectorAll("[data-money]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-money]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  const box=document.getElementById("money-feedback");box.hidden=false;box.textContent=moneyText[b.dataset.money];
+  document.getElementById("surprise").disabled=false;done.add("money");update();
+ }));
+ document.getElementById("surprise").addEventListener("click",()=>{
+  const box=document.getElementById("surprise-feedback");box.hidden=false;
+  box.textContent="A required transit repair costs $85. Revisit the plan: what could be adjusted without skipping essentials? Could a trusted support or lower-cost option help? There may not be enough money to cover every goal this month.";
+ });
+ const pathNotes={
+ community:"Investigate tuition and fees, transfer agreements, advising, transport, schedule flexibility, and available aid. Ask the college for its current net-price information.",
+ apprentice:"Check the official apprenticeship sponsor, eligibility, paid-work structure, related instruction, tools or travel costs, and whether openings are currently available.",
+ certificate:"Confirm that employers recognize the credential. Compare total cost, completion requirements, financial aid, placement claims, and refund terms.",
+ work:"Ask about paid training, supervision, predictable scheduling, benefits, advancement criteria, and whether skills are portable to other employers.",
+ fouryear:"Compare net price after grants, not just published tuition. Check program outcomes, aid renewal rules, housing and transport costs, and transfer-credit policies.",
+ entrepreneur:"Explore customer needs, startup expenses, licensing, cash-flow risk, insurance, and access to mentors. Income is uncertain and losses are possible."
+ };
+ document.querySelectorAll("[data-path]").forEach(b=>b.addEventListener("click",()=>{
+  const k=b.dataset.path;if(selectedPaths.includes(k)){selectedPaths.splice(selectedPaths.indexOf(k),1);b.setAttribute("aria-pressed","false")}else if(selectedPaths.length<2){selectedPaths.push(k);b.setAttribute("aria-pressed","true")}
+  const box=document.getElementById("path-feedback");box.hidden=false;
+  box.innerHTML=selectedPaths.length?selectedPaths.map(k=>"<p><strong>"+({community:"Community or two-year college",apprentice:"Apprenticeship or skilled trade",certificate:"Industry certificate",work:"Employment with on-the-job learning",fouryear:"Four-year college",entrepreneur:"Entrepreneurship or creative work"}[k])+"</strong><br>"+pathNotes[k]+"</p>").join(""):"Choose up to two pathways to compare.";
+  if(selectedPaths.length===2){done.add("path");update()}
+ }));
+ const communityNotes={
+ listen:"Strong starting point: listening helps reveal barriers that attendance data alone may miss. Include people with different schedules, languages, disabilities, and access to transportation or devices.",
+ data:"Useful evidence can show patterns, but it cannot explain every reason behind them. Protect privacy, avoid identifying individuals, and pair data with community knowledge.",
+ design:"A quick announcement may miss the real barriers. First learn what residents need and test whether the proposed time, location, format, and technology are accessible.",
+ partners:"Partners may know about existing services, transportation options, trusted communication channels, and resources. Coordinate rather than duplicate work."
+ };
+ document.querySelectorAll("[data-community]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-community]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  const box=document.getElementById("community-feedback");box.hidden=false;box.textContent=communityNotes[b.dataset.community];
+  document.getElementById("reflect").disabled=false;done.add("community");update();
+ }));
+ document.getElementById("reflect").addEventListener("click",()=>{document.getElementById("reflection").hidden=false});
+ function update(){
+  const n=done.size;document.getElementById("progress").style.width=(n/3*100)+"%";
+  document.getElementById("progress-label").textContent=n+" of 3 missions explored";
+  document.querySelectorAll("#passport-list li").forEach((li,i)=>{if(done.has(["money","path","community"][i]))li.textContent="✓ "+li.textContent.replace(/^✓ /,"")});
+ }
+})();
+</script>
+</body>
+</html>
