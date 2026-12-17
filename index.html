@@ -80,6 +80,7 @@
   color-scheme: dark;
 }
 :root[data-text="large"] { font-size: 115%; }
+:root[data-motion="reduce"] *,:root[data-motion="reduce"] *::before,:root[data-motion="reduce"] *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 
 * { box-sizing: border-box; }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -653,6 +654,10 @@ input,select,textarea{background:#0c2034;color:#f1f7fb;border-color:#41617b}
         <fieldset>
           <legend>Text</legend>
           <label><input type="checkbox" id="bigtext"> Larger text</label>
+        </fieldset>
+        <fieldset>
+          <legend>Motion</legend>
+          <label><input type="checkbox" id="reducemotion"> Reduce motion</label>
         </fieldset>
         <p class="small">These settings are not saved. They reset when you close or reload the page.</p>
       </div>
